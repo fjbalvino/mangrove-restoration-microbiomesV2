@@ -140,4 +140,3 @@ def format_review(doc, kind):
                 run.font.name = 'Times New Roman'
                 run.font.size = Pt(12)
                 run.bold = False
-
