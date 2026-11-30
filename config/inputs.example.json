@@ -1,0 +1,15 @@
+{
+  "schema": "study-data-v1",
+  "paths": {
+    "metadata": "metadata/samples.csv",
+    "indices": "indices",
+    "taxonomy": "taxonomy/counts.tsv",
+    "lineages": "taxonomy/lineages.tsv",
+    "ko_dictionary": "references/ko_names.tsv",
+    "functional": "functional",
+    "panel": "cycles",
+    "field": "field",
+    "genes": "genes",
+    "enrichment": "enrichment"
+  }
+}

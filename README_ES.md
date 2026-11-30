@@ -1,0 +1,55 @@
+# Flujo de análisis del manuscrito
+
+La V2 conserva la organización `workflow/00`–`10` del repositorio original. Cada carpeta explica sus insumos, análisis y salidas; la correspondencia con el manuscrito está en [MANUSCRIPT_WORKFLOW.md](docs/MANUSCRIPT_WORKFLOW.md).
+
+## Ejecución completa
+
+1. Instala las dependencias siguiendo [environment/README.md](environment/README.md).
+2. Descomprime `Mangrove_Restoration_Input_Data_v0.3.0.zip` dentro de `data/`. Debe existir `data/inputs.json`.
+3. Ejecuta desde la raíz del repositorio:
+
+```bash
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
+```
+
+Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales y génicas; se ajustan los modelos; y se generan cinco figuras principales, tres suplementarias y las secciones numéricas de las tablas. Las imágenes quedan en `local_runs/00_manuscript/figures/`, las tablas en `tables/` y los registros en `logs/`.
+
+## Ejecución por secciones
+
+| Carpeta | Trabajo |
+| --- | --- |
+| `00_preflight` | Identidad de las 51 muestras y 17 perfiles completos |
+| `01_environment_indices` | Ambiente, índices y modelos de mediciones de campo |
+| `02_metagenomics` | Preparación de matrices KO/PFAM y selección génica desde conteos completos |
+| `03_taxonomic_structure` | Diversidad y composición; comparaciones conjuntas con funciones |
+| `04_taxonomic_change_points` | TITAN2 global y por profundidad, opcional |
+| `05_functional_reference` | Composición funcional, repertorio conservado y proximidad a referencias |
+| `06_gene_associations` | Modelos de asociación de genes con gradientes ambientales |
+| `07_networks` | Redes retiradas del manuscrito actual |
+| `08_figures_tables` | Figuras y tablas calculadas desde las salidas numéricas |
+| `09_environment_enrichment` | Enriquecimientos KO/PFAM y módulos |
+| `10_functional_cycles` | Carbono, nitrógeno, azufre, fósforo y metano/C1 |
+
+El orden automático es `00,01,02,03,05,06,09,10,08`. Para avanzar por bloques:
+
+```bash
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume
+```
+
+`--resume` omite secciones terminadas. No recupera un ajuste interrumpido a mitad del cálculo; conserva su registro y usa una carpeta nueva para repetirlo. Si cambias datos o parámetros, inicia una carpeta de resultados nueva. Sin `--out`, se crea una carpeta con fecha y hora.
+
+Para volver a dibujar una figura ya calculada:
+
+```bash
+python workflow/08_figures_tables/render_figures.py --run local_runs/00_manuscript --figures Figure_3_environmental_functions
+```
+
+## Alcance de los insumos
+
+Los datos se distribuyen por separado; el depósito público todavía no tiene URL asignada. El paquete contiene las matrices y los conteos cuantificados, los datos ambientales, las anotaciones y la calibración de índices. No necesita tablas de modelos previos, textos del manuscrito ni resultados numéricos transcritos.
+
+El punto de partida son matrices y conteos, no FASTQ. La agregación previa de unidades nucleotídicas a KO/PFAM y el mapeo quedan fuera de esta ejecución. HI conserva su matriz taxonómica de calibración y se vuelve a calcular desde ella. Estos límites están detallados en [el diccionario de datos](docs/DATA_DICTIONARY.md).
+
+Los datos, las figuras y las tablas no se suben a GitHub.

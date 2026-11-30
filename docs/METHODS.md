@@ -1,33 +1,47 @@
-# Computational methods
+# Analysis definitions
 
-## Design and environment
+## Sampling and replication
 
-The metagenomic cohort has 51 samples from 17 plots, paired at 5, 20 and 40 cm. Environmental models use all 171 field observations from 19 plots. Sample-level environmental summaries average the three field cores within each plot–horizon; they are matched by metadata, never filename suffix. Nutrient displays use within-variable cohort-median scaling. The field model transforms nutrients by asinh(value / median positive observation), standardizes responses, and fits locality × depth and stage × depth with random intercepts for plot, field core and plot–depth. Kenward–Roger tests evaluate joint stage terms and their interaction; BH covers 18 tests.
+The metagenomic cohort contains 51 samples, representing 17 plots and three paired horizons (5, 20 and 40 cm). The workflow validates sample IDs and plot membership before joining matrices. Locality has three levels; restoration stage has five. Plot is the repeated-sampling unit. The field dataset contains 171 sediment measurements from three cores per plot across 19 plots and three depths; 17 plots match the metagenomic cohort.
 
-## Composition, diversity and cores
+## Environmental indices
 
-KO/PFAM composition requires occurrence in at least 26 samples, at least ten total fractional fragments and nonzero variance after ln(RPK + 1). The retained layers contain 7,802 KOs and 7,190 PFAM features. CLR uses a pseudocount of one. The nine global composition tests share one Holm family; the nine exact locality-by-layer depth tests form a separate family. Permutations respect the paired plot structure and relevant locality/stage restrictions. Original permutation seeds and input ordering are preserved.
+Five separately standardized PCA blocks describe vegetation/landscape, water/inundation, moisture, physicochemistry and nutrients/redox. PC1 orientation is anchored to a named loading in `build_indices.py`, so signs are reproducible. MHI uses its original 57-sample calibration: variables are centered by locality medians and scaled by unscaled MAD; distance to the locality's conserved centroid is mapped to −1 to 1, with larger scores indicating proximity. Subsetting to 51 occurs after calibration. HI is recomputed from the supplied fixed taxonomic CLR calibration: locality and categorical depth are removed, residual PCA is centered without feature scaling, and PC1 is oriented toward the conserved rather than degraded group. The fixed HI taxon panel is not selected again from current read-based matrices.
 
-Hill q1 is calculated from complete matrices without rarefaction; nine exact depth tests form another Holm family. The conserved-reference core requires a feature proportion of at least 0.0001 in all nine conserved plot–horizon samples. Coverage averages horizons within plots and then plots within locality–stage. This is different from the occurrence filter for composition. The R sensitivity producer separately changes pseudocount, prevalence, distance and sample-total scaling, and checks dispersion.
+Field measurements are joined through plot/core/depth identifiers. Dissolved nutrient transformations are checked against the workbook formulas. Paired depth summaries use matched plot means; hierarchical field models retain core/plot structure, use Kenward–Roger tests and correct the specified 18-test family. Median-normalized nutrient panels avoid conflating molecular, elemental and spreadsheet concentration scales.
 
-## Functional panel and reference contrasts
+## Functional and taxonomic matrices
 
-The catalogue combines fixed KEGG links and curated ecological rules for C, N, S, P and methane/C1. Conservative single-KO bounds are reconstructed from fractional/full-term matrices and annotation patterns. The primary quantification uses single-KO values where identifiable and fractional values otherwise, divided by median RPK of 76 reference KOs. Four alternatives use all-fractional numerators, 56 single-KO reference genes, both-mate support, and broader supported fractional assignments.
+Taxonomic composition uses the supplied species count matrix. KO and PFAM composition retain functions detected in at least 26 of 51 samples, supported by at least ten fractional fragments overall, and variable after ln(RPK + 1). Each layer is CLR-transformed separately with pseudocount one. **The 26-sample threshold is a composition filter, not a core definition.**
 
-The primary eligible set is fixed at 437 KOs. Variant-specific non-estimable rows remain in the correction family at P = 1. Paired 40/5 contrasts use log2 ratios, exact two-sided sign tests, tie tolerance 1e-12 and pointwise median intervals from ordered differences. Holm adjustment covers 437 tests per variant. Process summaries use fixed single markers or geometric means of specified subunits.
+The input functional matrices distinguish complete annotation consensus from supported consensus and fractional term allocation from overlapping full-term allocation. These matrices precede the workflow; the program does not infer nucleotide-unit annotation consensus from the gene-association export.
 
-Stage models analyse plot means and paired 20/5 and 40/5 differences, adjusted for locality. The null-restricted wild bootstrap uses 99,999 plot-level Rademacher draws, HC2 null residuals and an HC3-studentized joint stage statistic. Holm adjustment covers 437 × 3 targets per variant. Exact reference contrasts enumerate 86,400 within-locality stage assignments with equal stage and locality weighting. No universal recovery trajectory is imposed.
+## Composition, diversity and conserved references
 
-Chemical covariation conditions on plot, then removes common depth structure; full plot profiles are permuted within locality. The nine layer-by-locality tests share a Holm family.
+The joint comparison computes conditional locality, stage and depth effects in taxonomic, KO and PFAM spaces, with Holm correction across the nine tests. Resampling preserves the relevant locality and repeated-depth constraints. Within-locality depth tests enumerate within-plot depth permutations. Hill q1 is calculated from complete matrices without rarefaction.
 
-## Gene inference and enrichment
+The R functional analysis tests stage effects after adjustment for locality and categorical depth, using 9,999 complete-profile permutations within locality. Dispersion tests use the same permutation matrix and bias-adjusted distances to centroids. Sensitivities vary occurrence, pseudocount, distance and sample-total scaling.
 
-The selected 100,000-gene CLR matrix retains the centre computed over the entire filtered catalogue. Refitting standardizes each response and each predictor and uses REML random-intercept models with depth and locality. Common and predictor-by-depth models are fitted separately for MHI and five environmental axes. Unusable/singular fits are retained at P = 1 for correction and excluded from discoveries. BH families are separate for common, depth-specific and joint interaction contrasts; MHI is not pooled with the environmental axes.
+Reference repertoire is defined separately: a function must reach 0.01% relative RPK in all nine conserved samples. Coverage is the proportion of this fixed repertoire present at that threshold. Reference distance compares each sample with the conserved sample at its own locality and depth. Reference samples are excluded from inferential contrasts with their own distance zero. Exact contrasts weight localities equally and enumerate stage assignments among the 14 nonreference plots.
 
-All gene-level P values and complete BH families are recomputed. Fisher enrichment uses sign-specific common-slope discoveries and the usable annotated tested background. Term and module test families are distinct. The workflow repeats stricter gene selection and single-KO exclusion in both selected sets and backgrounds. Figure 3B selects annotation identifiers, then calculates all displayed values from these tables.
+## Gene selection and mixed models
 
-Independent R/lmerTest checks use a fixed validation sample and responses rebuilt from the CLR matrix. Additional boundary cases flagged by the original tolerances are checked with explicit stable R derivatives rather than accepting a larger discrepancy.
+Full per-sample gene exports are filtered at occurrence in at least five samples and at least ten fragments overall. ln(RPK + 1) is centered over the **entire filtered gene catalogue**, including zeros. The 100,000 genes with highest sample variance in that CLR space are selected, with numeric gene ID resolving exact ties. CLR is not recalculated over the selected subset.
 
-## Component-presence rules
+For each gene, the workflow fits common environmental slopes and environment-by-depth interactions with locality adjustment, categorical depth and a plot random intercept. REML estimates, variance components, standard errors, usability and singularity are saved. HI is not used as an independent environmental predictor of the same microbiome; the gene predictors are MHI and the five environmental axes. BH families distinguish MHI from the five environmental predictors and distinguish common slopes, interactions and depth-specific slopes. Unusable tests remain in the family with P = 1 and are not reported as discoveries. Full model details are in `fit_random_intercept.py` and `summarize_models.py`.
 
-The 90 five-cycle rules use three states: met, not met and unknown. AND/OR logic propagates ambiguity; unsupported components are not converted to absence. Co-detection across a community does not establish organism-level completeness or process activity.
+## Annotation enrichment
+
+KO/PFAM enrichment compares signed association sets with usable, annotated tested genes. Every term is a set of distinct original protein-cluster IDs; a multiannotated gene can enter more than one term. Fisher/hypergeometric tests and BH families are calculated from the current model output. Primary association and enrichment reporting use q ≤ 0.10. Sensitivities use gene q ≤ 0.05 and single-KO assignments. Figure 3 selects three named carbohydrate-related terms; their estimates and counts come from the computed enrichment table. Selection is not a claim that these terms summarize all processes or pass every sensitivity.
+
+## Five biogeochemical cycles
+
+The catalogue covers carbon, nitrogen, sulfur, phosphorus and methane/C1. Shared KOs enter a cycle-specific view but enter the global correction only once. Coverage distinguishes no matrix row, an available but ineligible marker, and a quantitatively eligible marker. Missing markers do not imply an absent pathway.
+
+Primary representation uses identifiable single-KO RPK where the annotation bounds agree and fractional RPK otherwise, divided by the sample median of fractional RPK across 76 universal single-copy markers. Sensitivities change term allocation, use 56 stricter reference markers, require both mates, or broaden annotation consensus. Paired depth effects use log2(40/5 cm), exact sign tests, distribution-free median intervals and Holm correction over unique eligible KOs. Process summaries and Boolean component rules remain distinct from pathway activity or flux.
+
+Stage and stage-by-depth tests use plot-cluster wild bootstrap with 99,999 Rademacher draws, applied consistently across five quantification variants. The exported table retains all 6,555 tests. Reference-proximity contrasts retain locality and depth matching.
+
+## Optional change points
+
+Distributional screening uses taxon occurrence ≥5, total count ≥20, CLR standard deviation ≥0.05, raw Sarle BC >0.555 and BH-adjusted dip-test P ≤0.05. Residualized metrics determine candidate order, not eligibility. TITAN2 2.4.4 fits six gradients to plot-averaged Hellinger abundance and separately to each depth. Defaults are minimum split size 5, 999 permutations, 500 bootstraps, and purity/reliability thresholds 0.95. Global and depth runs retain their original axis order and seeds. This module is optional and is not part of the condensed manuscript's inference.

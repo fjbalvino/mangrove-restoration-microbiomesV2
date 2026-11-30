@@ -1,11 +1,29 @@
-# Runtime
+# Software environment
 
-The execution audit used Python 3.12, the exact Python dependencies in `requirements.txt`, and R 4.5.0 on Debian 13. R package versions are recorded in `validated_R_packages.json`. Output folders retain R session information and numerical logs.
+The complete workflow was run with Python 3.12 and R 4.5.0 on Linux. Python package versions are pinned in `requirements.txt`; tested R versions are recorded in `R_packages.json`.
 
-Use an existing R installation where possible. `Rscript install_R.R` installs only missing packages; it does not silently upgrade packages already installed. Compiled R dependencies may require the usual compiler, BLAS/LAPACK and system development libraries. The workflow never installs software while calculating scientific results.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+Rscript environment/install_R.R
+```
 
-The full run requires both Python and R. On the execution host R was installed in an isolated directory from Debian packages; no model was substituted with a different statistical method because a dependency was missing. Two portability fixes are recorded in `config/upstream_sources.json` and `docs/REPRODUCTION_AUDIT.md`.
+The R installer installs only missing packages and prints existing versions. It does not silently upgrade packages. The R version record describes the tested environment; it is not a complete transitive dependency lock. Use the recorded versions when matching numerical results across systems. Small floating-point differences can occur between BLAS and operating systems.
 
-Random seeds are embedded in the original producers. Sample ordering also matters for sampled permutations: community calculations sort by locality, `lat_block` and depth, while the stage bootstrap sorts by plot identifier and depth. BLAS threads are fixed at one. The 99,999-draw stage tests can use multiple independent workers without changing their random weights.
+The optional change-point analysis also requires `diptest` and **TITAN2 2.4.4**:
 
-Do not relax numerical acceptance thresholds merely to accommodate a different R version. The independent gene validator reruns finite-difference boundary cases with explicit stable derivatives and preserves the original tolerances.
+```bash
+Rscript environment/install_R.R --titan
+```
+
+If a different TITAN2 version is already installed, the installer stops with the detected version rather than replacing it. Use a separate R library to install 2.4.4 from the CRAN package archive.
+
+Allow at least 8 GB RAM for gene preparation; 16 GB is recommended for the full run. Budget about 20 GB of free disk space for inputs, uncompressed model output and results. These are planning estimates, not enforced limits. `--workers 2` controls the cycle-model workers; BLAS threads are limited to one to avoid nested parallelism. The gene and bootstrap calculations dominate runtime; the optional 24 TITAN2 fits are additional work.
+
+Do not run Python with `-O`: scientific assertions are part of the input/design checks.
+
+```bash
+python -m unittest discover -s tests -v
+Rscript environment/check_syntax.R
+```

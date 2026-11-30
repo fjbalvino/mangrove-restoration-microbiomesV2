@@ -1,0 +1,45 @@
+{
+  "version": "0.3.0",
+  "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip",
+  "bytes": 3109834043,
+  "sha256": "af3f000d27e701f922d846bc874b37b307f9dafbb13f7222a5cefdfff6751ff6",
+  "schema": "study-data-v1",
+  "public_deposit_url": null,
+  "parts": [
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part01",
+      "bytes": 471859200,
+      "sha256": "04147335773ec57bfa240394ac09031d79b8b4d775319c574e5f0527c078bddd"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part02",
+      "bytes": 471859200,
+      "sha256": "270417848477e66d40fcf50582258fc278b9549f6307dce068cc599c4331a491"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part03",
+      "bytes": 471859200,
+      "sha256": "cf877858e6fd8e3cadc932feae62ef8e422bde996e8a53e679bc734dab586070"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part04",
+      "bytes": 471859200,
+      "sha256": "8bf0ec756a4e05259ca913e57d5332b5dbca1610b171410a164c79bff13d20a5"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part05",
+      "bytes": 471859200,
+      "sha256": "0356d6d5fdca6d46946651d6296927585f991eb12d1613c7a8613f10ca5ac0a8"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part06",
+      "bytes": 471859200,
+      "sha256": "45d8abdc1b0121dbdf66f9206cae89bac431e8c052ba33245be7e216cb19145a"
+    },
+    {
+      "file": "Mangrove_Restoration_Input_Data_v0.3.0.zip.part07",
+      "bytes": 278678843,
+      "sha256": "eb43831d49ec90eb823bface60315303262650293ecc87f9224ba87cea313216"
+    }
+  ]
+}

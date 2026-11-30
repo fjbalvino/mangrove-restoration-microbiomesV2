@@ -1,77 +1,79 @@
 # Mangrove restoration microbiomes V2
 
-Version **0.2.0** calculates the five main figures, three supplementary figures, Table 1 and numerical sections of Tables S1–S9 from the study matrices, field measurements and annotation definitions. Manuscript paragraphs and figure captions are never analytical inputs.
+Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.3.0 rebuilds environmental indices, gene selection, models, five main figures, three supplementary figures and the numerical sections of Table 1 and Tables S1–S9 from the study data.
 
-The study comprises 51 metagenomes from 17 plots with paired 5, 20 and 40 cm horizons. The code preserves the original statistical design, correction families, seeds and plot ordering. It distinguishes annotation presence, quantitative representation and proximity to local conserved references.
+The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
-## Prepare inputs
+[Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md)
 
-Obtain the following existing study archives from the project owner. Their exact identities are recorded in `config/input_archives.json`; data remain outside GitHub.
+## Run the manuscript
 
-- `01_Insumos.zip`: canonical metadata, taxonomy counts, KO/PFAM RPK and fragment matrices, annotation patterns, cycle definitions and the field workbook.
-- `Analisis_Figura4.zip`: gene metadata, complete comparison model tables and the independent validation sample.
-- `Matrices_genicas_Figura4.zip`: selected CLR/RPK matrices and full-catalogue selection diagnostics.
-- `Paquete_exploracion_funcional_Figura4A.zip`: annotation reference snapshots.
-
-Use Python 3.12 and R with the packages in [environment instructions](environment/README.md):
+Install the [Python and R environment](environment/README.md), extract the accompanying input archive into `data/`, and run:
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-Rscript environment/install_R.R
-python code/00_prepare_study.py \
-  --cohort-archive /path/01_Insumos.zip \
-  --gene-analysis /path/Analisis_Figura4.zip \
-  --gene-matrices /path/Matrices_genicas_Figura4.zip \
-  --enrichment /path/Paquete_exploracion_funcional_Figura4A.zip \
-  --out /path/study_inputs
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
 
-The preparer rejects unsafe ZIP paths and existing destination folders. It records the archive identities and SHA-256 of analytical inputs. The calculator checks those hashes and the canonical sample pairing before analysis. Do not infer depth from a sample's filename suffix.
+This executes `00 → 01 → 02 → 03 → 05 → 06 → 09 → 10 → 08`. Figures are saved as 600-dpi PNG and vector PDF in `local_runs/00_manuscript/figures/`; tables are saved in `local_runs/00_manuscript/tables/`. Models, matrices and plot-level numerical outputs are retained alongside them.
 
-## Reproduce the manuscript displays
+## Analysis workflow
+
+| Directory under `workflow/` | Purpose | Manuscript outputs |
+| --- | --- | --- |
+| [00_preflight](workflow/00_preflight) | Check sample identities, matrix alignment and complete depth profiles | Table 1, S1 |
+| [01_environment_indices](workflow/01_environment_indices) | Rebuild environmental axes, MHI and HI; analyse field measurements | Figure 1; S2, S8A |
+| [02_metagenomics](workflow/02_metagenomics) | Prepare KO/PFAM matrices; filter full gene counts and calculate CLR before variable-gene selection | Inputs for composition, gene models and cycles |
+| [03_taxonomic_structure](workflow/03_taxonomic_structure) | Diversity, taxonomic composition and joint taxonomic/functional comparisons; optional distributional screening | Figures 2A–C, S1; S3, S6 |
+| [04_taxonomic_change_points](workflow/04_taxonomic_change_points) | Global and depth-specific TITAN2 | Optional analysis; outside the current manuscript |
+| [05_functional_reference](workflow/05_functional_reference) | Functional composition, conserved-reference repertoire and reference proximity | Figures 2D, 5; S3D, S4, S7 |
+| [06_gene_associations](workflow/06_gene_associations) | Fit gene CLR mixed models with common and depth-specific environmental associations | Figure 3A; S8B–D |
+| [07_networks](workflow/07_networks) | Document exclusion of networks from the current manuscript | No active analysis |
+| [08_figures_tables](workflow/08_figures_tables) | Assemble figures and tables from newly computed numerical results | Figures 1–5, S1–S3; Table 1, S1–S9 |
+| [09_environment_enrichment](workflow/09_environment_enrichment) | KO/PFAM overrepresentation and potential KEGG modules by environmental axis and sign | Figure 3B; S8E–F |
+| [10_functional_cycles](workflow/10_functional_cycles) | Carbon, nitrogen, sulfur, phosphorus and methane/C1; stage tests, paired depth contrasts and quantification sensitivity | Figure 4, S2–S3; S5, S7, S9 |
+
+Joint community quantities are calculated once in module 03 because the three data layers share the same nine-test correction family. Module 05 adds the R sensitivity, dispersion and reference models. [The display map](docs/MANUSCRIPT_WORKFLOW.md) identifies these shared dependencies explicitly.
+
+## Work section by section
+
+Use the same output directory and add `--resume` after the first command:
 
 ```bash
-python code/run_pipeline.py \
-  --inputs /path/study_inputs/inputs.json \
-  --out /path/local_runs/01_manuscript_reproduction_YYYYMMDD_HHMMSS \
-  --mode full --workers 4
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume --workers 2
 ```
 
-Choose a new output directory for every run. Do not use `python -O`. BLAS threads are limited to one; `--workers` controls the independent stage-bootstrap workers.
+`--resume` skips completed sections recorded in `run_summary.json`. It does not resume an interrupted model halfway through; after a failed section, retain its log and use a fresh run directory for a clean rerun. Do not modify inputs within a run. Start a new output directory for different data or settings. Omitting `--out` creates `local_runs/00_manuscript_YYYYMMDD_HHMMSS`.
 
-The full run:
+To redraw one completed figure without rerunning models:
 
-1. Reconstructs field summaries, annotation bounds, eligibility and all five normalizations.
-2. Recalculates composition, diversity, reference cores, paired marker tests, exact reference contrasts and chemical covariation.
-3. Refits 1.2 million gene models, recalculates complete BH families and reruns term/module enrichments, including both sensitivities.
-4. Runs the original environmental Kenward–Roger models, functional preprocessing/dispersion analyses, all 6,555 stage tests, and independent R checks of selected gene models.
-5. Renders eight figures as 600-dpi PNG and vector PDF; exports all numerical table sections; checks output identities and independent numerical comparisons.
+```bash
+python workflow/08_figures_tables/render_figures.py   --run local_runs/00_manuscript --figures Figure_3_environmental_functions
+```
 
-Outputs include `source_data/`, `regenerated_figures/`, `regenerated_tables/`, model directories, logs and manifests. `release_validation.json` must report `PASS` before calling the run complete. An incomplete calculation does not fall back to old tables.
+To run the optional TITAN2 analysis after modules 00 and 01:
 
-For a limited numerical/figure run without R, use `--mode figures`. Its table manifest explicitly remains `INCOMPLETE`; this mode is not a full reproduction. The optional `--use-existing-models` is available only in that limited mode and is recorded as reuse of complete model P values rather than refitting.
+```bash
+Rscript environment/install_R.R --titan
+python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 04 --resume
+```
 
-## Traceability and scope
+## Data and reproducibility boundary
 
-- [Every figure/table mapped to its producer](docs/DISPLAY_REGISTRY.md)
-- [Methods and multiplicity families](docs/METHODS.md)
-- [Input boundary and complete data inventory](docs/DATA_CONTRACT.md)
-- [Execution audit and changes](docs/REPRODUCTION_AUDIT.md)
-- [Source versions and provenance](docs/PROVENANCE.md)
-- [Scope and biological interpretation](docs/ANALYSIS_SCOPE.md)
+The accompanying `Mangrove_Restoration_Input_Data_v0.3.0.zip` contains measurements, taxon counts, corrected KO/PFAM count/RPK matrices, complete per-sample gene count/RPK exports, annotations and index calibration data. See [data access and extraction](data/README.md). A public data-deposit URL has not yet been assigned; this code release alone does not distribute those inputs.
 
-The executable boundary is the supplied count/RPK/CLR matrices and field workbook. Raw-read mapping, gene-catalogue assembly and the original annotation runs are not rerun by this command. The code for preparing the selected gene matrix from the larger export is retained under `vendor/`; the 54 original gene-export parts have also been located. This distinction is explicit rather than treating an existing CLR matrix as a new raw-read reconstruction.
+The workflow starts from quantified matrices and counts. It does not claim to rerun FASTQ trimming, mapping, reference construction or nucleotide-unit-to-function aggregation. The supplied functional matrices are the input boundary for that part of the analysis. HI uses its original fixed taxonomic CLR calibration, while its residualization, PCA and sign orientation are recomputed. No previous fitted models, manuscript paragraphs or figure values are analytical inputs.
 
-This repository contains code, configuration and documentation only. Study matrices, numerical result tables, images, manuscript files and private file identifiers are not committed. The live manuscript and Paperpile citations are not overwritten by running this workflow. The retired prose-based document builder remains available only in Git history.
+GitHub contains code, configuration and documentation. Input data, fitted models, tables and images are kept outside version control.
 
-## Tests
+## Check the software
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q code tests vendor
-python code/05_validate_outputs.py --run /path/completed_run --inputs /path/study_inputs/inputs.json
+Rscript environment/check_syntax.R
 ```
 
-Unit tests use synthetic inputs to check pairing, abundance validity, ambiguity, correction families, unsafe archives and tampering. They do not substitute for the full study execution. The final validation checks all displays, independent paired statistics, R validation, all five normalized matrices and all three million gene-result rows against the original numerical baselines.
+The tests check numerical transformations, filtering, sample alignment and figure generation with independent small datasets. They do not substitute for running the study data. Scientific input and design checks remain in the analysis code.
+
+[Scripting sources and citation](docs/SOURCES.md)
