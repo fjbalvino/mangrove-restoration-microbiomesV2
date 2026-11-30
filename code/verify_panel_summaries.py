@@ -1,14 +1,18 @@
-"""Independently verify archived paired depth effects from normalized matrices.
-Does not rerun stage bootstraps, raw mapping or annotation.
-"""
+"""Independently verify computed paired depth effects from normalized matrices."""
 from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
+import argparse
+from study_io import verify_generated
 
-ROOT=Path(__file__).resolve().parent.parent
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--run',type=Path,required=True)
+args=parser.parse_args()
+ROOT=args.run.resolve()
 DATA=ROOT/'source_data'
+verify_generated(DATA)
 meta=pd.read_csv(DATA/'sample_design.tsv',sep='\t').set_index('sample_id')
 arch=pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv',sep='\t')
 eligible=pd.read_csv(DATA/'catalogue_eligibility.tsv',sep='\t').query('eligible==True').KO.tolist()
@@ -48,9 +52,14 @@ common=sorted(set.intersection(*supported))
 assert len(common)==37
 directions=arch[arch.KO.isin(common)].pivot(index='KO',columns='variant',values='mediana_log2')
 assert np.sign(directions).nunique(axis=1).eq(1).all()
-stage=pd.read_csv(DATA/'stage_tests_5_variants.tsv',sep='\t')
 report['shared_supported_markers_all_five']=common
-report['stage_table_rows']=len(stage)
-report['status']='All paired depth estimates, sign tests, Holm values and intervals matched archived results.'
+stagepath=DATA/'stage_tests_5_variants.tsv'
+if stagepath.exists():
+    stage=pd.read_csv(stagepath,sep='\t')
+    for variant,g in stage.groupby('variant'):
+        assert len(g)==437*3 and not g.duplicated(['KO','target']).any()
+        np.testing.assert_allclose(holm(g.p),g.p_holm,rtol=0,atol=1e-12)
+    report['stage_table_rows']=len(stage)
+report['status']='PASS'
 (ROOT/'verification_report.json').write_text(json.dumps(report,indent=2))
-print(report['status']);print('37 markers supported with the same direction in all five quantifications.')
+print('Independent paired estimates, exact sign tests, Holm values and intervals: PASS')

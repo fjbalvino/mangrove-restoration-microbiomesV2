@@ -1,0 +1,25 @@
+{
+  "schema": "study-archives-v1",
+  "archives": [
+    {
+      "name": "01_Insumos.zip",
+      "bytes": 145150473,
+      "sha256": "fe4e7fc000fdf4c15273600df54a53b1df8d76693b6dbeb8e509faff75be5ad6"
+    },
+    {
+      "name": "Analisis_Figura4.zip",
+      "bytes": 353072416,
+      "sha256": "dd6eceafdd2349b59fc89eba8f6a6b6e73388c061bce0e446315fa3c9208af2f"
+    },
+    {
+      "name": "Matrices_genicas_Figura4.zip",
+      "bytes": 111129440,
+      "sha256": "5580e569dc7e0f1546a6c7c83ff0af3a0889efc9227ec5ae215da71c96b96d83"
+    },
+    {
+      "name": "Paquete_exploracion_funcional_Figura4A.zip",
+      "bytes": 10821427,
+      "sha256": "079c5f6ae00aaf8551c9e8e4dd955e9351931718c4ede3d0126e3433fc54d781"
+    }
+  ]
+}

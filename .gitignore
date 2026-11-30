@@ -20,6 +20,14 @@
 *.fastq*
 *.bam
 *.fmi
+/local_runs/
+/study_inputs/
+/regenerated_tables/
+*.npy
+*.npz
+*.gz
+*.xlsx
+*.xls
 # Local Python environment and caches
 .venv/
 __pycache__/

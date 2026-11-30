@@ -1,0 +1,3370 @@
+[
+  {
+    "path": "Ecologia_de_la_restauracion/.gitignore",
+    "bytes": 418,
+    "sha256": "a1375694092d696d019a1a92f140b2a7825f8620a70f02dc2d77109337c0c1b6"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/requirements.txt",
+    "bytes": 112,
+    "sha256": "e8f1a6a0e4adb7a067e70a42376ad164471ca72d957fa59aff1522d1705db7f8"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/README.md",
+    "bytes": 3889,
+    "sha256": "01d90b3f73a8c2366d9fd643c7c744fe0ed24442530182a94335fa04b14cf05b"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/.gitignore",
+    "bytes": 1103,
+    "sha256": "b675ec3419557b0222e716066fc4e0fb8c0e1ef3c1e798ef6cd0dbf059ca49b7"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/README_ES.md",
+    "bytes": 5476,
+    "sha256": "05f6f60498d984e69742594f6c277faf12228209f116aab9a7021496d29523ad"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/requirements-analysis.txt",
+    "bytes": 296,
+    "sha256": "3a9192832824cceb0d2f023ad012e4f9533f5562aac302ada75baaf950528fe0"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/README.md",
+    "bytes": 9785,
+    "sha256": "e7929f1c2f53ce163527a72317c2c5e9c48a2db6176af4ef57883fd03f4dff7d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/CITATION.cff",
+    "bytes": 910,
+    "sha256": "4317a7b08ca460095cab6b1ab376a25aff89bde8ad933e2225b157ee6fe2a0a2"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/docs/analisis_microbianos.md",
+    "bytes": 3276,
+    "sha256": "5286586971c91568ea8d8817d9cea97f89c9268ea72bba5b919474c92deb6cd2"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/docs/trazabilidad_codigo.md",
+    "bytes": 7226,
+    "sha256": "3705200e2818b8dd01789ee2258fba009d319104b291d8682c21efcb78dbd740"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/docs/figura_03.md",
+    "bytes": 1024,
+    "sha256": "88c785f579994d38147ecb569a6c6a5343d86b52a2a9c9e7a70d993717501636"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/docs/reproduccion_ciclos.md",
+    "bytes": 4555,
+    "sha256": "c0180cfeb67361431b67acbdcc0ad3b4ee5cdfe6a8c46b13a6f2e32c6ec0f044"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/docs/metodos_por_apartado.md",
+    "bytes": 19750,
+    "sha256": "81330aeeff89b75db77545d6e01e1e434240d74270e0714c105e9ccc2ff7172f"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/30_replicar_ciclos.py",
+    "bytes": 16029,
+    "sha256": "dce1afeef6c344b119483c8bfbd43e7fed4e7789754842d5ef6a5f1c72119b35",
+    "syntax": "PASS",
+    "functions": [
+      "save",
+      "adjust",
+      "sign_stats",
+      "convergence",
+      "weight"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "graficos_ciclos",
+      "hashlib",
+      "itertools",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.stats"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/figura_03.py",
+    "bytes": 3102,
+    "sha256": "e5a9a48236f7c6508a53dd48f6c7857f5cc54c1cb7658601ef53c3d03f76a463",
+    "syntax": "PASS",
+    "functions": [
+      "resumir",
+      "dibujar"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/beta.py",
+    "bytes": 9485,
+    "sha256": "1c65d639828f69075f9875040a58edeebddebe19da200aadb2f002b10d898175",
+    "syntax": "PASS",
+    "functions": [
+      "align",
+      "coordinates",
+      "test_depth",
+      "run",
+      "figures",
+      "rss",
+      "read"
+    ],
+    "imports": [
+      "argparse",
+      "itertools",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "panorama",
+      "pathlib",
+      "scipy.spatial.distance",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/ordenacion_quimica.py",
+    "bytes": 3547,
+    "sha256": "f0a658020fca6770baaa2dbc09d1629e5aec8d7322b17361044a43b3aff2d898",
+    "syntax": "PASS",
+    "functions": [
+      "norm",
+      "fit",
+      "center",
+      "remove_depth"
+    ],
+    "imports": [
+      "glob",
+      "itertools",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/figura_04_paisaje.py",
+    "bytes": 4084,
+    "sha256": "4211858ba80b1b5afd5f87dc190ef66b59fe3b3ca8e80d0aa436c24ac1865ee8",
+    "syntax": "PASS",
+    "functions": [
+      "graficar"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/abundancia_diferencial.py",
+    "bytes": 7180,
+    "sha256": "8e84de107bac6534be90c0c33f62d1b59d7583175f0e042209761083ddee2f41",
+    "syntax": "PASS",
+    "functions": [
+      "bh",
+      "write"
+    ],
+    "imports": [
+      "argparse",
+      "itertools",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats",
+      "textwrap",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/contribuciones.py",
+    "bytes": 11586,
+    "sha256": "aab0b9ff3b5c4ff5006de3df28be2d360ba11ce5fab78b2102f1c25d72a818be",
+    "syntax": "PASS",
+    "functions": [
+      "design",
+      "effect",
+      "write",
+      "run",
+      "draw",
+      "resid",
+      "label",
+      "frame",
+      "read"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "textwrap",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/diversidad_alfa.py",
+    "bytes": 6264,
+    "sha256": "1517ab1242877994b4722adf4e1560cd835ebde0e054b5d6d95ad18fe8d2c167",
+    "syntax": "PASS",
+    "functions": [
+      "functional"
+    ],
+    "imports": [
+      "itertools",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "scipy.special",
+      "scipy.stats",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/31_rectificar_figuras_kegg.py",
+    "bytes": 24803,
+    "sha256": "6dd1cdf18526c557e998e0feaaadfc3e8cb93cb836594c30067724c52fd38f4b",
+    "syntax": "PASS",
+    "functions": [
+      "status",
+      "gene",
+      "finish",
+      "mapfigure",
+      "phosphorus_extra",
+      "ordered_groups",
+      "split_columns",
+      "fig25a",
+      "fig25b"
+    ],
+    "imports": [
+      "PIL",
+      "argparse",
+      "datetime",
+      "fitz",
+      "hashlib",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "re",
+      "textwrap",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/perfiles_nitrogeno.py",
+    "bytes": 1725,
+    "sha256": "78559bb8d4219daf019de4674398d76673d0933cd9f5a0d2356d3d7e376cc9c0",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "glob",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "pandas",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/piloto_nitrogeno.py",
+    "bytes": 4318,
+    "sha256": "cdac6ead0e5f7a9d7e25e861331f743d516ba7351fb262d058a0b8a2febc559f",
+    "syntax": "PASS",
+    "functions": [
+      "holm",
+      "contrast"
+    ],
+    "imports": [
+      "itertools",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats",
+      "sys",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/familias_y_nucleo.py",
+    "bytes": 980,
+    "sha256": "c73b49884ca3c8a49553ef56ec52f1e960d9c89307a3e6300211fed4aae321c3",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "glob",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/figura_04.py",
+    "bytes": 5956,
+    "sha256": "7c5e199062f89309572ede6e73c32d9eb033c929878b41ad6b54fdb1d1ebbd23",
+    "syntax": "PASS",
+    "functions": [
+      "leer",
+      "elipse",
+      "contraste_entre_grupos",
+      "dibujar",
+      "residual"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panorama.py",
+    "bytes": 4905,
+    "sha256": "f91104db5d92236df13fcdf6804dde9d0bc0d4a3e77ef86e37bbce812fa3baa1",
+    "syntax": "PASS",
+    "functions": [
+      "rss",
+      "compare",
+      "panorama"
+    ],
+    "imports": [
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/graficos_ciclos.py",
+    "bytes": 15779,
+    "sha256": "cc5ebcd0d7632cce535fe30508f8067254319a7f0ce6b8096ae140da127d00a0",
+    "syntax": "PASS",
+    "functions": [
+      "make_all",
+      "gene",
+      "label",
+      "finish",
+      "profiles",
+      "groupplot",
+      "mapfig",
+      "processplot",
+      "close_summary",
+      "box",
+      "arrow"
+    ],
+    "imports": [
+      "PIL",
+      "fitz",
+      "json",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "sys",
+      "textwrap"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/44_replicar_figuras25.py",
+    "bytes": 24420,
+    "sha256": "6398c8cdc4f44e6b686ea6865e7270143c6603e3b016c3d4d9a4948daa81ebe4",
+    "syntax": "PASS",
+    "functions": [
+      "status",
+      "gene",
+      "finish",
+      "ordered_groups",
+      "split_columns",
+      "fig25a",
+      "fig25b",
+      "verify_inputs",
+      "fig25c"
+    ],
+    "imports": [
+      "PIL",
+      "argparse",
+      "datetime",
+      "fitz",
+      "hashlib",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "re",
+      "scipy.stats",
+      "textwrap",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/exportar_taxonomia.R",
+    "bytes": 771,
+    "sha256": "07ba1bdabb33c817703eebaf9de72b5c477be327d48a1beca3d22c9045023ef7"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/auditar_MAG_nitrito_Carmen.py",
+    "bytes": 11209,
+    "sha256": "867ce30f72c6569e617d6684cfec41421c56605c42dfa11fbe183abf260d15c7",
+    "syntax": "PASS",
+    "functions": [
+      "line",
+      "intervals",
+      "merge",
+      "pct",
+      "audit_reads",
+      "fasta",
+      "canonical_id",
+      "taxonomy",
+      "eggnog_hits",
+      "gff_coordinates",
+      "marker_support",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "collections",
+      "csv",
+      "hashlib",
+      "pathlib",
+      "re",
+      "shutil",
+      "statistics",
+      "subprocess",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/verificar.py",
+    "bytes": 3336,
+    "sha256": "1c11f2531940c4b58203749de118a602cc5b2aeb8d0ba14bdd6714f0c29faf28",
+    "syntax": "PASS",
+    "functions": [
+      "table"
+    ],
+    "imports": [
+      "collections",
+      "csv",
+      "gzip",
+      "hashlib",
+      "io",
+      "json",
+      "pathlib",
+      "sys",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/generar_figura26.py",
+    "bytes": 7475,
+    "sha256": "d0e6b68ff248fdf986c5568f66aa17c879d85aaa0008b50972c4ed0c1cfd1c8b",
+    "syntax": "PASS",
+    "functions": [
+      "read_table",
+      "arrow",
+      "draw"
+    ],
+    "imports": [
+      "argparse",
+      "collections",
+      "csv",
+      "gzip",
+      "io",
+      "matplotlib",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/reunir_evidencia_Carmen.py",
+    "bytes": 13646,
+    "sha256": "9bbc811523eaeb1b3a7b6a7d6776ad26f0349fa68f3feef1979586b0cb4d259d",
+    "syntax": "PASS",
+    "functions": [
+      "sha_file",
+      "write_tsv",
+      "positional_depth",
+      "gff_cds",
+      "quality_rows",
+      "eggnog_rows",
+      "main",
+      "remember"
+    ],
+    "imports": [
+      "argparse",
+      "auditar_MAG_nitrito_Carmen",
+      "collections",
+      "contextlib",
+      "csv",
+      "gzip",
+      "hashlib",
+      "itertools",
+      "json",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "tempfile",
+      "urllib.parse",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/README.md",
+    "bytes": 1388,
+    "sha256": "7c55db5098db369950ed4f101511d8cf5a6af0a934c6ec5bdb7ad21f5b5520f1"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/seleccionar_vecinos.py",
+    "bytes": 2731,
+    "sha256": "9accd3a72bcf45fd55b291978e0cb5dbe6824bfe3883062b0a393e9267259c42",
+    "syntax": "PASS",
+    "functions": [
+      "rows"
+    ],
+    "imports": [
+      "csv",
+      "math",
+      "os",
+      "pathlib",
+      "tempfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/mags_carmen/reclutar_Carmen_40cm.sh",
+    "bytes": 5297,
+    "sha256": "cc573e8d18bb37602d6ad29729cac956ba055715260486f8a4471d56fe27222a"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/red_nitrogeno/requirements.txt",
+    "bytes": 46,
+    "sha256": "4a3b8f655b2cbaa5e7a06fea1584c7553e94ef3ff58161798cb4c120fd627c3a"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/red_nitrogeno/README.md",
+    "bytes": 1517,
+    "sha256": "4df7605fc7bd84ad5bfc85c1a4338d6e97e5c4dc6383c4082996733f5c1e880c"
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/red_nitrogeno/graficar.py",
+    "bytes": 9572,
+    "sha256": "6d95b22d6535ce5b119475a4b162b911bac263f89e87e48ee7ddcd0310b232b4",
+    "syntax": "PASS",
+    "functions": [
+      "panel_label",
+      "network",
+      "network_legend",
+      "ordered",
+      "paint",
+      "bar",
+      "read_output",
+      "make_figures"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "red_nitrogeno"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/red_nitrogeno/red_nitrogeno.py",
+    "bytes": 10278,
+    "sha256": "7043d83e661ead3962de2416172c46b1501b8ef02c47c201b17d8f564aa4af9c",
+    "syntax": "PASS",
+    "functions": [
+      "read_inputs",
+      "site_center",
+      "correlation",
+      "adjust_for_env",
+      "analyse",
+      "main",
+      "node_scores",
+      "score_at"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "itertools",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/expanded_analysis/stats_cns.py",
+    "bytes": 4144,
+    "sha256": "482904322c0c4297cdfb9ce34ab320b90bfc6324dd8aed77f1387406332dc9a2",
+    "syntax": "PASS",
+    "functions": [
+      "adjust",
+      "depth_test",
+      "profile_matrix",
+      "__init__",
+      "fit",
+      "wild_test",
+      "wild_ci",
+      "permutation_test"
+    ],
+    "imports": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/expanded_analysis/17_present_expanded.py",
+    "bytes": 10825,
+    "sha256": "5493e793b75c5a2e01297ed6fba77461707c04c758bf37f503922770377f7f89",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "shutil"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/expanded_analysis/16_build_atlas.py",
+    "bytes": 8684,
+    "sha256": "23d5f77960fb971c15134bfd2cd45050cf47ea95ede4831cb07aec84867f0f89",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "PIL",
+      "base64",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "time",
+      "urllib.request",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/expanded_analysis/15_compare_expanded.py",
+    "bytes": 2364,
+    "sha256": "9fad77d68df498cb6e6391c7290e880e4d6e2f3cb98f783659fd255ea1f9e747",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "datetime",
+      "json",
+      "pandas",
+      "pathlib",
+      "re"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/expanded_analysis/18_report.py",
+    "bytes": 7739,
+    "sha256": "201f21b38f85349a1be50d8e7dfce47dd131c20f005a6edeb88fa167032c0dc4",
+    "syntax": "PASS",
+    "functions": [
+      "md"
+    ],
+    "imports": [
+      "base64",
+      "hashlib",
+      "html",
+      "json",
+      "pandas",
+      "pathlib",
+      "shutil"
+    ]
+  },
+  {
+    "path": "Ecologia_de_la_restauracion/scripts/panel_ampliado/nitrogen_analysis/13_compare_nitrogen.py",
+    "bytes": 6166,
+    "sha256": "381b2262284cabe557728ca5b5cdf8ab36feb76263b89d10715e40245c672afd",
+    "syntax": "PASS",
+    "functions": [
+      "read",
+      "bounds"
+    ],
+    "imports": [
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "stats_cns"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/ENVIRONMENT_COMPONENT_VALIDATION.json",
+    "bytes": 2017,
+    "sha256": "4ab791efb408690d46043440a6ce6d4f5fae8f7b95f4969a19b16547a2d34b79"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_CYCLES_PROVENANCE.json",
+    "bytes": 4833,
+    "sha256": "033d73c33eeb3801a6b6e2329a68064cd055be706485def71301b0f879d2bc60"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/GENE_ENVIRONMENT.md",
+    "bytes": 10599,
+    "sha256": "45e5036a5225abd2350e54d29e4aa2c001206c5ee0292a95b7f734b9cb125891"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/TAXONOMIC_FIGURE1.md",
+    "bytes": 6632,
+    "sha256": "c0718c4f6dd4ceccaf88688075e812a4c2ac2100ddd995ed252d300db6840064"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_REFERENCE.md",
+    "bytes": 8122,
+    "sha256": "fde700fc3cdd8ccfb7362e9de52879d4d0ff5984b1e585f7d2b63574094e5d3c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/CODE_PROVENANCE.tsv",
+    "bytes": 24480,
+    "sha256": "03b1cd50ada6ff1a52f1c4c383d3f43656b8f92166725f85025fef423e975aae"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/REPRODUCIBILITY.md",
+    "bytes": 7637,
+    "sha256": "fb5ec91536e199fcf31b6fdc5bc56088403f0f3a5c7b4f67e55bf8c34afaa878"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/NITROGEN_DEPTH_MANUSCRIPT.md",
+    "bytes": 2707,
+    "sha256": "1ee9f43df4d2815210dfde5f17b2b2e3f7e3b5b90cf9d181b2b908584f4c9b76"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_CYCLES.md",
+    "bytes": 12647,
+    "sha256": "f873f4b900dc8d47a76605d352e16b990cef5f030275ec3becee9059ddda7ca1"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/AI_ASSISTANCE.md",
+    "bytes": 1180,
+    "sha256": "d29f88855b2bbda645b2cc5ca98aafa3918b03cb97cfa6aec8a72d6f1545b2ce"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/NITROGEN_DEPTH_VALIDATION.json",
+    "bytes": 367,
+    "sha256": "b5adc6f6ca7a8489debc4535b3cfd1ab563be341b2976fc99b6bb98bb780622e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/EXPANDED_BIOGEOCHEMICAL.md",
+    "bytes": 6975,
+    "sha256": "8a640f52f91e596b31d3c9a118725121014adb7abb67409a22af5f1a7d304dd0"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FIGURE6_DEPTH.md",
+    "bytes": 3238,
+    "sha256": "cf78da0b6e856bd3edd9db77c48de96d7bdb24e9f565aa3803771c2df6c5ab7b"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/MISSING_INPUTS.tsv",
+    "bytes": 1898,
+    "sha256": "26f89fff6b1353995ebed046bbc294ad9e436c8dc82f4b5aff7ee93fffe273cf"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/EXPANDED_BIOGEOCHEMICAL_VALIDATION.json",
+    "bytes": 911,
+    "sha256": "c857c6aa3ddcc9dedf9f6a0694cb0f8fc12317efd21bb061b813a8e23f0e18f3"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/NETWORKS.md",
+    "bytes": 9786,
+    "sha256": "5f0eca5c32ba39d5b0984106a1ee356f8673e07eb6b3778227c2a5476c51db50"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_INPUTS_REQUIRED.tsv",
+    "bytes": 809,
+    "sha256": "f8d307b4a683f75922292d3ba988565c7bce5b7216a79f84a4e8d79e5df13e8a"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_REFERENCE_VALIDATION.json",
+    "bytes": 1323,
+    "sha256": "d05f4e7423836121128e04c880216e116d98906d2f0daa3950e424995519b83f"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/METHODS.md",
+    "bytes": 16269,
+    "sha256": "eaddbad5b576b53927e991b7c689b9127841811703c0c31f98565c070bd174d5"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/MINIMAL_CHANGES.md",
+    "bytes": 2509,
+    "sha256": "2d9a27b9d6d794ca50461a3985438323743485ee7e94855229ec1ce000e6eea8"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/TAXONOMIC_FIGURE2.md",
+    "bytes": 9546,
+    "sha256": "11cf414a4fe00261ce387ecfc2071c86e0108fa078f12102f359655c590423fa"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/INPUTS_MINIMAL.tsv",
+    "bytes": 2448,
+    "sha256": "13ac5df018430493d0b8cfc296c40ac604287832d3a6d417337a42cc705eb805"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/NITROGEN_DEPTH.md",
+    "bytes": 5325,
+    "sha256": "0c9e87b4fc4f221fec3fe38927b074a13a00d24c5a929911385b38fda8d8e1cc"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_CYCLES_INPUTS.json",
+    "bytes": 6705,
+    "sha256": "1e5929dc57382e27988088bff4c539e8fc2a3beac3c09f41c98ad29e2989c2e8"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/EXPANDED_BIOGEOCHEMICAL_METHODS.md",
+    "bytes": 2667,
+    "sha256": "30f2c4b7f5ead56d9fb47149aee72dd249e2754413e95668b99b3400ccefa98e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/FUNCTIONAL_CYCLES_VALIDATION.json",
+    "bytes": 3980,
+    "sha256": "abea75b565177692a9dd23a58f76fd1a3ed8c736ef826372560fe5d770312321"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/ENVIRONMENT_ENRICHMENT_INPUTS.json",
+    "bytes": 2376,
+    "sha256": "fa2fb95655ffaca53e03ad8b69742dd3f80c6a992e8c0888e5e3ff374f780821"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/NETWORK_VALIDATION.json",
+    "bytes": 1284,
+    "sha256": "e4bac5935cb9ae38620191785e7a7c482f4e8c63caf9cb68a73621d09082fcb3"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/ENVIRONMENT_COMPONENTS.md",
+    "bytes": 5555,
+    "sha256": "0336dcba0c69c0dec2739fa9e644641b136e1fdd0c012741ca259862bc7a58e9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/TAXONOMIC_FIGURE2_VALIDATION.json",
+    "bytes": 2496,
+    "sha256": "02b2c6cc100344b9a99754d29382150f3244bf2dd6219c9a1c13ef9894498269"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/functional_reference_expected.tsv",
+    "bytes": 26317,
+    "sha256": "9314bf0594d7bb344267371d933706f5cbc14487d153e291644103838e365abd"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_titan_execution.R",
+    "bytes": 3309,
+    "sha256": "0eb983181b974c76cb690bcb28dc3971cfaa77cb97ffb8ee4c27e1c0097ceffc"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/verify_environmental_mhi.py",
+    "bytes": 4234,
+    "sha256": "bd5ef4ad16d2c4e32bdfbfca594a9833b7bcc411a54de15391b8046a3f13277b",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_functional_cycles_inputs.py",
+    "bytes": 3860,
+    "sha256": "8d0165b62330b056cc14f6f0f72ac621e3ec437cfc4f62c555ce749c5b40d29d",
+    "syntax": "PASS",
+    "functions": [
+      "digest",
+      "validate_cohort",
+      "verify",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_environment_enrichment_inputs.py",
+    "bytes": 2224,
+    "sha256": "dbf627efb8c6563710cdf4479a4c647941a5987b1b0e064c34aa0a1104460776",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_titan_blas_precision.R",
+    "bytes": 1468,
+    "sha256": "f131e1f88c699a64819ed05b7eec740807a2c314d62bcd479d2658fc48dd5078"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/verify_environment_enrichment.py",
+    "bytes": 3721,
+    "sha256": "639c4bb64c617de1b0d699ff3f16c18d8bf03faaba7ad670a5dbd273f09d17c6",
+    "syntax": "PASS",
+    "functions": [
+      "require",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/verify_historical_hi.py",
+    "bytes": 2125,
+    "sha256": "0af049ec3c3f23273e22b1431e9e4b037f1874a7785770d7f89635569845124e",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_functional_inputs.py",
+    "bytes": 1269,
+    "sha256": "248e512465d6afe06fac1092b76ea4b6baa44d24ba7d21a2e1a928f95dd603f2",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "csv",
+      "hashlib",
+      "json",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/check_minimal_repository.py",
+    "bytes": 1429,
+    "sha256": "34d9924c37fb790d761bb446a76570720ada46ad055a3baf591dda83997a3728",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "ast",
+      "csv",
+      "hashlib",
+      "json",
+      "pathlib",
+      "subprocess"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/verify_functional_cycles.py",
+    "bytes": 10324,
+    "sha256": "1cb6c0fed495aacab44c61fe0c4f7db4f46025dd69b4959b96f056a2d06ce16e",
+    "syntax": "PASS",
+    "functions": [
+      "rejects",
+      "self_test",
+      "verify_run",
+      "main"
+    ],
+    "imports": [
+      "PIL",
+      "argparse",
+      "check_functional_cycles_inputs",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "stats_cns",
+      "sys",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/checks/verify_read_based_reml.py",
+    "bytes": 4358,
+    "sha256": "c90ad488b345718ac32548eb6f4caa6e6a483b44cbfd43c85bd88873bd204a8c",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "importlib.util",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/tools/run_monitored.sh",
+    "bytes": 1249,
+    "sha256": "e2d2f8a40e79291fb397609c82161e0da78762b10739fb0547ba3e49c6f02ff9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/tools/collect_required_inputs.py",
+    "bytes": 3198,
+    "sha256": "52a9f7b9e228fd8be852c14329b88ceb4ab31169e6d9463a9bdb2e943309c9f1",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "csv",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "tarfile"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/tools/prepare_runtime_inputs.py",
+    "bytes": 1673,
+    "sha256": "83739c96cbf278250a7d1a8fad2e779865e7408ea0b489b83e34f6a9fd440cb7",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "pathlib",
+      "shutil"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/04_05_depth_TITAN.json",
+    "bytes": 2646,
+    "sha256": "44352d2b0fefbdfaf5b56828d85674d8ddc4eacb136903fe467252c53decc36e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/06_02_MHI_mixed_models.json",
+    "bytes": 2596,
+    "sha256": "1b84d3fa3e5377e06b330b0de61478cd07e3449f24c79d9eb779af093bacd847"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/02_01_inventory_genes.json",
+    "bytes": 2191,
+    "sha256": "7c9ff38ce362dc3eaff0e1b1b69a18ad4c449b6ebe73044de67eca0b55192c90"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/03_02_candidate_matrices.json",
+    "bytes": 5121,
+    "sha256": "a0bbde571fdf65e4baec9b558ea9795304044a005bf584d2193a2068d5404cbe"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/01_01_environmental_axes.json",
+    "bytes": 3689,
+    "sha256": "d0f1f562c29de6deb65e4bd7471a90b46772467f5b49482f08d18fd79d2c70e9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/06_03_environment_mixed_models.json",
+    "bytes": 3164,
+    "sha256": "ef10d788a2c54667316939ac83f272c55046f769f312752a5e748f9660f2c4b1"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/05_04_reference_core.json",
+    "bytes": 956,
+    "sha256": "8dc696863dc99d3332722af70aaf46ff2ef96e27b630f710e0af6a6d932ad2ec"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/04_03_annotate_indicators.json",
+    "bytes": 1792,
+    "sha256": "228d813a32d569f382779dc3982b2095c4d88de9a87fafdf1768529d93b37a79"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/07_00_select_features.json",
+    "bytes": 3852,
+    "sha256": "74b0408e840175a4a74cf5347812d1490acf67ca0a089e6e139bec480887f7e9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/03_01_distributional_screen.json",
+    "bytes": 2955,
+    "sha256": "eb35b963a8246a633fd40334ed533784effab046af2fd4bbbbbff14934fda2a2"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/06_01_full_catalogue_CLR.json",
+    "bytes": 2743,
+    "sha256": "f4b8f1eed9eef908fe2cddfb2625f5e4c7d7258bdade9afa511cf7b0fb1a4773"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/04_04_plot_global_TITAN.json",
+    "bytes": 2039,
+    "sha256": "c658a984e84da6d3290c405c851fdcdb1cf08ee4f1d69fd654f829b42ac8e3da"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/03_04_depth_variance_partition.json",
+    "bytes": 3530,
+    "sha256": "f66e99605dbd900bb132524465325bd5b1c632368dea7336bcbdcc4de2b5f683"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/00_02_audit_read_ids.json",
+    "bytes": 3335,
+    "sha256": "224cb71bc3f4c45ff8d0147971d9ce8a3dcdc9f4fc6ffde76dd82102ccfe209e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/02_02_filter_gene_counts.json",
+    "bytes": 2338,
+    "sha256": "eef4e332dfb773f68916caf324d11ca71eb4f2c4abf6c3b6fbddb5b53bdf4c5e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/01_03_import_corrected_MHI.json",
+    "bytes": 2025,
+    "sha256": "34dc45b3f738a0d55d1bb153485c08e05a92c8722c65ed43befa703c6f2fca72"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/02_03_aggregate_KO_PFAM.json",
+    "bytes": 2815,
+    "sha256": "4a5251823ddc0cc81c5a2d1499e78f8f8467447c1c9cbfaec568b1c40aaa4467"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/05_01_composition_reference.json",
+    "bytes": 1113,
+    "sha256": "1758452395482847eea9506abf71169a56224b843b728f18f1848577c0fe0de1"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/03_03_diversity_composition.json",
+    "bytes": 5578,
+    "sha256": "2160fa7092bb25582c3a097a1e5565257b303a6ba78ee2fe3905c6e6d5cbd9c5"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/06_04_annotate_gene_results.json",
+    "bytes": 3251,
+    "sha256": "e1cac35d203753ac0e9aad80fc17ad3ddd4c02e68e52ebc87f556239468a5455"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/04_02_extract_IndVal.json",
+    "bytes": 1317,
+    "sha256": "98a0d8a29504ef5b0a968db0aef3e5a23deacc1920aab9d19382e5e767a15467"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/05_02_partial_dbRDA.json",
+    "bytes": 966,
+    "sha256": "5a6a58f5128ac17ca8c30ae482d7268e5e9cd107c138bd0969f4f0bf44278da5"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/01_02_integrate_archived_axes.json",
+    "bytes": 2965,
+    "sha256": "05fcbee5c72d181426e23739c3c0c797b4b9c535bab0f5141169c0cdff0825bb"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/04_01_global_TITAN.json",
+    "bytes": 2756,
+    "sha256": "db67aa06ead6d3e266b24bedb6b754bf03e4f9cf25c94fd2150aa9044110bf69"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/01_05_historical_HI_input.json",
+    "bytes": 3961,
+    "sha256": "134f8fe0f0a5cb07db1b234d529cfe24264ed5ebf1be857f8ed2c2a519b670c6"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/08_01_reproduce_figure4.json",
+    "bytes": 2706,
+    "sha256": "21026587a87c1ce4712b27b98bb0935a329566c7bb475d5a2b3f3e19e610bea6"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/00_01_audit_cohort.json",
+    "bytes": 3197,
+    "sha256": "03fc3e8ebec7819ec2fb862ae128ed275905856e8cf08b5e0000ae57f5d70856"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/01_04_historical_HI.json",
+    "bytes": 3225,
+    "sha256": "076684a0776b62996934b64f393a764d10c45a0b278e8c2a634d654f034b9f6c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/docs/contracts/05_03_depth_reference_contrasts.json",
+    "bytes": 940,
+    "sha256": "17ba054f9345b498fec904f242fa525c257351a2bcda3ac97af6486192cafcfe"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/01_environment_indices/01_01_environmental_axes.R",
+    "bytes": 37716,
+    "sha256": "48bb0f9ba0a83e646e206d858eabd0473678424bfce11118ac28cd2c6cc6d152"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/01_environment_indices/01_05_historical_HI_input.R",
+    "bytes": 23878,
+    "sha256": "ba53f6c83a774492e21824fb1440c76f60d90f7d3fb3b93532bffa80ec771941"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/01_environment_indices/01_04_historical_HI.R",
+    "bytes": 19932,
+    "sha256": "50bb4d0207d26a0625f63c431da717b4777078db695d1948a3710eb6080a207d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/01_environment_indices/01_03_import_corrected_MHI.py",
+    "bytes": 8433,
+    "sha256": "6f8bce9d666c7193a9ba73c6f39c3a89732f4813f603b5b46015f921d55cf179",
+    "syntax": "PASS",
+    "functions": [
+      "require",
+      "sha",
+      "read_csv",
+      "write_table",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "csv",
+      "datetime",
+      "decimal",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "shutil"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/01_environment_indices/01_02_integrate_archived_axes.R",
+    "bytes": 32958,
+    "sha256": "4228dd6500d1cbac22c0893d330b305abaf6dc5089253a12bbfb879b44e98872"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/03_02_candidate_matrices.R",
+    "bytes": 38902,
+    "sha256": "47aa5a82c64194a7fd8cc0c0a4f063412fc2be2ef723e16a65755871730607b4"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/03_03_diversity_composition.R",
+    "bytes": 103504,
+    "sha256": "bb78d0d77b9abe7ca88ae20516b8a8ba1c26bb285088c1aaaf2073beba2a7a59"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/03_05_figure1.py",
+    "bytes": 2005,
+    "sha256": "da756943ea6c35e8ad49f449efd970b82524b712371173a7493d61473b0afb48",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "csv",
+      "hashlib",
+      "pathlib",
+      "subprocess",
+      "sys"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/03_01_distributional_screen.R",
+    "bytes": 38194,
+    "sha256": "857e785deb25de07e259c72e04be5756d3397f84789d94e19fa63ed168e511b6"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/03_04_depth_variance_partition.R",
+    "bytes": 51557,
+    "sha256": "8a54a868a7223cea3cf67e51441a685eecbe6c3d1e5bb0a8ea0368364d18e453"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/08_03_read_based_figure4.py",
+    "bytes": 7439,
+    "sha256": "b809bea5172532ca927c61bb812526f176e4fb585612d702c959078fd80aa659",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/08_02_run_figure4.sh",
+    "bytes": 511,
+    "sha256": "58ebd68b4f53fa62fd544cdaa6777656612aa24131bfc613c606961c4f70b1aa"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/08_04_environment_enrichment_figure5.py",
+    "bytes": 4564,
+    "sha256": "10947f1425ba55b152bcdf592e9cd37a723c5ab5fb28c3bf510b051000486d6a",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/08_01_reproduce_figure4.py",
+    "bytes": 18242,
+    "sha256": "a91be6680daaee7eeafab40c8091fd3c74b432e1293bdf8231e1f52c7fe9c308",
+    "syntax": "PASS",
+    "functions": [
+      "sha256",
+      "write_json",
+      "build",
+      "log",
+      "monitor",
+      "check"
+    ],
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "importlib.metadata",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "platform",
+      "resource",
+      "shutil",
+      "sys",
+      "threading",
+      "time",
+      "traceback"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/06_02_MHI_mixed_models.R",
+    "bytes": 16666,
+    "sha256": "ebd92056ef281b9a5a2d4a73f05e2a6c9d9e9bb4cae1a1ff19a379445893615e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/06_01_full_catalogue_CLR.py",
+    "bytes": 16323,
+    "sha256": "708fb28fb43616e6807461738fa39fd549abdbb84d0fa0ce9b776c0669a55c46",
+    "syntax": "PASS",
+    "functions": [
+      "require",
+      "sha",
+      "read_table",
+      "keyed",
+      "write_table",
+      "metadata",
+      "matrix_rows",
+      "first_pass",
+      "select_features",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "array",
+      "csv",
+      "datetime",
+      "decimal",
+      "gzip",
+      "hashlib",
+      "heapq",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "shutil"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/06_03_environment_mixed_models.R",
+    "bytes": 19989,
+    "sha256": "e2ca005bba83ed6f47ee491ad2583990860570d6c60d4970486b38bd2c3a0495"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/06_05_run_read_based.sh",
+    "bytes": 1037,
+    "sha256": "aa08c1089858c450c5dca5d9d9569568adc9c88f52a56abdad8eb31ace84d595"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/06_04_annotate_gene_results.py",
+    "bytes": 23460,
+    "sha256": "6ee892826c200c00223ed06185e256862f2b802daa16f537a974119287746eb8",
+    "syntax": "PASS",
+    "functions": [
+      "need",
+      "log",
+      "opener",
+      "read_table",
+      "write_table",
+      "digest",
+      "latest",
+      "publish",
+      "hashed_text",
+      "tokens",
+      "scan_annotations",
+      "extract_matrix",
+      "focal_data",
+      "main",
+      "__init__",
+      "readable",
+      "readinto"
+    ],
+    "imports": [
+      "argparse",
+      "collections",
+      "contextlib",
+      "csv",
+      "datetime",
+      "gzip",
+      "hashlib",
+      "io",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "re",
+      "shutil",
+      "statistics",
+      "tarfile",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/23_verify_gene_families.py",
+    "bytes": 2241,
+    "sha256": "9ab7a498f2baa26715f48e7858c820fbf4f8dda619f64ef5175850f377413ae7",
+    "syntax": "PASS",
+    "functions": [
+      "bh"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/prepare_tables.py",
+    "bytes": 5731,
+    "sha256": "24733e0c891ecc7bb3c04c01f9eb5804c46bbdc2184cd447c66c3321c90b40f0",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/explore_enrichment.py",
+    "bytes": 9860,
+    "sha256": "3833446b5097675407e977b71127bf72d691c8d75b217c87c87ed904f8d3f92a",
+    "syntax": "PASS",
+    "functions": [
+      "bh",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.stats"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/rule_logic.py",
+    "bytes": 4588,
+    "sha256": "d74e54469721bcb5473ec5cf043c3c2bbf1ffec7d6dfe688751ac5140581cd7a",
+    "syntax": "PASS",
+    "functions": [
+      "split_top",
+      "unwrap",
+      "parse",
+      "kos",
+      "evaluate",
+      "self_tests"
+    ],
+    "imports": [
+      "itertools",
+      "numpy",
+      "re"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/09_01_run_component_evidence.py",
+    "bytes": 2223,
+    "sha256": "1ea7d0ecb20d00a0e24e74d72408512228dd8e5043686b7e904f41abb824d469",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "subprocess"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/24_plot_environment_blocks.py",
+    "bytes": 7622,
+    "sha256": "3af8052e584e335029596566cdff312eef3f0c13d845e64a4f35591a4278564a",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "datetime",
+      "html",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/explore_modules.py",
+    "bytes": 4525,
+    "sha256": "00a9dfa6888edcb91a2b831a81884801df9a72b2e4b2cdcbe3ce0984528a5440",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "explore_enrichment",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/22_environment_blocks.py",
+    "bytes": 11134,
+    "sha256": "f6652eac93ef8eb82bc02e6c62de46ead805f77c898154d1e216a7dcbd5126a2",
+    "syntax": "PASS",
+    "functions": [
+      "read"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "itertools",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "rule_logic"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/09_environment_enrichment/09_00_run_enrichment.sh",
+    "bytes": 1519,
+    "sha256": "e71dd515832b5c88c221ec07f524e403037318255063eb9ed435edee5f367122"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_04_run_convergence_sensitivity.sh",
+    "bytes": 857,
+    "sha256": "28a03565a454713920dcdd5555eb5dcc6a3ced24d719fae5f6b24bcba0c39c6e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_01_composition_reference.R",
+    "bytes": 32144,
+    "sha256": "21d3d54d49c6a2c888f4bc73c671d0243d24e2a1a6994ff94d5298422183a4e6"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_02_partial_dbRDA.R",
+    "bytes": 13698,
+    "sha256": "5150adce2016e5894e1dd4d02bd58716c032696f3b189a295fec9951d1a24c1c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_06_assemble_figures.py",
+    "bytes": 13499,
+    "sha256": "89572f6e223185939847af727750fc587157f8fe646de4ebd20a4a63d38f5db5",
+    "syntax": "PASS",
+    "functions": [
+      "clean",
+      "legend",
+      "ellipse",
+      "verify_fonts",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "matplotlib.text",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_00_run_primary_composition.sh",
+    "bytes": 1941,
+    "sha256": "743304c0e3a835bd887ec72a8b387e241c6c35026024ea62df6b8edd350ee272"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_05_validate_results.R",
+    "bytes": 4445,
+    "sha256": "a56036894ccbd826abe46a929b7f8d52f30896dddc5a1721fbeead673cbb8f9d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_04_reference_core.R",
+    "bytes": 6552,
+    "sha256": "73881e3777d836f04164bac04f2a52f9373acaed99977ebd633809a4bcb732c9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/05_03_depth_reference_contrasts.R",
+    "bytes": 13096,
+    "sha256": "a099479de8c031abc043a153c4f7c69c3653e2957ebcf9bc36a271c20de0afc0"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/02_metagenomics/02_03_aggregate_KO_PFAM.py",
+    "bytes": 59722,
+    "sha256": "257c09c27b37ad2330cec704ea0ab2a09aa86e8eff9274cc1c9644bde3e6b6a5",
+    "syntax": "PASS",
+    "functions": [
+      "parse_args",
+      "utc_now_iso",
+      "timestamp_for_path",
+      "open_text",
+      "atomic_write_text",
+      "sha256_file",
+      "format_number",
+      "write_tsv",
+      "write_metadata_copy",
+      "parse_caps",
+      "resolve_metadata_id",
+      "read_metadata",
+      "parse_ko_tokens",
+      "parse_pfam_tokens",
+      "read_source_header",
+      "stream_aggregate",
+      "sorted_features",
+      "compute_layer_qc",
+      "write_matrix_samples_x_features",
+      "mean_rank",
+      "pearson",
+      "spearman",
+      "read_historical_ko",
+      "compare_historical_ko",
+      "build_check",
+      "main",
+      "__init__",
+      "add"
+    ],
+    "imports": [
+      "__future__",
+      "argparse",
+      "array",
+      "collections",
+      "csv",
+      "datetime",
+      "gzip",
+      "hashlib",
+      "itertools",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "re",
+      "shutil",
+      "statistics",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/02_metagenomics/02_01_inventory_genes.R",
+    "bytes": 23025,
+    "sha256": "5ce4f35b06c370993362176af761988a7215082982e7c61a9a2289a621a587a9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/02_metagenomics/02_02_filter_gene_counts.py",
+    "bytes": 26498,
+    "sha256": "0679954ef616cedae0534bcc6c3fac01e91584827e512468094c1cd10b32a02f",
+    "syntax": "PASS",
+    "functions": [
+      "timestamp_now",
+      "log",
+      "clean_colname",
+      "detect_origin_sample",
+      "parse_float_or_zero",
+      "format_number_for_matrix",
+      "total_bin",
+      "read_metadata",
+      "unique_nonempty",
+      "write_tsv",
+      "write_csv_rows",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "collections",
+      "csv",
+      "datetime",
+      "gzip",
+      "heapq",
+      "math",
+      "os",
+      "pathlib",
+      "re",
+      "sys"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/21_figure6_depth.py",
+    "bytes": 7976,
+    "sha256": "c5d9235971e743b7bb3c36f2b9088481e5d61e1aeecad5a4a2320a9121a9aa35",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/10_00_run_cycles.py",
+    "bytes": 5816,
+    "sha256": "4a0246924ad0af612dfa548a68039bdb6dbe2991c17fa2df7ec035c23f2c6c3b",
+    "syntax": "PASS",
+    "functions": [
+      "run_step",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "check_functional_cycles_inputs",
+      "importlib.metadata",
+      "json",
+      "os",
+      "pathlib",
+      "platform",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/README.md",
+    "bytes": 881,
+    "sha256": "529edb85310c20e0728f281fbb5f051834ca6a2fc9b5e5e4bcb61fda7bec7178"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/10_02_run_nitrogen_depth.py",
+    "bytes": 1588,
+    "sha256": "3fe31299c30e9aa8a38bffe34189599247ce5b7c0bc90556fdb1f469f23eac39",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/10_01_run_expanded.py",
+    "bytes": 2726,
+    "sha256": "7f208b12fdf20c3844656400d69456eb2a26ba089002d4cc62f472a771736303",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "pandas",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/10_01_prepare_inputs.py",
+    "bytes": 2701,
+    "sha256": "3925b8983a8e4e9d136435571b25c157af17d750fc3940192f72a29a0c17aebb",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "check_functional_cycles_inputs",
+      "json",
+      "pandas",
+      "pathlib",
+      "shutil",
+      "sys"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/analysis_specification.json",
+    "bytes": 9927,
+    "sha256": "21910ed5cc51246c615d7e9562486afd43a13119404ea8962ca19e84d96023f4"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_02_extract_IndVal.R",
+    "bytes": 13637,
+    "sha256": "14e62ee6eaea18a3e638ae571aedd07c2414346ad91f455e13f521f1105503ea"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/stream_permutations.R",
+    "bytes": 1158,
+    "sha256": "600e31ae5f65341e8719f3e845fed570fecfc5684b5892b6ff12c9c8998dc020"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/validated_metadata.R",
+    "bytes": 2244,
+    "sha256": "69531206276b142d7bfc39a0046ca09702301f16b0d912f1f61fa73d44c2a19d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_01_global_TITAN.R",
+    "bytes": 30884,
+    "sha256": "2a6bf1890fbd1c7cafcb66eb1590af915b4f65905d0dfda98d74e380747c3787"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_07_assemble_figure2.py",
+    "bytes": 7095,
+    "sha256": "29c626a8769353de687ae8698538b7621d67093591ca9ef9b0dfceb545793643",
+    "syntax": "PASS",
+    "functions": [
+      "validate",
+      "build_figure",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "matplotlib",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_05_depth_TITAN.R",
+    "bytes": 48280,
+    "sha256": "33afe83280a9ab4b3ce35b6db25ae56995b90a6f386f8f5cc68500e61d23e838"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_04_plot_global_TITAN.R",
+    "bytes": 25565,
+    "sha256": "208a7f31a0d1b009a0736a64dc0acc84a5620ce00e7d64a7ebee8d3c86805c1e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_06_extract_figure2.R",
+    "bytes": 3960,
+    "sha256": "de956cb65f7ff1031b0b809b3f9a8e733e07a2083bfa91fdf3c95986db50fbb4"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/04_03_annotate_indicators.R",
+    "bytes": 17121,
+    "sha256": "61fc6d8fef95d0cdec97f674021f1b29cb5693edb682967b3b6ad94af09e5405"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/prepare_global_rng.R",
+    "bytes": 907,
+    "sha256": "538c7c2035dc2b80eab9d33207efc47eed928d07c9ba0866e0f9109bcdec8779"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/04_taxonomic_change_points/checkpoint_boot.R",
+    "bytes": 2057,
+    "sha256": "688da496eddf67eae3a801c19f8478ca38c2bf258fd3c0080b75248cff5c7d75"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/00_preflight/00_01_audit_cohort.R",
+    "bytes": 16883,
+    "sha256": "ab7824fa94504f81b7fa391e4402a3d75164c0aa348b98f48c52a46c2ea36bc2"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/00_preflight/00_02_audit_read_ids.R",
+    "bytes": 20867,
+    "sha256": "2139eb44e3df283fa681b6d59e4db02a17e56fa12bee5945da7bcf5df3ed10d2"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/07_00_select_features.py",
+    "bytes": 13339,
+    "sha256": "f968663ac1132b442a4a64cd3d0a981fdf0cc378acab164ff601e3bae4ef5007",
+    "syntax": "PASS",
+    "functions": [
+      "digest",
+      "clr",
+      "candidates",
+      "rank",
+      "main",
+      "check",
+      "save"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/07_01_run_residual_networks.sh",
+    "bytes": 381,
+    "sha256": "6cfecea35c4ba4ac22fdc2c1d9c6e8dbd3ef6d196c1ad76bfdc00dcac56199b5"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/07_02_run_read_based.sh",
+    "bytes": 3028,
+    "sha256": "2e72d3cead8a1eefca4c852d473a57f587364d544905447d7ac3eb3ab0751a23"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/figure1/requirements.txt",
+    "bytes": 104,
+    "sha256": "ddd0871f20b4dc99c5949f6f7a5253a22d4f229bcac6465ac9caa66ad22e345e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/figure1/inputs_required.tsv",
+    "bytes": 1677,
+    "sha256": "9892b95b91ce109373fe31c26e433428679cc761d13ad0954fdc8072b5c447cf"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/figure1/render_figure1.py",
+    "bytes": 12304,
+    "sha256": "ec41d17e746908b92056e773469599eda3767fb7c22c63a021f6d39ab61e6488",
+    "syntax": "PASS",
+    "functions": [
+      "ellipse",
+      "display_fractions",
+      "export",
+      "main",
+      "axbox",
+      "text",
+      "panel"
+    ],
+    "imports": [
+      "PIL",
+      "__future__",
+      "argparse",
+      "audit_figure1",
+      "cairosvg",
+      "io",
+      "json",
+      "matplotlib",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "re",
+      "scipy.stats",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/03_taxonomic_structure/figure1/audit_figure1.py",
+    "bytes": 15418,
+    "sha256": "57ac9cc8b3fad59f3fb67d7987b6e5baa617c999d970ef61577cc2995bc0253a",
+    "syntax": "PASS",
+    "functions": [
+      "atomic",
+      "csv",
+      "find",
+      "dummy",
+      "design",
+      "fitted_projector",
+      "model_stats",
+      "adjusted_r2",
+      "unique_fractions",
+      "clr",
+      "geometric_median",
+      "tax_frame",
+      "main",
+      "read",
+      "equal"
+    ],
+    "imports": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "io",
+      "json",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "rdata",
+      "scipy",
+      "tempfile",
+      "warnings"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/environment.yml",
+    "bytes": 129,
+    "sha256": "6d0094fce3fe60e070556e33251af4abdb346022fbcaadee2cbb1367261377ec"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/run_figure4.sh",
+    "bytes": 1490,
+    "sha256": "5c35da8b354844ea90b6cdec45edaa4d52eb2199ef77a4bc4407ceedbfacca6d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/config/plot.json",
+    "bytes": 2238,
+    "sha256": "a1e6947be3dda6f5c1341f4069b6251d66c398f3a3f3bd5008d733738c3d8b98"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/code/verify_package.py",
+    "bytes": 1074,
+    "sha256": "00c7fb6337d0678ce4e1221067128db885ae2a4f69fedbf352d1b505db313530",
+    "syntax": "PASS",
+    "functions": [
+      "verify"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/code/assemble_release.py",
+    "bytes": 2711,
+    "sha256": "2e5f65ddd892a1216c99bd3271ccf6f71496abcd8378e14c0a928de678079b3c",
+    "syntax": "PASS",
+    "functions": [
+      "files",
+      "purpose",
+      "assemble"
+    ],
+    "imports": [
+      "argparse",
+      "csv",
+      "hashlib",
+      "json",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/08_figures_tables/figure4_bundle/code/reproduce_figure4.py",
+    "bytes": 16340,
+    "sha256": "3a98ffaa6f33c70859c90360d25efb976dcac442b5fbc14ccab344540818bb61",
+    "syntax": "PASS",
+    "functions": [
+      "sha256",
+      "write_json",
+      "build",
+      "log",
+      "monitor",
+      "check"
+    ],
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "importlib.metadata",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "platform",
+      "resource",
+      "shutil",
+      "sys",
+      "threading",
+      "time",
+      "traceback"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/fit_random_intercept.py",
+    "bytes": 7090,
+    "sha256": "15b919ca327de8bb2127e0df4c7005316dca21044cfc2c846f88332554638c02",
+    "syntax": "PASS",
+    "functions": [
+      "design",
+      "fit",
+      "run",
+      "objective"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/prepare_gene_matrix.py",
+    "bytes": 5939,
+    "sha256": "dc1acad996d5a54de9f3384c1f1e01f043265b7ee5bf7f0a62bafbc5377e6a1c",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "gzip",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/annotate_selected.py",
+    "bytes": 1459,
+    "sha256": "80043beaa89962ab1b1b0e0711548fe14c5744cb99a8bc2e2f6713f1931cf922",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "gzip",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/summarize_models.py",
+    "bytes": 4320,
+    "sha256": "63edd85870ecf23d07b0a0554687a6180e7ca3bb29db551d65431eaf9a589b64",
+    "syntax": "PASS",
+    "functions": [
+      "bh"
+    ],
+    "imports": [
+      "argparse",
+      "fit_random_intercept",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/README_611.md",
+    "bytes": 12074,
+    "sha256": "44d7fad4dfd8fb479d34bb3c28d8ccd53a1fae4b03c87bef0777194a2f7d5b19"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/r_validation/stable_R_derivatives.R",
+    "bytes": 2219,
+    "sha256": "0874880f3c785dc2cd04fc66bc5d0290625c5a05466e880021a41e77f713479e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/read_based/r_validation/validate_lmer.R",
+    "bytes": 2240,
+    "sha256": "5b594b80b679ef9dbe7e9884773b47a41b9f14e53e5ae9f155f1617a832efb41"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/code/611_figures.py",
+    "bytes": 15252,
+    "sha256": "e0c9170a4dde691bc8c1a5b0889867968cbaf97294c16c37c87c2834034b617f",
+    "syntax": "PASS",
+    "functions": [
+      "atomic",
+      "table",
+      "run",
+      "save"
+    ],
+    "imports": [
+      "argparse",
+      "gzip",
+      "io",
+      "itertools",
+      "json",
+      "matplotlib",
+      "matplotlib.backends.backend_pdf",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/code/611_verify.py",
+    "bytes": 4532,
+    "sha256": "42f407dbfcf95add45f6ebaad51e8fb511af3b191d1f71b2228241f53a4bf069",
+    "syntax": "PASS",
+    "functions": [
+      "independent_score",
+      "unit",
+      "parity"
+    ],
+    "imports": [
+      "argparse",
+      "collections",
+      "importlib.util",
+      "itertools",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/code/611_sensitivity_LOLO.py",
+    "bytes": 1861,
+    "sha256": "cbf42f56f2824600930331931a524c48a97bab3f4d2423017f783b79529bbd00",
+    "syntax": "PASS",
+    "functions": [
+      "run"
+    ],
+    "imports": [
+      "argparse",
+      "importlib.util",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/code/611_monotonic.py",
+    "bytes": 15742,
+    "sha256": "232abaaa4b7c28ab65a5d3fcade3f95aaa29bf5846482836f123f409f30d11ef",
+    "syntax": "PASS",
+    "functions": [
+      "write_table",
+      "adjusted",
+      "signed",
+      "design",
+      "tie_key",
+      "null_hist",
+      "exact_lookup",
+      "local_evidence",
+      "exact_p",
+      "pava",
+      "transform",
+      "analyze_slice",
+      "audit_inputs",
+      "run"
+    ],
+    "imports": [
+      "argparse",
+      "functools",
+      "gzip",
+      "hashlib",
+      "io",
+      "itertools",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "sys",
+      "traceback"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/code/611_run_all.py",
+    "bytes": 1103,
+    "sha256": "76585ee60021459982b4fdae3ad2a2b52103d256a9ba4f67dd05b8ffa96f5c67",
+    "syntax": "PASS",
+    "functions": [
+      "load"
+    ],
+    "imports": [
+      "argparse",
+      "importlib.util",
+      "pathlib",
+      "traceback"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/06_gene_associations/ordered_trends/protocol/611_protocolo_aprobado.md",
+    "bytes": 19232,
+    "sha256": "89936a13ffb0051496f5efea6a43c2a740ddcc4a0e0c5dd82cf840307691717f"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/PROTOCOL.md",
+    "bytes": 5204,
+    "sha256": "bcffb43055b89749fadd92afdc87fc2c8a4628214e04a23956d76cb26fcdb75c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/requirements.txt",
+    "bytes": 60,
+    "sha256": "d0066322d3ef6a963dfc3d2534ab36e16274c51b251f0aa9d5e6e4cdfab4504c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/scripts/run_808_landalab.sh",
+    "bytes": 656,
+    "sha256": "49b3c912a6af10fa1004ad4ba48b6ee6f35fc0a6de85806efa1ea794347baa95"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/scripts/808_functional_convergence.py",
+    "bytes": 14671,
+    "sha256": "8eb1e15369a8b4f78667924e5081d61bdc4a1a40768050ca458f09151205c344",
+    "syntax": "PASS",
+    "functions": [
+      "design",
+      "correction",
+      "fl_test",
+      "main",
+      "stat",
+      "log",
+      "ck",
+      "save",
+      "distances",
+      "test"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.linalg",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/scripts/808_validate.py",
+    "bytes": 5326,
+    "sha256": "6cadec9390a57d572e409e6284d1fd532a56da97bbc214ff68b479794689e27a",
+    "syntax": "PASS",
+    "functions": [
+      "ck",
+      "eq",
+      "statistic"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/05_functional_reference/convergence808/scripts/run_808.sh",
+    "bytes": 1364,
+    "sha256": "f0551d20ad4680ca559e6a79fd1d5a505c90eca5e6f8831762516e6cac6abd48"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/nitrogen_depth/inputs.json",
+    "bytes": 1735,
+    "sha256": "e5638a995b3e00e2a58bfd2ad2d0420df4efcab06cddadad59c939ad0e6f0639"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/inputs.json",
+    "bytes": 4641,
+    "sha256": "b55a1584b333ccd0809c70805f1efe797a55117bd068beb793d5899897c22d97"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/manuscript_edits.json",
+    "bytes": 26598,
+    "sha256": "0654df3c49048f6ccf086930fffd9ea9697904fa6c12842381a2912b53b83eb9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/verificar_resultados.py",
+    "bytes": 4455,
+    "sha256": "08426368f663df714b98ddb253d21152bd70cc8367d85a2b5d8eabd522b7b294",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "calibrar_y_verificar",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "stats_cns"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/comparar_analisis_previos.py",
+    "bytes": 4106,
+    "sha256": "82e08bb1d9a509e66a34cf22f830ad358b3cd3c68da9f5f2bb7a80f1df6afa41",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "marker_annotations",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/figuras_cns.py",
+    "bytes": 7678,
+    "sha256": "2d4f16eb6c24f3f2241f86435d57ad20dd1691c58cdcd1e97f5eb650cae3c30d",
+    "syntax": "PASS",
+    "functions": [
+      "save",
+      "labels_axis",
+      "main"
+    ],
+    "imports": [
+      "io",
+      "marker_annotations",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "output_io",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/fit_random_intercept.py",
+    "bytes": 6821,
+    "sha256": "d97afc2bab5b565850cf80ec83641af631448d1f1935ceccf88f64982b9320ec",
+    "syntax": "PASS",
+    "functions": [
+      "design",
+      "fit",
+      "run",
+      "objective"
+    ],
+    "imports": [
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/stats_cns.py",
+    "bytes": 4143,
+    "sha256": "36df157db575dd6f9d718eb7c00be79662223490a48d0bea40ac6f95d00d46e8",
+    "syntax": "PASS",
+    "functions": [
+      "adjust",
+      "depth_test",
+      "profile_matrix",
+      "__init__",
+      "fit",
+      "wild_test",
+      "wild_ci",
+      "permutation_test"
+    ],
+    "imports": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/report_tables.py",
+    "bytes": 1898,
+    "sha256": "388754b38bdc1ff2d674e8d7b353c702efc0bc09f122deacaf3d0a49856b946d",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "marker_annotations",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/ejecutar_cns.py",
+    "bytes": 14049,
+    "sha256": "f0193532121c11cad8ba8e44ed3f29a009273b042c8d9b8e42bcee1bd61e36b8",
+    "syntax": "PASS",
+    "functions": [
+      "bounds",
+      "linear_bounds",
+      "prepare",
+      "main"
+    ],
+    "imports": [
+      "calibrar_y_verificar",
+      "fit_random_intercept",
+      "hashlib",
+      "json",
+      "numpy",
+      "output_io",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "stats_cns",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/verificar_intervalos_HC3.py",
+    "bytes": 1529,
+    "sha256": "675fd5d182b02fac300f0b6364694e45b57e3349c5200eabb43745793afd4270",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "calibrar_y_verificar",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/output_io.py",
+    "bytes": 995,
+    "sha256": "2091f3fbd34cc40eb12784357487c1011048e9bd7337c6dc7273860bc0ac9308",
+    "syntax": "PASS",
+    "functions": [
+      "write_binary",
+      "save_npz"
+    ],
+    "imports": [
+      "hashlib",
+      "io",
+      "numpy",
+      "os",
+      "pathlib",
+      "tempfile"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/calibrar_y_verificar.py",
+    "bytes": 5673,
+    "sha256": "e6ceb1fbefa4249007f99acb8724a65038c6f054003aac4554400cade50b91aa",
+    "syntax": "PASS",
+    "functions": [
+      "designs",
+      "main"
+    ],
+    "imports": [
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy",
+      "stats_cns",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/subunidades_apoyo.py",
+    "bytes": 2161,
+    "sha256": "5455e39871cb686976b9bdec59d5de2496bfef4979d7ccd18ed293df8cf3d96c",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "calibrar_y_verificar",
+      "ejecutar_cns",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats",
+      "stats_cns"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/code/marker_annotations.py",
+    "bytes": 3044,
+    "sha256": "7192e6735d35937f851a8c2081fd6e95eb987f32085e9abcc45472a1e4e0c0ca",
+    "syntax": "PASS",
+    "functions": [
+      "export_guide",
+      "display_rows"
+    ],
+    "imports": [
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/nitrogen_depth/code/19_nitrogen_depth.py",
+    "bytes": 10009,
+    "sha256": "0ad98183a526727ad7f3ac3f1e29586d73696a6901fafebd4d35240551d11537",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "PIL",
+      "base64",
+      "datetime",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.stats",
+      "shutil",
+      "stats_cns",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/nitrogen_depth/code/stats_cns.py",
+    "bytes": 4144,
+    "sha256": "482904322c0c4297cdfb9ce34ab320b90bfc6324dd8aed77f1387406332dc9a2",
+    "syntax": "PASS",
+    "functions": [
+      "adjust",
+      "depth_test",
+      "profile_matrix",
+      "__init__",
+      "fit",
+      "wild_test",
+      "wild_ci",
+      "permutation_test"
+    ],
+    "imports": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/13_compare_nitrogen.py",
+    "bytes": 6166,
+    "sha256": "381b2262284cabe557728ca5b5cdf8ab36feb76263b89d10715e40245c672afd",
+    "syntax": "PASS",
+    "functions": [
+      "read",
+      "bounds"
+    ],
+    "imports": [
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "stats_cns"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/stats_cns.py",
+    "bytes": 4144,
+    "sha256": "482904322c0c4297cdfb9ce34ab320b90bfc6324dd8aed77f1387406332dc9a2",
+    "syntax": "PASS",
+    "functions": [
+      "adjust",
+      "depth_test",
+      "profile_matrix",
+      "__init__",
+      "fit",
+      "wild_test",
+      "wild_ci",
+      "permutation_test"
+    ],
+    "imports": [
+      "numpy",
+      "scipy"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/17_present_expanded.py",
+    "bytes": 10825,
+    "sha256": "5493e793b75c5a2e01297ed6fba77461707c04c758bf37f503922770377f7f89",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "shutil"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/16_build_atlas.py",
+    "bytes": 8684,
+    "sha256": "23d5f77960fb971c15134bfd2cd45050cf47ea95ede4831cb07aec84867f0f89",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "PIL",
+      "base64",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "time",
+      "urllib.request",
+      "xml.etree.ElementTree"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/15_compare_expanded.py",
+    "bytes": 2364,
+    "sha256": "9fad77d68df498cb6e6391c7290e880e4d6e2f3cb98f783659fd255ea1f9e747",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "datetime",
+      "json",
+      "pandas",
+      "pathlib",
+      "re"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/10_functional_cycles/expanded/code/18_report.py",
+    "bytes": 7739,
+    "sha256": "201f21b38f85349a1be50d8e7dfce47dd131c20f005a6edeb88fa167032c0dc4",
+    "syntax": "PASS",
+    "functions": [
+      "md"
+    ],
+    "imports": [
+      "base64",
+      "hashlib",
+      "html",
+      "json",
+      "pandas",
+      "pathlib",
+      "shutil"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/PROTOCOL.md",
+    "bytes": 7017,
+    "sha256": "296d7e9239f13627992d798df3794e33fff3a008efad833a78acbdfe06303056"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/requirements.txt",
+    "bytes": 60,
+    "sha256": "d0066322d3ef6a963dfc3d2534ab36e16274c51b251f0aa9d5e6e4cdfab4504c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/PROTOCOL.md",
+    "bytes": 9275,
+    "sha256": "fbebac89b7c014d373d4064412f132ca7b5ca9782081351cfed764c3ccb2e7e9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/network_statistics.py",
+    "bytes": 3563,
+    "sha256": "fc41dab703c0ca95ed4ec84773c265572e8142505fc9236d29185c2725deebab",
+    "syntax": "PASS",
+    "functions": [
+      "digest",
+      "design",
+      "residual",
+      "adjusted",
+      "correlation",
+      "adjust_p",
+      "pvalue",
+      "schedule",
+      "perm_index",
+      "perm_env"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.stats",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/network_analysis.py",
+    "bytes": 16878,
+    "sha256": "9a9b2a0261d40eef0ed8b1b029dce7ae9ed131ca3206d9c82be2554b3efa4810",
+    "syntax": "PASS",
+    "functions": [
+      "ridge_pipeline",
+      "selected",
+      "metric",
+      "lioness",
+      "adjust_family",
+      "index_inference",
+      "kernel",
+      "gower",
+      "global_tests",
+      "interaction_test",
+      "main",
+      "stat",
+      "log",
+      "ck",
+      "save"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "network_statistics",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.linalg",
+      "scipy.spatial.distance",
+      "scipy.special",
+      "scipy.stats",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/validate_algorithms.py",
+    "bytes": 2409,
+    "sha256": "617546d5be11f2d653a9630b2787345606517dc260c45b7d98d9a52799bd54f1",
+    "syntax": "PASS",
+    "functions": [
+      "main",
+      "fit"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "sklearn.covariance"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/profile_deletion.py",
+    "bytes": 2589,
+    "sha256": "1c9b297f3eb5b319f69001310345d4aef035e6107c5aac211ef498d2ccd34559",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "importlib",
+      "network_statistics",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/ALGORITHM_BENCHMARK.md",
+    "bytes": 4009,
+    "sha256": "e15aa158dc22f9d3134d1205e357816f901df1917cc1e4dffb161893795a4fea"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/parameter_sensitivity.py",
+    "bytes": 5676,
+    "sha256": "e473c04a5542327129a372b150c3472a5bb0f992dd0d5ca70010e2f2976b1f92",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "network_analysis",
+      "network_statistics",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.spatial.distance",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/render_figures.py",
+    "bytes": 12482,
+    "sha256": "c32e08cd74ca58d67aa8872ec953e23fe77737be1fad8f97456b3ff6f00a9fa5",
+    "syntax": "PASS",
+    "functions": [
+      "save",
+      "pstr",
+      "force_layout",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "matplotlib",
+      "matplotlib.collections",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.linalg"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/algorithm_stability.py",
+    "bytes": 8912,
+    "sha256": "dfd01b68d4bee225f48f4f41741ca2664e971629ebd08a04264251fcc01c5957",
+    "syntax": "PASS",
+    "functions": [
+      "estimate",
+      "lioness",
+      "mask",
+      "compare",
+      "compare_samples",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "network_analysis",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.linalg",
+      "scipy.stats",
+      "sklearn",
+      "sklearn.covariance",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/validate_networks.py",
+    "bytes": 8545,
+    "sha256": "1dac50d85f47a8b4fac2681d3bab85090ccab10ce9245cc99c834773bb74ccd2",
+    "syntax": "PASS",
+    "functions": [
+      "ck",
+      "eq",
+      "read",
+      "ridge_woodbury",
+      "select",
+      "met",
+      "independent_lion",
+      "holm"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.linalg",
+      "scipy.spatial.distance",
+      "scipy.special"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/prepare_inputs.py",
+    "bytes": 4642,
+    "sha256": "5acb04c7282c188226e3c0f9771fce3a4fbd6c5a03bc3fd3962bd5e567d91ba2",
+    "syntax": "PASS",
+    "functions": [
+      "clr",
+      "ranking",
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/render_algorithm_stability.py",
+    "bytes": 3652,
+    "sha256": "377e5179c2eaa76a113a19fbdbdf2d4ca499249a806758be97873e1a0de41c4f",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "matplotlib",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/read_based/graphical_lasso_screen.py",
+    "bytes": 2790,
+    "sha256": "53422e1b52df6d6f52027efc90d1e32eaded4ab1a94f654a277a9d969446d36d",
+    "syntax": "PASS",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "argparse",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "sklearn.covariance",
+      "time",
+      "warnings"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/809_profile_deletion.py",
+    "bytes": 2608,
+    "sha256": "1aab2cda4137bedaa4bd29e95cc9e52e140aa2c2e112636a2aaea43858e574f4",
+    "syntax": "PASS",
+    "functions": [],
+    "imports": [
+      "argparse",
+      "importlib",
+      "network_statistics",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/run_809.sh",
+    "bytes": 1484,
+    "sha256": "65515375f1be232a55be2c678fabee564361a5cca17c52c5dd8ee6e99752fdd9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/network_statistics.py",
+    "bytes": 3563,
+    "sha256": "fc41dab703c0ca95ed4ec84773c265572e8142505fc9236d29185c2725deebab",
+    "syntax": "PASS",
+    "functions": [
+      "digest",
+      "design",
+      "residual",
+      "adjusted",
+      "correlation",
+      "adjust_p",
+      "pvalue",
+      "schedule",
+      "perm_index",
+      "perm_env"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.stats",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/run_809_landalab.sh",
+    "bytes": 729,
+    "sha256": "904f09e09f35e14825d6471f29109c5304d707f22a25a1c1e8f5826546d08db1"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/run_809_diagnostic.sh",
+    "bytes": 1782,
+    "sha256": "2587c36956d6a403b8cbb91a79029dc028db0ab0a69a824b82849bfb9adf457d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/809_validate.py",
+    "bytes": 8550,
+    "sha256": "a79bcbdc3e551c3fea0eebde1aab32e4f2d076a8c2aef73bff3330d5b2636907",
+    "syntax": "PASS",
+    "functions": [
+      "ck",
+      "eq",
+      "read",
+      "ridge_woodbury",
+      "select",
+      "met",
+      "independent_lion",
+      "holm"
+    ],
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "scipy.linalg",
+      "scipy.spatial.distance",
+      "scipy.special"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/workflow/07_networks/network809/scripts/809_residual_networks.py",
+    "bytes": 17995,
+    "sha256": "a228096032551440f4d0776bd1cbde96a88df87b81ea285361f254bac46575e2",
+    "syntax": "PASS",
+    "functions": [
+      "ridge_pipeline",
+      "selected",
+      "metric",
+      "lioness",
+      "adjust_family",
+      "index_inference",
+      "kernel",
+      "gower",
+      "global_tests",
+      "interaction_test",
+      "main",
+      "stat",
+      "log",
+      "ck",
+      "save"
+    ],
+    "imports": [
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "matplotlib",
+      "matplotlib.pyplot",
+      "network_statistics",
+      "numpy",
+      "pandas",
+      "pathlib",
+      "platform",
+      "scipy",
+      "scipy.linalg",
+      "scipy.spatial.distance",
+      "scipy.special",
+      "scipy.stats",
+      "shutil",
+      "time"
+    ]
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/functional/clr_200_KO.tsv.gz",
+    "bytes": 51827,
+    "sha256": "a1351bb19840206ec1b2843de3ccf3c242627dcebc7dffc1fa54be4e664cdf3c"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/003b_run_summary.tsv",
+    "bytes": 191,
+    "sha256": "d87374a4b75b6529014ff70a0e83c69176f868572423bc7f5b94e73ff0084f5b"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/historical_metadata.csv",
+    "bytes": 61188,
+    "sha256": "5d6d39297f88d0c57bca2bad7fe070992c9cf0aec79ac8f98d78c51dd3241cb0"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/historical_HI.csv",
+    "bytes": 68154,
+    "sha256": "46fd2f69084ee97790ad8e904ab2291525ac4c7baaf84f9e1a8903883810acc9"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/202_metadata_raw1031_alineada.csv",
+    "bytes": 3120,
+    "sha256": "8232edd8008922d26f289ee8db9e273255bd3c1b360baf277fbe5430fac06993"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/metadata_003b.csv",
+    "bytes": 44937,
+    "sha256": "d9fb0bef5be343d76cdf0bd4ef5b4c7059386e9102e3a670dd67b34a1b3aaf1b"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/convergence808_historical_metadata.csv",
+    "bytes": 45872,
+    "sha256": "a060a89f3788c1ab95d4553098c70b7dd3972a2b6ec5816b2c10510580ae3e51"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/indices/MHI_calibration_57.csv",
+    "bytes": 38270,
+    "sha256": "ef48c2052d985b08893457dfb6f0249e1b0d209cda10aae3a1a749c4e23c413e"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/functional/read_based/QUANTIFICATION.json",
+    "bytes": 2203,
+    "sha256": "4f5d1a4bc8a28262d86490075f2c1048bbc2d22e172f6ae1a6e1ac2608209b0d"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/functional/tables/082A_PFAM_abundance_samples_x_functions.tsv.gz",
+    "bytes": 1008849,
+    "sha256": "55416c0454b3e8440c749bc127918e8f7948446e2d20a1d22b65ae06ee3ca6ba"
+  },
+  {
+    "path": "mangrove-restoration-microbiomes/source_data/functional/tables/082A_KEGG_ko_abundance_samples_x_functions.tsv.gz",
+    "bytes": 786428,
+    "sha256": "9b99bdcb627abcdb10f12ce622e8375f439e569317e0fc99a5013c34ccce35f0"
+  }
+]

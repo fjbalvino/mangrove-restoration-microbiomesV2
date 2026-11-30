@@ -1,6 +1,6 @@
-"""Replot five main and three supplementary figures from included derived data; does not rerun inference."""
+"""Render only hash-verified, freshly calculated numerical outputs."""
 from pathlib import Path
-import json, hashlib, sys
+import json, hashlib, sys, argparse
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -9,8 +9,12 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from scipy.spatial.distance import pdist, squareform
 
-ROOT=Path(__file__).resolve().parent.parent
-DATA=ROOT/'source_data'; FIG=ROOT/'regenerated_figures'
+from study_io import verify_generated, dump, sha256
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--run',type=Path,required=True,help='Completed numerical output')
+args=parser.parse_args()
+ROOT=args.run.resolve();DATA=ROOT/'source_data';FIG=ROOT/'regenerated_figures'
+verification=verify_generated(DATA)
 FIG.mkdir(exist_ok=True)
 meta=pd.read_csv(DATA/'sample_design.tsv',sep='\t').set_index('sample_id')
 env=pd.read_csv(DATA/'environment_51_plot_depth_means.tsv',sep='\t').set_index('sample_id').loc[meta.index]
@@ -42,7 +46,7 @@ def frames(ax):ax.grid(axis='y',alpha=.15,lw=.5);ax.set_axisbelow(True)
 # Figure 1: observed paired environmental profiles. Nutrient scaling is invariant
 # to the fixed unit-conversion factors separating the two archived releases.
 fig,axes=plt.subplots(2,3,figsize=(7.1,5.9))
-env_fields=[('salinity','Salinity','Practical salinity'),('pH','pH','pH'),('redox','Redox potential','Redox potential (mV)'),('ammoniacal_N','Ammoniacal nitrogen','Value / cohort median'),('phosphate','Phosphate','Value / cohort median'),('sulfide','Reported sulfide','Value / cohort median')]
+env_fields=[('salinity','Salinity','Practical salinity'),('pH','pH','pH'),('redox','Redox potential','Redox potential (mV)'),('ammoniacal_N','Ammoniacal nitrogen','Value / cohort median'),('phosphate','Phosphate','Value / cohort median'),('sulfide','Sulfide','Value / cohort median')]
 envsummary={}
 for i,(var,name,ylab) in enumerate(env_fields):
  ax=axes.flat[i]; scaled=env[var]/env[var].median() if i>=3 else env[var]
@@ -202,8 +206,7 @@ fig.subplots_adjust(left=.25,right=.98,top=.87,bottom=.28);save(fig,'Figure_S2_q
 
 
 
-# Figure 3: recovered environmental screen with ecological annotation examples.
-# These are archived aggregate outputs, not new fits or gene-level effect sizes.
+# Figure 3: computed associations and ORA; examples are fixed by KO ID.
 disc=pd.read_csv(DATA/'environment_gene_discoveries.tsv',sep='\t')
 disc=disc[disc.predictor!='MHI'].copy()
 fun=pd.read_csv(DATA/'environment_selected_function_enrichment.tsv',sep='\t')
@@ -211,17 +214,19 @@ fig=plt.figure(figsize=(7.1,3.6))
 gs=fig.add_gridspec(1,2,width_ratios=[1.25,1],wspace=.85)
 ax=fig.add_subplot(gs[0,0])
 labs=['Vegetation\nlandscape','Surface-water\nsignal','Vegetation\nmoisture (NDMI)','Physicochemistry','Nutrients\nand sulfide']
-ax.barh(range(5),disc.common_q10,color=['#bdc6cc','#bdc6cc','#087f8c','#bdc6cc','#087f8c'],height=.65)
+ax.barh(range(5),disc.common_q10,color='#0072b2',height=.65)
 for i,v in enumerate(disc.common_q10):ax.text(v+420,i,f'{v:,}',va='center',fontsize=7.8)
 ax.set_yticks(range(5),labs);ax.invert_yaxis();ax.set_xlim(0,25100)
 ax.set_xticks([0,10000,20000],['0','10,000','20,000']);ax.set_xlabel('Common-slope associations')
 title(ax,'A','Habitat gradients')
-ax.text(0,-.26,'Five axes: one 500,000-test BH family\nCandidate threshold q ≤ 0.10',transform=ax.transAxes,fontsize=7,va='top')
+families=pd.read_csv(DATA/'environment_gene_test_families.tsv',sep='\t')
+family_n=int(families.query('group=="environment" and family=="common"').iloc[0].tests)
+ax.text(0,-.26,f'Five axes: one {family_n:,}-test BH family\nCandidate threshold q ≤ 0.10',transform=ax.transAxes,fontsize=7,va='top')
 ax=fig.add_subplot(gs[0,1])
 ax.axvline(1,color='#777',ls='--',lw=.8)
 for i,r in fun.reset_index(drop=True).iterrows():
- ax.plot([1,r.fold_enrichment],[i,i],color='#087f8c',lw=2)
- ax.scatter(r.fold_enrichment,i,s=45,color='#087f8c',zorder=3)
+ ax.plot([1,r.fold_enrichment],[i,i],color='#0072b2',lw=2)
+ ax.scatter(r.fold_enrichment,i,s=45,color='#0072b2',zorder=3)
  ax.text(r.fold_enrichment+.09,i,f'{r.fold_enrichment:.2f}',va='center',fontsize=8)
 ax.set_yticks(range(3),['Starch\nbinding','Sugar transport\nbinding','Cellulose\nhydrolysis']);ax.invert_yaxis();ax.set_xlim(.75,3.5);ax.set_ylim(2.7,-.7)
 ax.set_xticks([1,2,3]);ax.set_xlabel('Fold enrichment')
@@ -244,7 +249,7 @@ ax.set_xlabel('Median paired log₂(40 / 5 cm) representation')
 title(ax,'A','Functional organization across sediment horizons')
 ax.text(1,-.34,'Teal: panel-wide Holm P < 0.05; black: cycle median',transform=ax.transAxes,ha='right',fontsize=7)
 ax=fig.add_subplot(gs[1]);rows=[]
-for ko,name,chem,clabel in [('K00284','N assimilation','ammoniacal_N','Ammoniacal nitrogen'),('K11180','Sulfur transformation','sulfide','Reported sulfide'),('K00937','P storage','phosphate','Phosphate')]:
+for ko,name,chem,clabel in [('K00284','N assimilation','ammoniacal_N','Ammoniacal nitrogen'),('K11180','Sulfur transformation','sulfide','Sulfide'),('K00937','P storage','phosphate','Phosphate')]:
  r=primary[primary.KO==ko].iloc[0]
  rows.append({'label':name,'kind':'Genetic representation','lower':int(r.disminuyen),'higher':int(r.aumentan),'source':ko})
  wide=env.pivot(index='site_id',columns='depth_cm',values=chem);delta=wide[40]-wide[5]
@@ -260,6 +265,11 @@ ax.set_xticks([-17,-10,0,10,17],['17','10','0','10','17'])
 ax.set_xlabel('Plots with lower values     |     Plots with higher values\n40 cm compared with 5 cm')
 title(ax,'B','Genetic representation and dissolved pools')
 fig.subplots_adjust(left=.29,right=.98,bottom=.12,top=.94)
-pd.DataFrame(rows).to_csv(DATA/'vertical_direction_examples.tsv',sep='\t',index=False)
+pd.DataFrame(rows).to_csv(FIG/'vertical_direction_examples.tsv',sep='\t',index=False)
 save(fig,'Figure_4_vertical_reorganization')
+outputs=sorted(FIG.glob('*.png'))+sorted(FIG.glob('*.pdf'))
+if len(outputs)!=16:raise ValueError('Expected eight PNG and eight PDF figures')
+dump(dict(status='PASS',analysis_manifest_sha256=sha256(ROOT/'analysis_manifest.json'),
+          renderer_sha256=sha256(Path(__file__)),
+          outputs=[dict(file=p.name,sha256=sha256(p)) for p in outputs]),FIG/'figure_manifest.json')
 print('Eight figures written to',FIG)

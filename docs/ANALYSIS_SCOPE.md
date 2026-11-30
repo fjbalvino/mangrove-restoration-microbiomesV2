@@ -1,22 +1,19 @@
 # Analysis scope
 
-## Computed by this repository
+Version 0.2.0 reproduces the manuscript displays from the actual study matrices and field workbook. It replaces the v0.1 workflow that mixed independently calculated marker contrasts with summaries copied from manuscript text.
 
-- Cohort consistency: 51 sample identities, 17 independent plots, nominal horizons 5, 20 and 40 cm. Depth comes from the canonical mapping, never the filename suffix.
-- Paired 40/5-cm marker contrasts from five supplied normalized matrices. Exact two-sided sign tests and Holm correction use a fixed family of 437 KOs; non-estimable entries retain P = 1.
-- Pointwise median intervals, paired directions, ratios and the set retaining support and direction across all five variants.
-- Graphical summaries, figure panels, document assembly, citation numbering and editorial counts.
+## Executed boundary
 
-## Reproduced as reported aggregates
+The input boundary comprises canonical metadata, taxonomic counts, KO/PFAM fragment and RPK matrices, annotation-pattern summaries, the selected gene CLR matrix, gene annotations, KEGG reference snapshots and original field measurements. The normal run refits the selected gene models. Existing model tables serve only as an optional independent comparison at the end.
 
-Environmental gene discovery counts, multiple-testing families, selected rounded enrichment ratios, module sensitivity and environmental stage tests are extracted from identified document snapshots. Source paragraph locations remain in the locally installed provenance records. These are not new model fits.
+Every numerical section of Table 1 and Tables S1–S9 has a producer. Text-only interpretation boundaries and citations remain editorial content. The eight figures are generated directly from the numerical outputs. A partial run cannot obtain complete release status.
 
-The 52/54 overlap of deep conserved-reference component rules is a source-reported aggregate. The operational definitions are included, but the full sample-by-rule evidence matrix is not reconstructed here.
+## Upstream work that this run does not claim to redo
 
-## Frozen analytical results
+FASTQ quality control, mapping, original gene prediction/annotation and the construction of the full read-derived catalogue are upstream of this execution. The original gene export exists as 54 parts; preparation scripts are retained for reconstruction from that export. The present run starts gene inference from the supplied 100,000-by-51 CLR matrix, with the previously defined full-catalogue CLR centre. It does not recompute that centre from only the selected rows.
 
-The package preserves community tests, ordination coordinates, reference-core coverage, stage/bootstrap results, chemical covariation and local-reference contrasts. Figure rendering uses those outputs. This release does not claim to refit those models from their complete upstream matrices.
+The taxonomic matrix in this manuscript is the canonical Kraken2/Bracken-derived matrix. The separate Kaiju analysis is not silently substituted. Deferred exploratory analyses 6.13/6.14 are not added to the manuscript workflow.
 
-## Deferred work
+## Interpretation
 
-The audit linking inherited annotation, reference units, mapped fragments, RPK, KO allocation and normalization requires original server inputs. The complete 100,000-gene model output and 42,770-test enrichment output are not in this compact package. Analyses 6.13/6.14 remain excluded. The completed Kaiju run is not substituted for the canonical Kraken2/Bracken taxonomy.
+The prevalence filter for composition (26 of 51 samples) is distinct from the conserved-reference core. Gene and component presence does not establish complete organism-specific pathways, activity, rates or causation. Local reference proximity is conditional on one sequenced conserved plot per locality. An adjusted nonsignificant stage test is not an equivalence test.

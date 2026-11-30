@@ -1,27 +1,32 @@
-"""Run the manuscript reproduction in dependency order using the active Python."""
+"""Run numerical analyses before rendering. No manuscript text is an input."""
 from pathlib import Path
 import argparse
-import subprocess
-import sys
-ROOT = Path(__file__).resolve().parent.parent
+import os
+import shutil
+from study_io import REPO,run_python
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--archive', type=Path, help='Install the released supplementary ZIP first')
-    args = p.parse_args()
-    def run(script, *extra):
-        subprocess.run([sys.executable, str(ROOT / 'code' / script), *map(str, extra)],
-                       cwd=ROOT, check=True)
-    if args.archive:
-        run('prepare_inputs.py', args.archive.resolve())
-    if not (ROOT / 'inputs/editorial_content.json').exists():
-        p.error('Supply --archive or run code/prepare_inputs.py first')
+    p.add_argument('--inputs',type=Path,required=True,help='inputs.json from 00_prepare_study.py')
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--mode',choices=['full','figures'],default='full')
+    p.add_argument('--use-existing-models',action='store_true')
+    p.add_argument('--workers',type=int,default=2)
+    args=p.parse_args()
+    if args.workers<1:p.error('--workers must be positive')
     if not __debug__:
         p.error('Do not use python -O: numerical validation includes assertions')
-    for script in ('extract_environment_aggregates.py', 'verify_panel_summaries.py',
-                   'render_figures.py', 'build_documents.py'):
-        print(f'Running {script}', flush=True)
-        run(script)
+    if args.mode=='full' and not shutil.which('Rscript'):
+        p.error('Full table reproduction requires Rscript (see environment/README.md). --mode figures explicitly limits execution to the eight-figure calculation.')
+    if args.mode=='full' and args.use_existing_models:
+        p.error('Full reproduction refits the gene models; --use-existing-models is limited to --mode figures')
+    os.environ['OPENBLAS_NUM_THREADS']='1';os.environ['OMP_NUM_THREADS']='1'
+    extra=['--use-existing-models'] if args.use_existing_models else []
+    run_python(REPO/'code/01_compute_figure_data.py','--inputs',args.inputs,'--out',args.out,*extra)
+    if args.mode=='full':run_python(REPO/'code/02_run_full_tables.py','--inputs',args.inputs,'--run',args.out,'--workers',args.workers)
+    run_python(REPO/'code/render_figures.py','--run',args.out)
+    run_python(REPO/'code/04_build_tables.py','--run',args.out,*(['--require-complete'] if args.mode=='full' else []))
+    if args.mode=='full':run_python(REPO/'code/05_validate_outputs.py','--run',args.out,'--inputs',args.inputs)
 
 if __name__ == '__main__':
     main()

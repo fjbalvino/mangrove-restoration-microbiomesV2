@@ -1,17 +1,32 @@
-# Local data contract
+# Data contract and publication inventory
 
-The authorized archive is `Mangrove_Restoration_ISME_Supplementary_Data_1_v0.1.0.zip`. Its SHA-256 and byte count are pinned in `config/bundle.json`. The ZIP has a single `Supplementary_Data_1/` root and an internal `provenance/SHA256SUMS.tsv` covering every other member.
+Input archive names, sizes and SHA-256 identities are fixed in `config/input_archives.json`. `00_prepare_study.py` verifies them before extraction, then writes an analytical file manifest. `load_inputs` rejects changed or missing analytical files.
 
-The importer installs only local, ignored inputs: `source_data/`, `provenance/`, `documents/manuscript.md` and `inputs/editorial_content.json`. It does not import executable archive code, existing figures or generated Word files. The JSON is obtained by literal parsing of the archived editorial constants.
+## Required assets
 
-Key input groups:
+| Asset | Existing container | Role |
+|---|---|---|
+| Canonical 51-sample metadata | `01_Insumos.zip` | 17 complete plot profiles; stage, locality, nominal depth and plot identities |
+| Taxonomic counts and lineages | `01_Insumos.zip` | Community composition and diversity |
+| Complete/supported/both-mates KO/PFAM counts and RPK | nested `matrices_funcionales_reporte.zip` | Reconstruct normalization, eligibility, composition and annotation bounds |
+| Annotation patterns | same functional archive | Distinguish single and multiple annotations conservatively |
+| KEGG pathway links, curated process/rule definitions, reference KO list | nested `Panel_biogeoquimico_CF_51_completo.zip` | Five overlapping ecological panels and 90 component rules |
+| Original field workbook and plot mapping | nested `620_fisicoquimica_GPT_R_v1.zip` | 171 sediment observations from 19 plots and environmental models |
+| Selected CLR/RPK, fragment matrices, metadata, catalogue diagnostics | `Matrices_genicas_Figura4.zip` | Gene inference on 100,000 selected genes; selection does not use predictors |
+| Selected-gene annotations, comparison models and R-validation selections | `Analisis_Figura4.zip` | Enrichment identity and independent numeric audit |
+| KEGG/PFAM reference snapshots | `Paquete_exploracion_funcional_Figura4A.zip` | Annotation names, module definitions and enrichment backgrounds |
+| Full gene export | `genes_figura4_partes_001_de_054.zip` through `054` | Upstream reconstruction; all 54 files located, total 2,671,539,503 bytes |
 
-- `sample_design.tsv`: authoritative sample, plot, locality, stage and depth mapping.
-- Five `*_normalized.tsv` matrices, `catalogue_eligibility.tsv` and `profundidad_437_sensibilidades.tsv`: independent paired-depth verification.
-- `ordination_coordinates.tsv`, community, diversity, core and reference summaries: frozen inputs to figures.
-- Environmental plot–horizon means and the discrepancy record: sediment context and scaling.
-- `provenance/source_snapshots/`: frozen source paragraphs used to reproduce reported environmental aggregates.
-- `catalogo_kegg.tsv`, `operational_rules.tsv`, process definitions and eligibility records: component coverage and interpretation.
-- `documents/manuscript.md` and editorial constants: document text, references, captions and extended methods. They are distributed in Drive, not committed to Git.
+The four required input archives are already available in the project materials. The full gene export is a separate upstream reconstruction asset, not a prerequisite for refitting from the supplied CLR matrix. A future publication data package must include the inputs or durable accessions, reference snapshots, hashes and sample/feature identifiers; a code-only GitHub repository does not by itself distribute those data.
 
-Original Spanish column names are intentional. The extraction script preserves archived values and source precision; it does not harmonize uncertain assay units or replace current metadata with older server releases. All output folders are ignored by Git. A new data release requires a new archive digest and documented version change.
+## Invariants
+
+- Exactly 51 unique samples and 17 plot identifiers; each plot has 5, 20 and 40 cm horizons.
+- Plot identity agrees with `lat_block`; locality and stage do not change within a plot.
+- Matrix sample sets match metadata exactly; identifiers are unique and abundances are finite and nonnegative.
+- Gene-model metadata agree with canonical sample, depth, locality, stage, plot and MHI fields.
+- Canonical stage order is Degraded, Early restoration, Intermediate restoration, Advanced restoration, Conserved.
+- Composition, core and marker-panel filters are distinct. A feature absent from an annotation matrix is not labelled biologically absent.
+- A run directory cannot mix results from a previous run. Numerical manifests and output checksums identify the source of every display.
+
+Private storage identifiers and access credentials are deliberately excluded from the public configuration. No matrices, exported result tables, figures or documents are committed to GitHub.
