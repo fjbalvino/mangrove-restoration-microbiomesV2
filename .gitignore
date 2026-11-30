@@ -1,0 +1,28 @@
+# Data and manuscript content are delivered through Drive, never Git.
+/source_data/
+/provenance/
+/documents/
+/inputs/
+/figures/
+/regenerated_figures/
+/regenerated_documents/
+/verification_report.json
+*.csv
+*.tsv
+*.zip
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.rds
+*.fastq*
+*.bam
+*.fmi
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

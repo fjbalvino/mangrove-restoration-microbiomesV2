@@ -1,0 +1,265 @@
+"""Replot five main and three supplementary figures from included derived data; does not rerun inference."""
+from pathlib import Path
+import json, hashlib, sys
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from scipy.spatial.distance import pdist, squareform
+
+ROOT=Path(__file__).resolve().parent.parent
+DATA=ROOT/'source_data'; FIG=ROOT/'regenerated_figures'
+FIG.mkdir(exist_ok=True)
+meta=pd.read_csv(DATA/'sample_design.tsv',sep='\t').set_index('sample_id')
+env=pd.read_csv(DATA/'environment_51_plot_depth_means.tsv',sep='\t').set_index('sample_id').loc[meta.index]
+coords=pd.read_csv(DATA/'ordination_coordinates.tsv',sep='\t')
+cord={};fractions={}
+for layer in ['Taxonomy','KO','PFAM']:
+    z=coords[coords.layer==layer].set_index('sample_id').loc[meta.index]
+    cord[layer]=z[['PCo1','PCo2']].to_numpy()
+    fractions[layer]=z[['fraction_PCo1','fraction_PCo2']].iloc[0].to_numpy()
+archdist=pd.read_csv(DATA/'beta_distancias.tsv',sep='\t')
+coremeans=pd.read_csv(DATA/'functional_core_plot_mean_summary.tsv',sep='\t').set_index(['locality','restoration4'])
+SITES=['Carmen','Cozumel','Tuxpan']
+STAGES=['Degraded','Early restoration','Intermediate restoration','Advanced restoration','Conserved']
+SHORT=['Degraded','Early','Intermediate','Advanced','Conserved']
+COL={'Carmen':'#087f8c','Cozumel':'#d56b29','Tuxpan':'#6b51a3'}
+DC={5:'#c08b20',20:'#138d84',40:'#283f73'}
+CYC=['C','N','S','P','CH4_C1']; CLAB=['Carbon','Nitrogen','Sulfur','Phosphorus','Methane / C1']
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.labelsize':8,
+ 'axes.titlesize':9,'xtick.labelsize':7.5,'ytick.labelsize':7.5,
+ 'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none'})
+
+def save(fig,name):
+    fig.savefig(FIG/f'{name}.png',dpi=600,bbox_inches='tight',facecolor='white')
+    fig.savefig(FIG/f'{name}.pdf',bbox_inches='tight',facecolor='white')
+    plt.close(fig)
+def title(ax,letter,text):ax.set_title(f'{letter}  {text}',loc='left',fontweight='bold',pad=8)
+def frames(ax):ax.grid(axis='y',alpha=.15,lw=.5);ax.set_axisbelow(True)
+
+# Figure 1: observed paired environmental profiles. Nutrient scaling is invariant
+# to the fixed unit-conversion factors separating the two archived releases.
+fig,axes=plt.subplots(2,3,figsize=(7.1,5.9))
+env_fields=[('salinity','Salinity','Practical salinity'),('pH','pH','pH'),('redox','Redox potential','Redox potential (mV)'),('ammoniacal_N','Ammoniacal nitrogen','Value / cohort median'),('phosphate','Phosphate','Value / cohort median'),('sulfide','Reported sulfide','Value / cohort median')]
+envsummary={}
+for i,(var,name,ylab) in enumerate(env_fields):
+ ax=axes.flat[i]; scaled=env[var]/env[var].median() if i>=3 else env[var]
+ for site in SITES:
+  g=env[env.locality==site]
+  for plot,h in g.groupby('site_id'):
+   h=h.sort_values('depth_cm'); ax.plot(h.depth_cm,scaled.loc[h.index],color=COL[site],alpha=.25,lw=.65)
+  med=pd.DataFrame({'depth':g.depth_cm,'value':scaled.loc[g.index]}).groupby('depth').value.median()
+  ax.plot(med.index,med.values,'o-',color=COL[site],ms=4,lw=1.8,label=site)
+ wide=env.pivot(index='site_id',columns='depth_cm',values=var)
+ delta=wide[40]-wide[5]
+ envsummary[var]={'increase':int((delta>0).sum()),'decrease':int((delta<0).sum()),'median_5':float(wide[5].median()),'median_20':float(wide[20].median()),'median_40':float(wide[40].median())}
+ ax.set_xticks([5,20,40]);ax.set_xlabel('Nominal depth (cm)');ax.set_ylabel(ylab)
+ title(ax,chr(65+i),name);frames(ax)
+fig.legend([Line2D([],[],color=COL[s],marker='o',lw=1.6,ms=4) for s in SITES],SITES,loc='upper center',ncol=3,frameon=False)
+fig.subplots_adjust(left=.10,right=.98,bottom=.10,top=.89,wspace=.45,hspace=.62)
+save(fig,'Figure_1_environment')
+
+# Figure 2 integrates complete-community structure and retained repertoire.
+fig,axs=plt.subplots(2,2,figsize=(7.1,6.3),gridspec_kw={'height_ratios':[1,1.05]})
+for ax,layer,letter in zip(axs[0],['Taxonomy','KO'],['A','B']):
+ pts=cord[layer][:,:2]
+ for site in SITES:
+  for depth,marker in [(5,'o'),(20,'s'),(40,'^')]:
+   ix=(meta.locality==site)&(meta.depth_cm==depth)
+   ax.scatter(*pts[ix].T,s=22,marker=marker,color=COL[site],edgecolors='white',lw=.35,zorder=3)
+ for plot,g in meta.groupby('plot'):
+  ix=meta.index.get_indexer(g.sort_values('depth_cm').index)
+  ax.plot(*pts[ix].T,lw=.55,color=COL[g.locality.iloc[0]],alpha=.3,zorder=1)
+ title(ax,letter,'Taxonomic composition' if layer=='Taxonomy' else 'Functional composition (KO)')
+ ax.set_xlabel(f'PCo1 ({100*fractions[layer][0]:.1f}%)');ax.set_ylabel(f'PCo2 ({100*fractions[layer][1]:.1f}%)')
+ ax.axhline(0,lw=.4,color='.85');ax.axvline(0,lw=.4,color='.85')
+beta=pd.read_csv(DATA/'beta_panorama.tsv',sep='\t')
+ax=axs[1,0]; labels=['Locality','Stage','Depth'];factors=['Sitio','Condición','Profundidad']
+grid=np.array([[beta.query('matriz==@l and factor==@f').iloc[0].R2_parcial for f in factors] for l in ['Taxonomía','KO','PFAM']])
+ax.imshow(grid,cmap='Blues',vmin=0,vmax=.32,aspect='auto')
+for y,l in enumerate(['Taxonomía','KO','PFAM']):
+ for x,f in enumerate(factors):
+  row=beta.query('matriz==@l and factor==@f').iloc[0]
+  ptxt=f'{row.p_Holm:.4f}' if row.p_Holm<.01 else f'{row.p_Holm:.3f}'
+  ax.text(x,y,f'{row.R2_parcial:.3f}\nP={ptxt}',ha='center',va='center',fontsize=7.8,color='white' if row.R2_parcial>.22 else '#222')
+ax.set_xticks(range(3),labels);ax.set_yticks(range(3),['Taxonomy','KO','PFAM']);title(ax,'C','Conditional variation and adjusted tests')
+ax.tick_params(length=0);ax.spines[:].set_visible(False)
+ax=axs[1,1]
+grid=np.array([[coremeans.loc[(s,t),'KO'] for t in STAGES] for s in SITES])
+ax.imshow(grid,cmap='YlGnBu',vmin=95,vmax=100,aspect='auto')
+for y in range(3):
+ for x in range(5):ax.text(x,y,f'{grid[y,x]:.1f}',ha='center',va='center',fontsize=7.8,color='white' if grid[y,x]>98.8 else '#222')
+ax.set_xticks(range(5),['D','E','I','A','C']);ax.set_yticks(range(3),SITES);ax.tick_params(length=0);ax.spines[:].set_visible(False)
+title(ax,'D','Reference KO repertoire retained (%)')
+ax.set_xlabel('Restoration stage; conserved = 100% by definition')
+handles=[Line2D([],[],marker='o',ls='',color=COL[s],label=s,ms=4) for s in SITES]+[Line2D([],[],marker=m,ls='',color='.35',label=f'{d} cm',ms=4) for d,m in [(5,'o'),(20,'s'),(40,'^')]]
+fig.legend(handles=handles,loc='upper center',ncol=6,frameon=False,handletextpad=.3,columnspacing=1)
+fig.subplots_adjust(left=.11,right=.98,top=.88,bottom=.10,wspace=.4,hspace=.68)
+save(fig,'Figure_2_structure_and_core')
+
+# Figure 3: full unique panel followed by compact process summaries.
+depth=pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv',sep='\t')
+primary=depth.query('variant=="primary"').copy(); assert len(primary)==437
+depthcycle=pd.read_csv(DATA/'depth_by_cycle.tsv',sep='\t').query('variant=="primary"').copy()
+coverage=pd.read_csv(DATA/'cobertura_ciclos.tsv',sep='\t').set_index('ciclo')
+proc=pd.read_csv(DATA/'procesos_y_quimica_pruebas.tsv',sep='\t')
+proc=proc[proc.unidad=='log2_genetico'].copy()
+assert len(proc)==17
+labels={'rbcL':'rbcL · carbon fixation','aclAB':'AclAB · citrate cleavage','Pta_AckA':'Pta–AckA · acetyl-CoA / acetate','CoxLMS':'CoxLMS · carbon monoxide oxidation',
+ 'nrfA':'nrfA · nitrite reduction to ammonium','nirBD':'NirBD · nitrite reduction','ureABC':'UreABC · urea hydrolysis','cynS':'cynS · cyanate conversion',
+ 'AprAB':'AprAB · APS transformations','DsrAB':'DsrAB · sulfite transformations','Sqr':'Sqr · sulfide oxidation','SoxAXBYZ':'SoxAXBYZ · sulfur oxidation',
+ 'PstSCAB':'PstSCAB · phosphate uptake','PhoA':'PhoA · phosphomonoester hydrolysis','PhoD':'PhoD · organic phosphorus hydrolysis','PPX':'PPX · polyphosphate hydrolysis','Hps_Phi':'Hps–Phi · formaldehyde assimilation'}
+fig=plt.figure(figsize=(7.1,8.0));gs=fig.add_gridspec(2,2,height_ratios=[1,1.9],width_ratios=[1,1.1],hspace=.45,wspace=.35)
+ax=fig.add_subplot(gs[0,0]);yy=np.arange(5)
+left=np.zeros(5)
+for field,color,name in [('evaluados','#087f8c','Positive in all 51'),('no_elegibles_con_fila','#d6a74a','Available; not eligible'),('sin_fila','#dadada','No matrix row')]:
+ vals=coverage.loc[CYC,field].values
+ ax.barh(yy,vals,left=left,height=.65,color=color,label=name);left+=vals
+ for y,v in enumerate(vals):
+  if v>=26:ax.text(left[y]-v/2,y,str(v),va='center',ha='center',fontsize=7,color='white' if field=='evaluados' else '#222')
+ax.set_yticks(yy,CLAB);ax.invert_yaxis();ax.set_xlabel('Catalogued orthologues');title(ax,'A','Panel coverage')
+ax.legend(loc='upper center',bbox_to_anchor=(.5,-.28),frameon=False,fontsize=6.7,ncol=1)
+ax=fig.add_subplot(gs[0,1]);rng=np.random.default_rng(28)
+for i,cy in enumerate(CYC):
+ d=depthcycle[depthcycle.cycle==cy]; assert len(d)==coverage.loc[cy,'evaluados']; sig=d.p_Holm_437<.05
+ jitter=rng.uniform(-.24,.24,len(d));ax.scatter(d.mediana_log2,i+jitter,s=7,c=np.where(sig,'#166e72','#c6c6c6'),alpha=.8,lw=0)
+ ax.plot([d.mediana_log2.median()]*2,[i-.29,i+.29],color='#222',lw=1.4)
+ax.axvline(0,color='#555',ls='--',lw=.7);ax.set_yticks(range(5),[f'{a} ({coverage.loc[c,"evaluados"]})' for a,c in zip(CLAB,CYC)]);ax.invert_yaxis()
+ax.set_xlabel('Median log₂(40 / 5 cm)');title(ax,'B','All eligible markers')
+ax.text(.98,-.31,'Teal: Holm P < 0.05 across 437 unique KOs\nGrey: other estimates; black: cycle median',transform=ax.transAxes,ha='right',va='top',fontsize=6.8)
+ax=fig.add_subplot(gs[1,:]); ys=[]; names=[]; ticks=[]; rownum=0
+for cy,cyname in zip(CYC,CLAB):
+ d=proc[proc.cycle==cy]
+ for _,r in d.iterrows():
+  y=rownum;rownum+=1
+  ax.plot([r.IC_mediana_log2_inferior,r.IC_mediana_log2_superior],[y,y],color=COL['Carmen'],lw=1.1)
+  ax.scatter(r.mediana_log2,y,color=COL['Carmen'],s=22,zorder=3)
+  names.append(labels[r.proceso]);ticks.append(y)
+  ax.text(1.15,y,f'{r.razon_mediana:.2f}    {int(r.disminuyen)}/17',ha='left',va='center',fontsize=7.2)
+ if cy!='CH4_C1':
+  ax.axhline(rownum-.5,color='.88',lw=.6);rownum+=.7
+ax.axvline(0,color='#555',ls='--',lw=.7);ax.set_yticks(ticks,names);ax.invert_yaxis();ax.set_xlim(-4.4,2.3)
+ax.set_xticks([-4,-3,-2,-1,0,1]);ax.set_xlabel('Median log₂(40 / 5 cm), with pointwise 95.1% interval')
+title(ax,'C','Selected process summaries across all five panels')
+ax.text(1.15,-1.15,'Ratio   Lower at 40 cm',fontsize=7.2,ha='left',va='center')
+fig.subplots_adjust(left=.34,right=.98,bottom=.07,top=.94)
+# Top-left needs more horizontal room than the process-label margin permits.
+pos=fig.axes[0].get_position();fig.axes[0].set_position([.13,pos.y0,.34,pos.height])
+pos=fig.axes[1].get_position();fig.axes[1].set_position([.64,pos.y0,.33,pos.height])
+save(fig,'Figure_S3_process_details')
+
+# Figure 4: complete functional composition, plot-level points, no hypothetical trajectory.
+fig,axes=plt.subplots(3,3,figsize=(7.1,6.5),sharex=True,sharey=True)
+dist=archdist.query('matriz=="KO" and estadio!="Conserved"').copy()
+for i,depthval in enumerate([5,20,40]):
+ for j,site in enumerate(SITES):
+  ax=axes[i,j];g=dist[(dist.cm==depthval)&(dist.sitio==site)].copy()
+  baseline=float(g[g.estadio=='Degraded'].distancia.iloc[0]);g['delta']=g.distancia-baseline
+  for k,stage in enumerate(STAGES[:-1]):
+   h=g[g.estadio==stage];xx=k+np.linspace(-.07,.07,len(h)) if len(h)>1 else [k]
+   ax.scatter(xx,h.delta,s=32,color=COL[site],edgecolor='white',lw=.5,zorder=3)
+   ax.plot([k-.14,k+.14],[h.delta.mean()]*2,color='#222',lw=1.1)
+  ax.axhspan(-80,0,color='#eaf2f1');ax.axhline(0,color='#666',ls='--',lw=.7)
+  title(ax,chr(65+i*3+j),f'{site} · {depthval} cm');ax.set_xticks(range(4),['D','E','I','A']);ax.set_ylim(-48,38)
+  if j==0:ax.set_ylabel('Distance contrast to\nlocal degraded plot')
+  if i==2:ax.set_xlabel('Restoration stage')
+fig.subplots_adjust(left=.13,right=.98,bottom=.09,top=.94,wspace=.25,hspace=.55)
+save(fig,'Figure_5_reference_proximity')
+
+# Supplementary 1: diversity and within-locality composition effect sizes.
+hill=pd.read_csv(DATA/'hill_sample_values.tsv',sep='\t');hstats=pd.read_csv(DATA/'hill_depth_tests.tsv',sep='\t')
+fig,axes=plt.subplots(2,3,figsize=(7.1,5.2))
+for j,layer in enumerate(['Taxonomía','KO','PFAM']):
+ ax=axes[0,j]
+ for site in SITES:
+  g=hill[hill.locality==site]
+  for plot,q in g.groupby('lat_block'):
+   q=q.sort_values('depth_cm');ax.plot(q.depth_cm,q[layer],lw=.6,color=COL[site],alpha=.23)
+  med=g.groupby('depth_cm')[layer].median();ax.plot(med.index,med,'o-',lw=1.5,ms=3,color=COL[site])
+ ax.set_xticks([5,20,40]);ax.set_xlabel('Nominal depth (cm)');ax.set_ylabel('Hill diversity (q = 1)');title(ax,chr(65+j),'Taxonomy' if j==0 else layer)
+ ax=axes[1,j];s=pd.read_csv(DATA/'beta_profundidad.tsv',sep='\t').query('matriz==@layer').set_index('sitio')
+ ax.barh(range(3),s.loc[SITES,'R2_parcial'],color=[COL[x] for x in SITES],height=.55)
+ for i,site in enumerate(SITES):ax.text(.02,i,f'P = {s.loc[site,"p_Holm"]:.4f}',va='center',color='white',fontsize=6.4)
+ ax.set_yticks(range(3),SITES);ax.invert_yaxis();ax.set_xlim(0,.55);ax.set_xlabel('Within-plot depth R²');title(ax,chr(68+j),'Composition by depth')
+fig.subplots_adjust(left=.13,right=.98,top=.94,bottom=.1,wspace=.5,hspace=.6);save(fig,'Figure_S1_diversity_and_depth')
+
+# Supplementary 2: reference-gene/assignment sensitivity, fixed marker selection.
+selected=['K01601','K00284','K15864','K11180','K00937','K08093','K08094']
+names=['rbcL','gltS','nirS-like','dsrA','ppk1','hps','phi'];variants=['primary','fractional','reference56','both_mates','supported_fractional']
+assert set(variants)==set(depth.variant)
+fig,ax=plt.subplots(figsize=(7.1,3.8));grid=np.array([[depth.query('KO==@ko and variant==@v').iloc[0].razon_mediana for v in variants] for ko in selected])
+ax.imshow(np.log2(grid),cmap='BrBG',vmin=-2,vmax=2,aspect='auto')
+for y,ko in enumerate(selected):
+ for x,v in enumerate(variants):
+  r=depth.query('KO==@ko and variant==@v').iloc[0];ax.text(x,y,f'{r.razon_mediana:.2f}'+('*' if r.p_Holm_437<.05 else ''),ha='center',va='center',fontsize=9,color='white' if abs(np.log2(r.razon_mediana))>1.3 else '#222')
+ax.set_yticks(range(7),[f'{a} ({b})' for a,b in zip(names,selected)])
+ax.set_xticks(range(5),['Primary','Fractional','56 references','Both mates','Broader consensus'],rotation=15,ha='right');ax.tick_params(length=0);ax.spines[:].set_visible(False)
+ax.set_title('Paired 40/5 cm ratios across quantification alternatives',fontweight='bold',pad=12)
+fig.subplots_adjust(left=.25,right=.98,top=.87,bottom=.28);save(fig,'Figure_S2_quantification_sensitivity')
+
+
+
+
+# Figure 3: recovered environmental screen with ecological annotation examples.
+# These are archived aggregate outputs, not new fits or gene-level effect sizes.
+disc=pd.read_csv(DATA/'environment_gene_discoveries.tsv',sep='\t')
+disc=disc[disc.predictor!='MHI'].copy()
+fun=pd.read_csv(DATA/'environment_selected_function_enrichment.tsv',sep='\t')
+fig=plt.figure(figsize=(7.1,3.6))
+gs=fig.add_gridspec(1,2,width_ratios=[1.25,1],wspace=.85)
+ax=fig.add_subplot(gs[0,0])
+labs=['Vegetation\nlandscape','Surface-water\nsignal','Vegetation\nmoisture (NDMI)','Physicochemistry','Nutrients\nand sulfide']
+ax.barh(range(5),disc.common_q10,color=['#bdc6cc','#bdc6cc','#087f8c','#bdc6cc','#087f8c'],height=.65)
+for i,v in enumerate(disc.common_q10):ax.text(v+420,i,f'{v:,}',va='center',fontsize=7.8)
+ax.set_yticks(range(5),labs);ax.invert_yaxis();ax.set_xlim(0,25100)
+ax.set_xticks([0,10000,20000],['0','10,000','20,000']);ax.set_xlabel('Common-slope associations')
+title(ax,'A','Habitat gradients')
+ax.text(0,-.26,'Five axes: one 500,000-test BH family\nCandidate threshold q ≤ 0.10',transform=ax.transAxes,fontsize=7,va='top')
+ax=fig.add_subplot(gs[0,1])
+ax.axvline(1,color='#777',ls='--',lw=.8)
+for i,r in fun.reset_index(drop=True).iterrows():
+ ax.plot([1,r.fold_enrichment],[i,i],color='#087f8c',lw=2)
+ ax.scatter(r.fold_enrichment,i,s=45,color='#087f8c',zorder=3)
+ ax.text(r.fold_enrichment+.09,i,f'{r.fold_enrichment:.2f}',va='center',fontsize=8)
+ax.set_yticks(range(3),['Starch\nbinding','Sugar transport\nbinding','Cellulose\nhydrolysis']);ax.invert_yaxis();ax.set_xlim(.75,3.5);ax.set_ylim(2.7,-.7)
+ax.set_xticks([1,2,3]);ax.set_xlabel('Fold enrichment')
+title(ax,'B','Carbon acquisition')
+ax.text(0,-.26,'Selected annotations among negative\nNDMI associations; enrichment q ≤ 0.10',transform=ax.transAxes,fontsize=7,va='top')
+fig.subplots_adjust(left=.18,right=.98,top=.88,bottom=.27)
+save(fig,'Figure_3_environmental_functions')
+
+# Figure 4: quantitative vertical organization and chemical pool directions.
+# Representative single markers are named by function; identities stay in S5.
+fig=plt.figure(figsize=(7.1,6.0));gs=fig.add_gridspec(2,1,height_ratios=[1,1.15],hspace=.8)
+ax=fig.add_subplot(gs[0]);rng=np.random.default_rng(28)
+for i,cy in enumerate(CYC):
+ d=depthcycle[depthcycle.cycle==cy];sig=d.p_Holm_437<.05
+ ax.scatter(d.mediana_log2,i+rng.uniform(-.23,.23,len(d)),s=9,c=np.where(sig,'#087f8c','#c4c9cd'),alpha=.8,lw=0)
+ ax.plot([d.mediana_log2.median()]*2,[i-.28,i+.28],color='#222',lw=1.5)
+ax.axvline(0,color='#666',ls='--',lw=.8)
+ax.set_yticks(range(5),[f'{lab} (n={coverage.loc[cy,"evaluados"]})' for cy,lab in zip(CYC,CLAB)]);ax.invert_yaxis()
+ax.set_xlabel('Median paired log₂(40 / 5 cm) representation')
+title(ax,'A','Functional organization across sediment horizons')
+ax.text(1,-.34,'Teal: panel-wide Holm P < 0.05; black: cycle median',transform=ax.transAxes,ha='right',fontsize=7)
+ax=fig.add_subplot(gs[1]);rows=[]
+for ko,name,chem,clabel in [('K00284','N assimilation','ammoniacal_N','Ammoniacal nitrogen'),('K11180','Sulfur transformation','sulfide','Reported sulfide'),('K00937','P storage','phosphate','Phosphate')]:
+ r=primary[primary.KO==ko].iloc[0]
+ rows.append({'label':name,'kind':'Genetic representation','lower':int(r.disminuyen),'higher':int(r.aumentan),'source':ko})
+ wide=env.pivot(index='site_id',columns='depth_cm',values=chem);delta=wide[40]-wide[5]
+ rows.append({'label':clabel,'kind':'Dissolved pool','lower':int((delta<0).sum()),'higher':int((delta>0).sum()),'source':chem})
+for i,r in enumerate(rows):
+ color='#087f8c' if r['kind']=='Genetic representation' else '#d18c35'
+ ax.barh(i,-r['lower'],color=color,height=.65);ax.barh(i,r['higher'],color=color,height=.65)
+ if r['lower']:ax.text(-r['lower']-.4,i,str(r['lower']),ha='right',va='center',fontsize=8)
+ if r['higher']:ax.text(r['higher']+.4,i,str(r['higher']),ha='left',va='center',fontsize=8)
+ if i in [1,3]:ax.axhline(i+.5,color='.88',lw=.7)
+ax.axvline(0,color='#555',lw=.8);ax.set_yticks(range(6),[r['label'] for r in rows]);ax.invert_yaxis();ax.set_xlim(-21,21)
+ax.set_xticks([-17,-10,0,10,17],['17','10','0','10','17'])
+ax.set_xlabel('Plots with lower values     |     Plots with higher values\n40 cm compared with 5 cm')
+title(ax,'B','Genetic representation and dissolved pools')
+fig.subplots_adjust(left=.29,right=.98,bottom=.12,top=.94)
+pd.DataFrame(rows).to_csv(DATA/'vertical_direction_examples.tsv',sep='\t',index=False)
+save(fig,'Figure_4_vertical_reorganization')
+print('Eight figures written to',FIG)
