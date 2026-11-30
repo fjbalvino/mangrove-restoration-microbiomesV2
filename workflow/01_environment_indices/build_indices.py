@@ -77,6 +77,7 @@ def calculate(paths, out):
     for i in range(3):m[f'ECI_PC{i+1}']=score[:,i]
     write(pd.DataFrame(rotation,index=variables,columns=[f'PC{i+1}' for i in range(rotation.shape[1])]),out/'ECI_loadings.tsv',index=True)
     cal=pd.read_csv(paths['indices']/'MHI_calibration.csv').set_index('sample_id',verify_integrity=True)
+    write(cal[['locality','restoration4','depth_cm','lat_block']],out/'MHI_calibration_design.tsv',index=True)
     mhi,parameters=environmental_mhi(cal)
     m['MHI_local']=mhi.loc[m.index,'MHI_local']
     write(mhi,out/'MHI_calibration_scores.tsv',index=True);write(parameters,out/'MHI_calibration_parameters.tsv')

@@ -4,7 +4,7 @@
 
 **Analysis:** `render_figures.py` draws one or all figures. `build_tables.py` exports manuscript table sections. Neither script reads document text, captions or old result tables.
 
-**Outputs:** Five main and three supplementary figures (600-dpi PNG/vector PDF); 26 TSV sections of Table 1 and S1–S9.
+**Outputs:** Five main and three analytical supplementary figures (S6–S8) (600-dpi PNG/vector PDF); 28 TSV sections of Table 1 and S1–S10.
 
 From the repository root, run this module together with its prerequisites in a new output directory:
 
@@ -38,3 +38,7 @@ The upper dashed profile is an unscaled conceptual guide to the hypothesis of pr
 The nine observed panels retain the plot-level KO Aitchison distances. For each locality and depth, the renderer subtracts the degraded-to-conserved distance from each plot-to-conserved distance. Zero is the degraded baseline; negative values indicate closer proximity to conserved than that baseline, and positive values indicate greater distance. A negative contrast does not imply equivalence to conserved conditions. Points are plots and black ticks are stage means; the cross-sectional stage comparisons do not follow plots through time.
 
 The renderer exports every observed distance, baseline and contrast to `Figure_5_plot_contrasts.tsv`. It generates the caption from the numerical outputs, including the exact-test result in `global_reference_contrasts.tsv`. The PNG and vector PDF include the same conceptual guide and reading key.
+
+## Field context (Figures S1–S5)
+
+`render_field_context.py --input data/field_context --out RUN/figures` composes the original map and field photographs with Python. It preserves photographic content and removes only the phone-interface margins from sampling images through an explicit rectangular crop. Outputs use 600-dpi PNG and PDF; embedded source photographs retain their native optical resolution. Source credits appear in the manuscript captions.

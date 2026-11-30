@@ -1,6 +1,6 @@
 # Mangrove restoration microbiomes V2
 
-Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.3.0 rebuilds environmental indices, gene selection, models, five main figures, three supplementary figures and the numerical sections of Table 1 and Tables S1–S9 from the study data.
+Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.3.1 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
 
 The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
@@ -21,16 +21,16 @@ This executes `00 → 01 → 02 → 03 → 05 → 06 → 09 → 10 → 08`. Figu
 | Directory under `workflow/` | Purpose | Manuscript outputs |
 | --- | --- | --- |
 | [00_preflight](workflow/00_preflight) | Check sample identities, matrix alignment and complete depth profiles | Table 1, S1 |
-| [01_environment_indices](workflow/01_environment_indices) | Rebuild environmental axes, MHI and HI; analyse field measurements | Figure 1; S2, S8A |
+| [01_environment_indices](workflow/01_environment_indices) | Rebuild environmental axes, MHI and HI; analyse field measurements | Figure 1; S2, S8A, S10 |
 | [02_metagenomics](workflow/02_metagenomics) | Prepare KO/PFAM matrices; filter full gene counts and calculate CLR before variable-gene selection | Inputs for composition, gene models and cycles |
-| [03_taxonomic_structure](workflow/03_taxonomic_structure) | Diversity, taxonomic composition and joint taxonomic/functional comparisons; optional distributional screening | Figures 2A–C, S1; S3, S6 |
+| [03_taxonomic_structure](workflow/03_taxonomic_structure) | Diversity, taxonomic composition and joint taxonomic/functional comparisons; optional distributional screening | Figures 2A–C, S6; S3, S6 |
 | [04_taxonomic_change_points](workflow/04_taxonomic_change_points) | Global and depth-specific TITAN2 | Optional analysis; outside the current manuscript |
 | [05_functional_reference](workflow/05_functional_reference) | Functional composition, conserved-reference repertoire and reference proximity | Figures 2D, 5; S3D, S4, S7 |
 | [06_gene_associations](workflow/06_gene_associations) | Fit gene CLR mixed models with common and depth-specific environmental associations | Figure 3A; S8B–D |
 | [07_networks](workflow/07_networks) | Document exclusion of networks from the current manuscript | No active analysis |
-| [08_figures_tables](workflow/08_figures_tables) | Assemble figures and tables from newly computed numerical results | Figures 1–5, S1–S3; Table 1, S1–S9 |
+| [08_figures_tables](workflow/08_figures_tables) | Assemble figures and tables from newly computed numerical results | Figures 1–5, S1–S8; Table 1, S1–S10 |
 | [09_environment_enrichment](workflow/09_environment_enrichment) | KO/PFAM overrepresentation and potential KEGG modules by environmental axis and sign | Figure 3B; S8E–F |
-| [10_functional_cycles](workflow/10_functional_cycles) | Carbon, nitrogen, sulfur, phosphorus and methane/C1; stage tests, paired depth contrasts and quantification sensitivity | Figure 4, S2–S3; S5, S7, S9 |
+| [10_functional_cycles](workflow/10_functional_cycles) | Carbon, nitrogen, sulfur, phosphorus and methane/C1; stage tests, paired depth contrasts and quantification sensitivity | Figure 4, S7–S8; S5, S7, S9 |
 
 Joint community quantities are calculated once in module 03 because the three data layers share the same nine-test correction family. Module 05 adds the R sensitivity, dispersion and reference models. [The display map](docs/MANUSCRIPT_WORKFLOW.md) identifies these shared dependencies explicitly.
 
@@ -65,7 +65,7 @@ The accompanying `Mangrove_Restoration_Input_Data_v0.3.0.zip` contains measureme
 
 The workflow starts from quantified matrices and counts. It does not claim to rerun FASTQ trimming, mapping, reference construction or nucleotide-unit-to-function aggregation. The supplied functional matrices are the input boundary for that part of the analysis. HI uses its original fixed taxonomic CLR calibration, while its residualization, PCA and sign orientation are recomputed. No previous fitted models, manuscript paragraphs or figure values are analytical inputs.
 
-GitHub contains code, configuration and documentation. Input data, fitted models, tables and images are kept outside version control.
+GitHub contains code, configuration and documentation. Large input archives are distributed separately; generated models, tables and figures are kept outside version control.
 
 ## Check the software
 

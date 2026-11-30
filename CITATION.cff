@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the associated manuscript; publication metadata will be added on acceptance."
-title: "Locality and depth structure sediment microbiomes across mangrove restoration stages: analysis code"
+title: "Depth structures a shared microbial functional repertoire across mangrove restoration stages: analysis code"
 type: software
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-11-30
 authors:
   - family-names: Balvino-Olvera

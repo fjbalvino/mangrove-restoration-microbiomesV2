@@ -80,8 +80,21 @@ def tables(run,complete=False):
         emit('Table_S3D_dispersion','Functional stage dispersion',pd.read_csv(tab/'602_BETADISPER_results.tsv',sep='\t'),['KO/PFAM RPK and fragment matrices'])
     else:missing.extend(['Table_S2B: execute environmental R models','Table_S3D: execute functional R sensitivities and dispersion'])
     stage=d/'stage_tests_5_variants.tsv'
-    if stage.exists():emit('Table_S7_stage_tests','Full stage/bootstrap families',read(stage.name),['five normalized matrices','99,999 Rademacher draws'])
+    if stage.exists():
+        stage_results=read(stage.name)
+        emit('Table_S7_stage_tests','Full stage/bootstrap families',stage_results,['five normalized matrices','99,999 Rademacher draws'])
+        summary=stage_results.assign(supported=stage_results.p_holm.lt(.05)).groupby('variant',sort=False).agg(tests=('p','size'),supported=('supported','sum'),minimum_Holm_P=('p_holm','min')).reset_index()
+        emit('Table_S7C','Stage-test sensitivity across quantifications',summary,['stage_tests_5_variants.tsv'])
     else:missing.append('Table_S7 stage/interaction claims: run the cycles section')
+    calibration=read('MHI_calibration_design.tsv')
+    conserved=calibration[calibration.restoration4.eq('Conserved')]
+    axes=read('environment_axes_definition.tsv')
+    definitions=pd.DataFrame([
+        dict(measure='Environmental PC1 axes',calibration=f'{axes.axis.nunique()} blocks; {axes.variable.nunique()} variables; {len(m)} horizons in {len(plots)} plots',construction='Median imputation, mean/SD scaling and separate PCA for each block; signs anchored to named environmental loadings.',interpretation='Higher scores follow the loadings in Table S8A; they are not a universal restoration or health gradient.'),
+        dict(measure='Mangrove Health Index (MHI)',calibration=f'{len(calibration)} horizons in {calibration.lat_block.nunique()} plots; {conserved.lat_block.nunique()} conserved plots',construction='Within-locality median/MAD scaling; Euclidean distance d to the conserved centroid; MHI = 1 - 2(d - d_min)/(d_max - d_min). Calibration retained when selecting the metagenomic cohort.',interpretation='+1 is the closest observed calibration distance and -1 the farthest within that locality. Zero is the midpoint of the distance range, not a biological threshold. Depths are pooled.'),
+        dict(measure='Microbial reference proximity',calibration=f'{len(plots)} metagenomic plots; {plots.restoration4.eq("Conserved").sum()} conserved plots; {m.depth_cm.nunique()} paired depths',construction='Aitchison distance to the conserved sample of the same locality and depth. Figure 5 subtracts the local degraded-to-conserved distance.',interpretation='Lower distance means greater compositional resemblance. A negative Figure 5 contrast means closer than the degraded baseline, not equivalence or complete recovery.')
+    ])
+    emit('Table_S10','Index definitions, calibration and ecological interpretation',definitions,['environment_axes_definition.tsv','MHI_calibration_design.tsv','sample_design.tsv'])
     status='PASS' if not missing else 'INCOMPLETE'
     dump(dict(status=status,tables=registry,uncomputed=missing),dest/'table_manifest.json')
     if complete and missing:raise RuntimeError('; '.join(missing))

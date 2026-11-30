@@ -12,7 +12,7 @@ La V2 conserva la organización `workflow/00`–`10` del repositorio original. C
 python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
 
-Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales y génicas; se ajustan los modelos; y se generan cinco figuras principales, tres suplementarias y las secciones numéricas de las tablas. Las imágenes quedan en `local_runs/00_manuscript/figures/`, las tablas en `tables/` y los registros en `logs/`.
+Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales y génicas; se ajustan los modelos; y se generan cinco figuras principales, tres figuras suplementarias analíticas y 28 secciones numéricas de las tablas 1 y S1–S10. Otras cinco figuras suplementarias se componen con el mapa y las fotografías originales de campo. Las imágenes quedan en `local_runs/00_manuscript/figures/`, las tablas en `tables/` y los registros en `logs/`.
 
 ## Ejecución por secciones
 
@@ -52,4 +52,10 @@ Los datos se distribuyen por separado; el depósito público todavía no tiene U
 
 El punto de partida son matrices y conteos, no FASTQ. La agregación previa de unidades nucleotídicas a KO/PFAM y el mapeo quedan fuera de esta ejecución. HI conserva su matriz taxonómica de calibración y se vuelve a calcular desde ella. Estos límites están detallados en [el diccionario de datos](docs/DATA_DICTIONARY.md).
 
-Los datos, las figuras y las tablas no se suben a GitHub.
+Los archivos grandes de entrada se distribuyen por separado; las figuras, tablas y modelos generados no se incluyen en el control de versiones.
+
+Para componer el mapa y las fotografías (Figuras S1–S5), descomprime el paquete de contexto de campo y ejecuta:
+
+```bash
+python workflow/08_figures_tables/render_field_context.py --input data/field_context --out local_runs/00_manuscript/figures
+```

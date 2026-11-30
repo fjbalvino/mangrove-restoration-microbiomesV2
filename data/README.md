@@ -22,4 +22,8 @@ The archive opens directly to `inputs.json`, `metadata/`, `indices/`, `taxonomy/
 
 An editable path template is in [config/inputs.example.json](../config/inputs.example.json). Keep paths relative to the configuration file when moving the input directory. Full file meanings and upstream boundaries are in the [data dictionary](../docs/DATA_DICTIONARY.md).
 
-No tables of previous model results, test statistics, manuscript text or figure images are required. Do not commit the input archive or extracted datasets to GitHub.
+No tables of previous model results, test statistics, manuscript text or figure images are required. Large archives are distributed separately from code.
+
+## Field context sources
+
+`Mangrove_Restoration_Field_Context.zip` contains `field_context/`, the original sampling map and 21 photographs, plus author-credit and checksum information. Extract this package into `data/` to render context Figures S1–S5 with `workflow/08_figures_tables/render_field_context.py`. These images are presentation sources, not inputs to ecological models.

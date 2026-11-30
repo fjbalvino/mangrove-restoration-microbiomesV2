@@ -33,15 +33,15 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.labelsize':
  'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'svg.fonttype':'none'})
 
 def save(fig,name):
-    fig.savefig(FIG/f'{name}.png',dpi=600,bbox_inches='tight',facecolor='white')
-    fig.savefig(FIG/f'{name}.pdf',bbox_inches='tight',facecolor='white')
+    fig.savefig(FIG/f'{name}.png',dpi=600,bbox_inches='tight',facecolor='white',metadata={'Software':None})
+    fig.savefig(FIG/f'{name}.pdf',bbox_inches='tight',facecolor='white',metadata={'Creator':None,'Producer':None,'CreationDate':None})
     plt.close(fig)
 def title(ax,letter,text):ax.set_title(f'{letter}  {text}',loc='left',fontweight='bold',pad=8)
 def frames(ax):ax.grid(axis='y',alpha=.15,lw=.5);ax.set_axisbelow(True)
 
 
 requested=set(args.figures)
-valid={'Figure_5_reference_proximity', 'Figure_2_structure_and_core', 'Figure_S3_process_details', 'Figure_1_environment', 'Figure_S2_quantification_sensitivity', 'Figure_4_vertical_reorganization', 'Figure_3_environmental_functions', 'Figure_S1_diversity_and_depth'}
+valid={'Figure_5_reference_proximity', 'Figure_2_structure_and_core', 'Figure_S8_process_details', 'Figure_1_environment', 'Figure_S7_quantification_sensitivity', 'Figure_4_vertical_reorganization', 'Figure_3_environmental_functions', 'Figure_S6_diversity_and_depth'}
 if requested=={'all'}:requested=valid
 if not requested<=valid:raise ValueError('Unknown figure name')
 
@@ -116,7 +116,7 @@ if 'Figure_2_structure_and_core' in requested:
     save(fig,'Figure_2_structure_and_core')
     
 
-if 'Figure_S3_process_details' in requested:
+if 'Figure_S8_process_details' in requested:
     # Figure 3: full unique panel followed by compact process summaries.
     depth=pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv',sep='\t')
     primary=depth.query('variant=="primary"').copy(); assert len(primary)==437
@@ -166,7 +166,7 @@ if 'Figure_S3_process_details' in requested:
     # Top-left needs more horizontal room than the process-label margin permits.
     pos=fig.axes[0].get_position();fig.axes[0].set_position([.13,pos.y0,.34,pos.height])
     pos=fig.axes[1].get_position();fig.axes[1].set_position([.64,pos.y0,.33,pos.height])
-    save(fig,'Figure_S3_process_details')
+    save(fig,'Figure_S8_process_details')
     
 
 if 'Figure_5_reference_proximity' in requested:
@@ -273,7 +273,7 @@ if 'Figure_5_reference_proximity' in requested:
     save(fig, 'Figure_5_reference_proximity')
     
 
-if 'Figure_S1_diversity_and_depth' in requested:
+if 'Figure_S6_diversity_and_depth' in requested:
     # Supplementary 1: diversity and within-locality composition effect sizes.
     hill=pd.read_csv(DATA/'hill_sample_values.tsv',sep='\t');hstats=pd.read_csv(DATA/'hill_depth_tests.tsv',sep='\t')
     fig,axes=plt.subplots(2,3,figsize=(7.1,5.2))
@@ -289,10 +289,10 @@ if 'Figure_S1_diversity_and_depth' in requested:
      ax.barh(range(3),s.loc[SITES,'R2_parcial'],color=[COL[x] for x in SITES],height=.55)
      for i,site in enumerate(SITES):ax.text(.02,i,f'P = {s.loc[site,"p_Holm"]:.4f}',va='center',color='white',fontsize=6.4)
      ax.set_yticks(range(3),SITES);ax.invert_yaxis();ax.set_xlim(0,.55);ax.set_xlabel('Within-plot depth R²');title(ax,chr(68+j),'Composition by depth')
-    fig.subplots_adjust(left=.13,right=.98,top=.94,bottom=.1,wspace=.5,hspace=.6);save(fig,'Figure_S1_diversity_and_depth')
+    fig.subplots_adjust(left=.13,right=.98,top=.94,bottom=.1,wspace=.5,hspace=.6);save(fig,'Figure_S6_diversity_and_depth')
     
 
-if 'Figure_S2_quantification_sensitivity' in requested:
+if 'Figure_S7_quantification_sensitivity' in requested:
     depth=pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv',sep='\t')
     # Supplementary 2: reference-gene/assignment sensitivity, fixed marker selection.
     selected=['K01601','K00284','K15864','K11180','K00937','K08093','K08094']
@@ -306,7 +306,7 @@ if 'Figure_S2_quantification_sensitivity' in requested:
     ax.set_yticks(range(7),[f'{a} ({b})' for a,b in zip(names,selected)])
     ax.set_xticks(range(5),['Primary','Fractional','56 references','Both mates','Broader consensus'],rotation=15,ha='right');ax.tick_params(length=0);ax.spines[:].set_visible(False)
     ax.set_title('Paired 40/5 cm ratios across quantification alternatives',fontweight='bold',pad=12)
-    fig.subplots_adjust(left=.25,right=.98,top=.87,bottom=.28);save(fig,'Figure_S2_quantification_sensitivity')
+    fig.subplots_adjust(left=.25,right=.98,top=.87,bottom=.28);save(fig,'Figure_S7_quantification_sensitivity')
     
     
     
