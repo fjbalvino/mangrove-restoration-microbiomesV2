@@ -22,6 +22,7 @@
   },
   "optional_packages": {
     "diptest": "0.77.2",
-    "TITAN2": "2.4.4"
+    "TITAN2": "2.4.4",
+    "maps": "3.4.2.1"
   }
 }
