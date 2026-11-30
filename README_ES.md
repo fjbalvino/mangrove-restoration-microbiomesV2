@@ -5,14 +5,14 @@ La V2 conserva la organización `workflow/00`–`10` del repositorio original. C
 ## Ejecución completa
 
 1. Instala las dependencias siguiendo [environment/README.md](environment/README.md).
-2. Descomprime `Mangrove_Restoration_Input_Data_v0.3.0.zip` dentro de `data/`. Debe existir `data/inputs.json`.
+2. Descarga la [carpeta `data`](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz) completa y colócala dentro del repositorio. Debe existir `data/inputs.json`.
 3. Ejecuta desde la raíz del repositorio:
 
 ```bash
 Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
 
-Para incluir también las figuras S1–S5, descomprime el paquete de contexto de campo y agrega `--field-context /ruta/field_context` al comando.
+La carpeta ya incluye el mapa y las fotografías para las figuras S1–S5. Sus rutas están configuradas; no es necesario unir archivos ni añadir opciones al comando.
 
 Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales y génicas; se ajustan los modelos; y se generan cinco figuras principales, tres figuras suplementarias analíticas y 28 secciones numéricas de las tablas 1 y S1–S10. Otras cinco figuras suplementarias se componen con el mapa y las fotografías originales de campo. Las imágenes quedan en `local_runs/00_manuscript/figures/`, las tablas en `tables/` y los registros en `logs/`.
 
@@ -50,13 +50,13 @@ Rscript workflow/08_figures_tables/render_figures.R --run local_runs/00_manuscri
 
 ## Alcance de los insumos
 
-Los datos se distribuyen por separado; el depósito público todavía no tiene URL asignada. El paquete contiene las matrices y los conteos cuantificados, los datos ambientales, las anotaciones y la calibración de índices. No necesita tablas de modelos previos, textos del manuscrito ni resultados numéricos transcritos.
+Los datos se distribuyen en la [carpeta del proyecto](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz); todavía no tienen un DOI de depósito público. El paquete contiene las matrices y los conteos cuantificados, los datos ambientales, las anotaciones y la calibración de índices. No necesita tablas de modelos previos, textos del manuscrito ni resultados numéricos transcritos.
 
 El punto de partida son matrices y conteos, no FASTQ. La agregación previa de unidades nucleotídicas a KO/PFAM y el mapeo quedan fuera de esta ejecución. HI conserva su matriz taxonómica de calibración y se vuelve a calcular desde ella. Estos límites están detallados en [el diccionario de datos](docs/DATA_DICTIONARY.md).
 
 Los archivos grandes de entrada se distribuyen por separado; las figuras, tablas y modelos generados no se incluyen en el control de versiones.
 
-Para componer el mapa y las fotografías (Figuras S1–S5), descomprime el paquete de contexto de campo y ejecuta:
+Para volver a componer únicamente el mapa y las fotografías (Figuras S1–S5):
 
 ```bash
 Rscript workflow/08_figures_tables/render_field_context.R --input data/field_context --out local_runs/00_manuscript/figures

@@ -8,13 +8,13 @@ The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Local
 
 ## Run the manuscript
 
-Install the [R environment](environment/README.md), extract the accompanying input archive into `data/`, and run:
+Download the complete [data folder](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz), place it at the repository root as `data/`, install the [R environment](environment/README.md), and run:
 
 ```bash
 Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
 
-To include Figures S1–S5, extract the accompanying field-context archive and add `--field-context /path/to/field_context` to the same command. These panels use the original sampling map and photographs.
+The data folder already includes the original sampling map and photographs for Figures S1–S5. `inputs.json` supplies their path; no extra archive or command option is needed.
 
 This executes `00 → 01 → 02 → 03 → 05 → 06 → 09 → 10 → 08`. Figures are saved as 600-dpi PNG and vector PDF in `local_runs/00_manuscript/figures/`; tables are saved in `local_runs/00_manuscript/tables/`. Models, matrices and plot-level numerical outputs are retained alongside them.
 
@@ -63,11 +63,11 @@ Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript 
 
 ## Data and reproducibility boundary
 
-The accompanying `Mangrove_Restoration_Input_Data_v0.3.0.zip` contains measurements, taxon counts, corrected KO/PFAM count/RPK matrices, complete per-sample gene count/RPK exports, annotations and index calibration data. See [data access and extraction](data/README.md). A public data-deposit URL has not yet been assigned; this code release alone does not distribute those inputs.
+The [data folder](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz) contains measurements, taxon counts, corrected KO/PFAM count/RPK matrices, complete per-sample gene count/RPK exports, annotations, index calibration data and field images. See [data access](data/README.md). This is the project Drive delivery; a public data-deposit DOI has not yet been assigned.
 
 The workflow starts from quantified matrices and counts. It does not claim to rerun FASTQ trimming, mapping, reference construction or nucleotide-unit-to-function aggregation. The supplied functional matrices are the input boundary for that part of the analysis. HI uses its original fixed taxonomic CLR calibration, while its residualization, PCA and sign orientation are recomputed. No previous fitted models, manuscript paragraphs or figure values are analytical inputs.
 
-GitHub contains code, configuration and documentation. Large input archives are distributed separately; generated models, tables and figures are kept outside version control.
+GitHub contains code, configuration and documentation. Input data are distributed separately; generated models, tables and figures are kept outside version control.
 
 ## Check the software
 

@@ -23,8 +23,9 @@
 | `field/datos/Bacterias_Fisicos_y_nutrientes.xlsx` | Original field measurements, formulas and units. The `Fisicoquimicos` and `Nutrientes` sheets provide physical and chemical observations. |
 | `field/config/sitios_estadios.csv` | Field plot and locality labels, restoration stages and the 51-sample matching flag. |
 | `field/config/estetica.csv` | Field-figure labels and colors. |
-| `enrichment/reference/` | Fixed KO/PFAM names, KO-module links and module definitions for enrichment. Replacing them changes the annotation universe. |
+| `enrichment/reference/` | Fixed KO/PFAM names, KO-module links and module names for enrichment. Replacing them changes the annotation universe. |
 | `references/ko_names.tsv` | KO label lookup for cycle output. |
+| `field_context/` | Original sampling map and 21 field photographs, credits and checksums, used to compose Figures S1–S5. These are presentation sources, not ecological model inputs. |
 
 Environmental units follow the supplied column names and field workbook: nominal depth in cm, temperature in °C, salinity in practical salinity units, pH, and redox in mV. Nutrient columns retain their original molecular/elemental definitions; module 01 reconstructs the recorded concentrations before plotting median-normalized pools. The predictor table's original calibrated variables and the workbook's reconstructed display quantities are kept distinct.
 

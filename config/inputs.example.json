@@ -10,6 +10,7 @@
     "panel": "cycles",
     "field": "field",
     "genes": "genes",
-    "enrichment": "enrichment"
+    "enrichment": "enrichment",
+    "field_context": "field_context"
   }
 }
