@@ -170,24 +170,107 @@ if 'Figure_S3_process_details' in requested:
     
 
 if 'Figure_5_reference_proximity' in requested:
-    distance_table=pd.read_csv(DATA/'beta_distancias.tsv',sep='\t')
-    # Figure 5: complete functional composition and plot-level reference contrasts.
-    fig,axes=plt.subplots(3,3,figsize=(7.1,6.5),sharex=True,sharey=True)
-    dist=distance_table.query('matriz=="KO" and estadio!="Conserved"').copy()
-    for i,depthval in enumerate([5,20,40]):
-     for j,site in enumerate(SITES):
-      ax=axes[i,j];g=dist[(dist.cm==depthval)&(dist.sitio==site)].copy()
-      baseline=float(g[g.estadio=='Degraded'].distancia.iloc[0]);g['delta']=g.distancia-baseline
-      for k,stage in enumerate(STAGES[:-1]):
-       h=g[g.estadio==stage];xx=k+np.linspace(-.07,.07,len(h)) if len(h)>1 else [k]
-       ax.scatter(xx,h.delta,s=32,color=COL[site],edgecolor='white',lw=.5,zorder=3)
-       ax.plot([k-.14,k+.14],[h.delta.mean()]*2,color='#222',lw=1.1)
-      ax.axhspan(-80,0,color='#eaf2f1');ax.axhline(0,color='#666',ls='--',lw=.7)
-      title(ax,chr(65+i*3+j),f'{site} · {depthval} cm');ax.set_xticks(range(4),['D','E','I','A']);ax.set_ylim(-48,38)
-      if j==0:ax.set_ylabel('Distance contrast to\nlocal degraded plot')
-      if i==2:ax.set_xlabel('Restoration stage')
-    fig.subplots_adjust(left=.13,right=.98,bottom=.09,top=.94,wspace=.25,hspace=.55)
-    save(fig,'Figure_5_reference_proximity')
+    distance_table = pd.read_csv(DATA/'beta_distancias.tsv', sep='\t')
+    dist = distance_table.query('matriz=="KO" and estadio!="Conserved"').copy()
+    baseline = dist.loc[dist.estadio.eq('Degraded'), ['sitio', 'cm', 'distancia']]
+    baseline = baseline.rename(columns={'distancia': 'degraded_to_conserved_distance'})
+    dist = dist.merge(baseline, on=['sitio', 'cm'], validate='many_to_one')
+    dist['delta'] = dist.distancia-dist.degraded_to_conserved_distance
+    if len(dist) != len(distance_table.query('matriz=="KO" and estadio!="Conserved"')):
+        raise ValueError('Missing locality-depth degraded baseline')
+    if not np.isfinite(dist[['distancia', 'degraded_to_conserved_distance', 'delta']]).all().all():
+        raise ValueError('Non-finite reference contrast')
+    dist.to_csv(FIG/'Figure_5_plot_contrasts.tsv', sep='\t', index=False)
+
+    # The upper guide is an unscaled conceptual drawing, not numerical input,
+    # an estimated trajectory, or a quantitative prediction for any stage.
+    # Keep its drawing coordinates separate from all observed data and exports.
+    fig = plt.figure(figsize=(7.4, 7.6))
+    fig.text(.13, .980, 'Expected profile', fontsize=10, fontweight='bold', va='top')
+    fig.text(.13, .953, 'Progressive convergence (conceptual)', fontsize=8.8, va='top')
+    guide = fig.add_axes([.13, .800, .31, .124])
+    guide.set_axis_off()
+    guide.plot([.08, .96], [.82, .82], transform=guide.transAxes,
+               color='#777777', lw=.7, ls='--')
+    guide.text(.02, .82, '0', transform=guide.transAxes, ha='right', va='center', fontsize=8.5)
+    schematic_x = [.10, .36, .62, .88]
+    schematic_y = [.82, .61, .36, .16]
+    guide.plot(schematic_x, schematic_y, transform=guide.transAxes,
+               color='#244B70', ls=(0, (4, 2)), lw=1.6)
+    guide.annotate('', xy=(.88, .16), xytext=(.79, .23), xycoords='axes fraction',
+                   arrowprops={'arrowstyle': '->', 'color': '#244B70', 'lw': 1.3})
+    for x, label in zip(schematic_x, ['D', 'E', 'I', 'A']):
+        guide.text(x, -.03, label, transform=guide.transAxes, ha='center', va='top', fontsize=8.5)
+    fig.text(.13, .764, 'Direction only; no predicted magnitudes', fontsize=8.2, va='top')
+    fig.text(.53, .980, 'Meaning of the observed contrasts', fontsize=10,
+             fontweight='bold', va='top')
+    for y, label in [(.936, 'Above 0: farther from conserved'),
+                     (.901, '0: same distance as degraded'),
+                     (.866, 'Below 0: closer to conserved')]:
+        fig.text(.53, y, label, fontsize=9, va='top')
+    fig.text(.53, .819, 'Below 0 does not mean full recovery.', fontsize=8.5, va='top')
+
+    fig.text(.13, .724, 'Observed plot contrasts', fontsize=10, fontweight='bold', va='top')
+    grid = fig.add_gridspec(3, 3, left=.13, right=.98, bottom=.12, top=.674,
+                           wspace=.23, hspace=.40)
+    axes = np.empty((3, 3), dtype=object)
+    for i, depthval in enumerate([5, 20, 40]):
+        for j, site in enumerate(SITES):
+            ax = fig.add_subplot(grid[i, j])
+            axes[i, j] = ax
+            g = dist[(dist.cm==depthval)&(dist.sitio==site)].copy()
+            for k, stage in enumerate(STAGES[:-1]):
+                h = g[g.estadio==stage]
+                if h.empty:
+                    raise ValueError(f'Missing stage in {site}, {depthval} cm: {stage}')
+                xx = k+np.linspace(-.07, .07, len(h)) if len(h)>1 else [k]
+                ax.scatter(xx, h.delta, s=30, color=COL[site], edgecolor='white', lw=.5, zorder=3)
+                ax.plot([k-.14, k+.14], [h.delta.mean()]*2, color='#222', lw=1.1)
+            ax.axhspan(-48, 0, color='#eaf2f1')
+            ax.axhline(0, color='#666', ls='--', lw=.7)
+            ax.set_title(f'{chr(65+i*3+j)}  {site} · {depthval} cm', loc='left',
+                         fontsize=9.5, fontweight='bold', pad=6)
+            ax.set_xticks(range(4), ['D', 'E', 'I', 'A'])
+            ax.tick_params(labelsize=8.5)
+            ax.set_ylim(-48, 38)
+            ax.set_yticks([-40, -20, 0, 20])
+            if j>0:
+                ax.tick_params(labelleft=False)
+            if i<2:
+                ax.tick_params(labelbottom=False)
+    fig.text(.025, .395, 'Difference from degraded baseline\n(Aitchison distance units)',
+             rotation=90, ha='center', va='center', fontsize=9.3)
+    handles = [Line2D([], [], marker='o', ls='', color='#555555', markersize=4.5,
+                      label='Individual plot'),
+               Line2D([], [], color='#222222', lw=1.1, label='Stage mean'),
+               Line2D([], [], color='#666666', lw=.7, ls='--', label='Degraded baseline')]
+    fig.legend(handles=handles, loc='center', bbox_to_anchor=(.55, .067),
+               ncol=3, frameon=False, fontsize=8.5, handlelength=1.6, columnspacing=1.4)
+    fig.text(.55, .024, 'D = Degraded; E = Early; I = Intermediate; A = Advanced',
+             ha='center', va='bottom', fontsize=8.5)
+
+    contrast = pd.read_csv(DATA/'global_reference_contrasts.tsv', sep='\t')
+    contrast = contrast.query('layer=="KO" and contrast=="depth40"')
+    if len(contrast) != 1:
+        raise ValueError('Expected one KO depth-40 reference test')
+    result = contrast.iloc[0]
+    caption = (
+        'Figure 5. Functional proximity to local conserved references varies among stages and depths. '
+        'The upper dashed profile shows the expected direction under progressive convergence; it is conceptual, '
+        'with no predicted magnitudes or fitted stage values. '
+        'A–I, each point is a plot’s KO Aitchison distance to its depth-matched conserved reference minus '
+        'the corresponding degraded-to-conserved distance. Zero therefore represents the degraded baseline. '
+        'Negative values (shading) indicate closer proximity to conserved; positive values indicate greater distance. '
+        'Short black bars show stage means. Rows show 5, 20 and 40 cm; columns show Carmen, Cozumel and Tuxpan. '
+        'There is one plot per locality-stage cell except intermediate restoration in Carmen and Cozumel (two each). '
+        'D, degraded; E, early; I, intermediate; A, advanced. '
+        f'At 40 cm, the equal-locality intermediate/advanced versus degraded/early contrast was {result.effect:.2f} '
+        f'distance units (exact two-sided P = {result.p:.3f}; {int(result.assignments):,} whole-profile assignments). '
+        'These spatial contrasts do not establish a temporal recovery trajectory. Proximity is conditional on '
+        'one conserved plot per locality and does not demonstrate equivalence to conserved conditions.'
+    )
+    (FIG/'Figure_5_caption.txt').write_text(caption+'\n')
+    save(fig, 'Figure_5_reference_proximity')
     
 
 if 'Figure_S1_diversity_and_depth' in requested:

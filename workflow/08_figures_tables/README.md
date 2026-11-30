@@ -30,3 +30,11 @@ Both panels use green for lower values at 40 cm and orange for higher values at 
 Panel A displays one point per KO, at the median paired 40/5 cm ratio across plots. The axis is logarithmic but labelled as ratios: 0.5 is half as much, 1 is equal, and 2 is twice as much. Filled points pass the panel-wide Holm test; open points do not. Black ticks mark cycle medians. KOs shared across cycles appear in more than one row.
 
 Panel B counts plots, not concentrations or effect magnitudes. Labels explicitly distinguish genetic markers and measured chemical concentrations. Marker directions are recalculated from `primary_normalized.tsv` and sample pairing; chemical directions from matched field means. The renderer also writes the per-plot values and directions (`Figure_4_plot_directions.tsv`), row counts (`vertical_direction_examples.tsv`), and the caption and alt text as text files. These are generated outputs, not repository inputs.
+
+## Figure 5: expected direction and observed reference contrasts
+
+The upper dashed profile is an unscaled conceptual guide to the hypothesis of progressive convergence. Its drawing coordinates are separate from the data: they are not fitted values, numerical predictions, or observations and are never used in analysis.
+
+The nine observed panels retain the plot-level KO Aitchison distances. For each locality and depth, the renderer subtracts the degraded-to-conserved distance from each plot-to-conserved distance. Zero is the degraded baseline; negative values indicate closer proximity to conserved than that baseline, and positive values indicate greater distance. A negative contrast does not imply equivalence to conserved conditions. Points are plots and black ticks are stage means; the cross-sectional stage comparisons do not follow plots through time.
+
+The renderer exports every observed distance, baseline and contrast to `Figure_5_plot_contrasts.tsv`. It generates the caption from the numerical outputs, including the exact-test result in `global_reference_contrasts.tsv`. The PNG and vector PDF include the same conceptual guide and reading key.
