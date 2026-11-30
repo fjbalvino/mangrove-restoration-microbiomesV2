@@ -346,7 +346,7 @@ if 'Figure_4_vertical_reorganization' in requested:
         if rows[-2]['lower'] != int(summary.disminuyen) or rows[-2]['higher'] != int(summary.aumentan):
             raise ValueError('Paired marker counts disagree with the numerical analysis')
 
-    fig.text(.035, .411, 'B  How many plots have lower or higher values at 40 cm?',
+    fig.text(.035, .411, 'B  Plots with lower or higher values at 40 cm',
              fontsize=10.2, fontweight='bold', va='top')
     fig.text(.335, .370, f'Each row compares the same {n_plots} plots at 40 and 5 cm',
              fontsize=9, va='top')
