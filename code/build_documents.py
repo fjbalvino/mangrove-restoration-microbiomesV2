@@ -10,6 +10,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image
+from format_review import format_review
 
 ROOT=Path(__file__).resolve().parent.parent
 editorial=json.loads((ROOT/'inputs/editorial_content.json').read_text())
@@ -177,6 +178,7 @@ table(d,['Locality','Degraded','Early','Intermediate','Advanced','Conserved','Pl
  ['Carmen',1,1,2,1,1,6,18],['Cozumel',1,1,2,1,1,6,18],['Tuxpan',1,1,1,1,1,5,15],['Total',3,3,5,3,3,17,51]],widths=[1,.73,.56,1.05,.78,.82,.57,.65],size=8.5)
 para(d,'Conserved references are CC5, CZ3 and TX1. Two additional conserved plots (CC7 and TX2) contributed environmental measurements only and are excluded here. Stage labels describe spatial conditions and are not a validated chronology.',size=9,spacing=1.1)
 for key,height in [('Figure_1_environment',None),('Figure_2_structure_and_core',None),('Figure_3_environmental_functions',None),('Figure_4_vertical_reorganization',None),('Figure_5_reference_proximity',7.4)]:figure(d,key,height)
+format_review(d, 'main')
 mainpath=OUT/'Mangrove_Restoration_ISME_Manuscript.docx';d.save(mainpath)
 
 s=setup('Supplementary information')
@@ -307,6 +309,7 @@ para(s,'The source is the archived reanalysis paragraph reporting the 40-cm comp
 
 figure(s,'Figure_S1_diversity_and_depth');figure(s,'Figure_S2_quantification_sensitivity');figure(s,'Figure_S3_process_details',7.65)
 
+format_review(s, 'supplement')
 supppath=OUT/'Mangrove_Restoration_ISME_Supplement.docx';s.save(supppath)
 (OUT/'Author_Review_Notes_ES.md').write_text(AUTHOR_NOTES)
 (OUT/'bibliography.json').write_text(json.dumps({k:{'number':refno[k],'authors':BIB[k][0],'title':BIB[k][1],'journal':BIB[k][2],'year':BIB[k][3],'volume_pages':BIB[k][4],'identifier':BIB[k][5]} for k in keys},ensure_ascii=False,indent=2))

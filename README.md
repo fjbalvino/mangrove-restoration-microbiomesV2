@@ -49,4 +49,6 @@ python -m compileall -q code tests
 
 The unit tests exercise archive integrity, path handling, literal-only parsing and protection of local edits. They use synthetic fixtures. Scientific validation requires the authorized supplementary archive and runs through `verify_panel_summaries.py`; it is not replaced by the packaging tests.
 
+Document generation applies the author's current [plain review format](docs/MANUSCRIPT_FORMAT.md), with figures beside the relevant results. This presentation update preserves the version 0.1.0 scientific inputs.
+
 Before committing changes, inspect `git status` and `git diff --cached --name-only`. Input folders, generated documents, figures and tabular data are ignored. Update the version and archive digest together when releasing changed inputs.

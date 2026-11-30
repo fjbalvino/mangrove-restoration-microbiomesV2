@@ -1,5 +1,11 @@
 # Changelog
 
+## Author-review layout — 2026-11-29
+
+- Embedded figures and complete captions beside their associated results.
+- Applied a plain manuscript layout, limited bold, removed decorative headers and table shading, and exposed existing figure descriptions beneath the captions.
+- Preserved scientific content and the version 0.1.0 derived-data inputs. See `docs/MANUSCRIPT_FORMAT.md` for journal requirements versus working-layout choices.
+
 ## 0.1.0 — 2026-11-29
 
 - Initial code and methodological documentation for the ecological synthesis.
