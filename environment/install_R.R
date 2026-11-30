@@ -1,7 +1,7 @@
 # Install only missing packages. Existing installations are not upgraded silently.
 required <- c("readxl", "data.table", "lme4", "lmerTest", "pbkrtest", "emmeans",
               "ggplot2", "patchwork", "jsonlite", "digest", "clubSandwich",
-              "vegan", "permute", "dplyr", "numDeriv")
+              "vegan", "permute", "dplyr", "numDeriv", "png", "jpeg")
 if ("--titan" %in% commandArgs(TRUE)) required <- c(required,"diptest","TITAN2")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly=TRUE)]
 if (length(missing)) install.packages(missing, repos="https://cloud.r-project.org")

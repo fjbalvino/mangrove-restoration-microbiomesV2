@@ -36,4 +36,4 @@ The fixed HI calibration matrix is retained to reproduce the published index def
 
 ## Generated files
 
-`gene_models/prepared/selected_CLR.npy` has selected genes in rows and the order of `gene_models/prepared/metadata.csv` in columns. `selected_genes.tsv` defines row order and the annotation join. Full gene models are saved in `gene_models/models/`; no such files are required in the input archive. Main numerical quantities are written to `source_data/`, figures to `figures/`, and supplementary table sections to `tables/`.
+`gene_models/prepared/selected_CLR.rds` has selected genes in rows and the order of `gene_models/prepared/metadata.csv` in columns. `selected_genes.tsv` defines row order and the annotation join. Full gene models are saved in `gene_models/models/`; no such files are required in the input archive. Main numerical quantities are written to `source_data/`, figures to `figures/`, and supplementary table sections to `tables/`.

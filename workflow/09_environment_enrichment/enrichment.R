@@ -1,0 +1,44 @@
+calculate_enrichment <- function(paths, run, out) {
+  source <- file.path(run, "gene_models")
+  ora <- file.path(run, "enrichment")
+  single <- file.path(run, "enrichment_single_KO")
+  for (single_ko in c(FALSE, TRUE)) {
+    dest <- if (single_ko)
+      single else ora
+    explore_enrichment(source, dest, single_ko)
+    explore_modules(source, file.path(paths$enrichment, "reference"), dest, single_ko)
+  }
+  add_sensitivity <- function(primary, all, keys, pcol) {
+    all <- all[all$gene_q_cutoff == 0.1, c(keys, pcol, "enriched_exploratory")]
+    names(all)[names(all) == pcol] <- "q_ora_single_KO"
+    names(all)[names(all) == "enriched_exploratory"] <- "retained_single_KO"
+    assert(!anyDuplicated(all[keys]))
+    merge(primary, all, by = keys, all.x = TRUE, sort = FALSE)
+  }
+  terms <- add_sensitivity(read_tab(file.path(ora, "primary_enriched_terms.tsv")), read_tab(file.path(single,
+    "all_ORA_tests.tsv.gz")), c("axis", "ontology", "direction", "term"), "q_ora_global")
+  nm <- read_tab(file.path(paths$enrichment, "reference/kegg_ko_names.tsv"), header = FALSE, sep = "\t",
+    quote = "")
+  nm[[1]] <- sub("^ko:", "", nm[[1]])
+  terms$name <- nm[[2]][match(terms$term, nm[[1]])]
+  write_tab(terms, file.path(out, "environment_primary_enriched_terms.tsv"))
+  examples <- c(K21572 = "SusD starch-binding proteins", K02027 = "Multiple-sugar binding proteins",
+    K01179 = "Endoglucanases")
+  selected <- lapply(names(examples), function(term) {
+    z <- terms[terms$term == term & terms$ontology == "KO" & terms$axis == "moisture_stress_PC1" &
+      terms$direction == "negative", ]
+    assert(nrow(z) == 1, paste("Selected term does not meet reporting criteria:", term))
+    z[["function"]] <- examples[[term]]
+    z
+  })
+  write_tab(bind_rows(selected), file.path(out, "environment_selected_function_enrichment.tsv"))
+  counts <- aggregate(cbind(enriched_terms = rep(1L, nrow(terms)), retained_gene_q005 = as.integer(terms$retained_gene_q005),
+    retained_single_KO = as.integer(terms$retained_single_KO)) ~ axis + ontology + direction, terms,
+    sum, na.rm = TRUE)
+  write_tab(counts, file.path(out, "environment_enrichment_counts.tsv"))
+  modules <- add_sensitivity(read_tab(file.path(ora, "primary_enriched_modules.tsv")), read_tab(file.path(single,
+    "all_module_ORA_tests.tsv.gz")), c("axis", "direction", "module"), "q_ora_modules")
+  write_tab(modules, file.path(out, "environment_candidate_modules.tsv"))
+  print(counts)
+  invisible(terms)
+}

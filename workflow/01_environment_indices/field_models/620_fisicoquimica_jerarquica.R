@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 620 | Caracterizacion ambiental de 19 sitios. Una ejecucion produce todos los resultados.
-# No requiere conda ni Python. No altera el libro original.
+# Mantiene intacto el libro original de mediciones.
 options(stringsAsFactors = FALSE, warn = 1)
 Sys.setenv(TZ = "UTC")
 argv <- commandArgs(trailingOnly = TRUE)

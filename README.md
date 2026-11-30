@@ -1,6 +1,6 @@
 # Mangrove restoration microbiomes V2
 
-Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.3.1 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
+Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.4.0 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
 
 The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
@@ -8,11 +8,13 @@ The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Local
 
 ## Run the manuscript
 
-Install the [Python and R environment](environment/README.md), extract the accompanying input archive into `data/`, and run:
+Install the [R environment](environment/README.md), extract the accompanying input archive into `data/`, and run:
 
 ```bash
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
+
+To include Figures S1–S5, extract the accompanying field-context archive and add `--field-context /path/to/field_context` to the same command. These panels use the original sampling map and photographs.
 
 This executes `00 → 01 → 02 → 03 → 05 → 06 → 09 → 10 → 08`. Figures are saved as 600-dpi PNG and vector PDF in `local_runs/00_manuscript/figures/`; tables are saved in `local_runs/00_manuscript/tables/`. Models, matrices and plot-level numerical outputs are retained alongside them.
 
@@ -39,9 +41,9 @@ Joint community quantities are calculated once in module 03 because the three da
 Use the same output directory and add `--resume` after the first command:
 
 ```bash
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume --workers 2
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume --workers 2
 ```
 
 `--resume` skips completed sections recorded in `run_summary.json`. It does not resume an interrupted model halfway through; after a failed section, retain its log and use a fresh run directory for a clean rerun. Do not modify inputs within a run. Start a new output directory for different data or settings. Omitting `--out` creates `local_runs/00_manuscript_YYYYMMDD_HHMMSS`.
@@ -49,14 +51,14 @@ python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript 
 To redraw one completed figure without rerunning models:
 
 ```bash
-python workflow/08_figures_tables/render_figures.py   --run local_runs/00_manuscript --figures Figure_3_environmental_functions
+Rscript workflow/08_figures_tables/render_figures.R   --run local_runs/00_manuscript --figures Figure_3_environmental_functions
 ```
 
 To run the optional TITAN2 analysis after modules 00 and 01:
 
 ```bash
 Rscript environment/install_R.R --titan
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 04 --resume
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 04 --resume
 ```
 
 ## Data and reproducibility boundary
@@ -70,10 +72,10 @@ GitHub contains code, configuration and documentation. Large input archives are 
 ## Check the software
 
 ```bash
-python -m unittest discover -s tests -v
+Rscript tests/test_workflow.R
 Rscript environment/check_syntax.R
 ```
 
-The tests check numerical transformations, filtering, sample alignment and figure generation with independent small datasets. They do not substitute for running the study data. Scientific input and design checks remain in the analysis code.
+The tests check numerical transformations, filtering, sample alignment, pathway logic, bootstrap weights and batched REML/Satterthwaite calculations against independent calculations and equivalent lmerTest fits. They do not substitute for running the study data. Scientific input and design checks remain in the analysis code.
 
 [Scripting sources and citation](docs/SOURCES.md)

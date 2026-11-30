@@ -1,13 +1,8 @@
 data/*
 !data/README.md
 local_runs/
-.venv/
-__pycache__/
-*.py[cod]
 *.csv
 *.tsv
-*.npy
-*.npz
 *.gz
 *.zip
 *.xlsx

@@ -4,7 +4,7 @@ This retains the original global and depth-wise TITAN2 analysis. It is outside t
 
 ```bash
 Rscript environment/install_R.R --titan
-python run_analysis.py --inputs data/inputs.json --out local_runs/04_change_points --sections 00,01,04
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/04_change_points --sections 00,01,04
 ```
 
 `03_taxonomic_structure/screen_taxa.R` selects distributional candidates from counts. `fit_titan.R` transforms their counts to Hellinger abundance and fits MHI and five environmental gradients globally (17 plot means) and at 5, 20 and 40 cm. Each fit saves an RDS object. Numerical outputs are `TITAN_thresholds.csv`, `TITAN_taxon_associations.csv`, `fits.csv` and `parameters.txt`. The figure is `Taxonomic_change_points.png/.pdf`; it is not a current manuscript figure number.

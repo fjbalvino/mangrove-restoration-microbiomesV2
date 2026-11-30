@@ -15,7 +15,7 @@ From the repository root:
 ```bash
 mkdir -p data
 unzip /path/to/Mangrove_Restoration_Input_Data_v0.3.0.zip -d data
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript
 ```
 
 The archive opens directly to `inputs.json`, `metadata/`, `indices/`, `taxonomy/`, `functional/`, `genes/`, `cycles/`, `field/`, `enrichment/` and `references/`. `checksums.sha256` identifies the distributed numerical inputs; verify after extracting with `cd data` followed by `sha256sum -c checksums.sha256`.
@@ -26,4 +26,4 @@ No tables of previous model results, test statistics, manuscript text or figure 
 
 ## Field context sources
 
-`Mangrove_Restoration_Field_Context.zip` contains `field_context/`, the original sampling map and 21 photographs, plus author-credit and checksum information. Extract this package into `data/` to render context Figures S1–S5 with `workflow/08_figures_tables/render_field_context.py`. These images are presentation sources, not inputs to ecological models.
+`Mangrove_Restoration_Field_Context.zip` contains `field_context/`, the original sampling map and 21 photographs, plus author-credit and checksum information. Extract this package into `data/` to render context Figures S1–S5 with `workflow/08_figures_tables/render_field_context.R`. These images are presentation sources, not inputs to ecological models.

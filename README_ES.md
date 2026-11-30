@@ -9,8 +9,10 @@ La V2 conserva la organización `workflow/00`–`10` del repositorio original. C
 3. Ejecuta desde la raíz del repositorio:
 
 ```bash
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --workers 2
 ```
+
+Para incluir también las figuras S1–S5, descomprime el paquete de contexto de campo y agrega `--field-context /ruta/field_context` al comando.
 
 Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales y génicas; se ajustan los modelos; y se generan cinco figuras principales, tres figuras suplementarias analíticas y 28 secciones numéricas de las tablas 1 y S1–S10. Otras cinco figuras suplementarias se componen con el mapa y las fotografías originales de campo. Las imágenes quedan en `local_runs/00_manuscript/figures/`, las tablas en `tables/` y los registros en `logs/`.
 
@@ -33,9 +35,9 @@ Se calculan los índices ambientales, HI y MHI; se preparan matrices funcionales
 El orden automático es `00,01,02,03,05,06,09,10,08`. Para avanzar por bloques:
 
 ```bash
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
-python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 00,01
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 02,03,05 --resume
+Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 06,09,10,08 --resume
 ```
 
 `--resume` omite secciones terminadas. No recupera un ajuste interrumpido a mitad del cálculo; conserva su registro y usa una carpeta nueva para repetirlo. Si cambias datos o parámetros, inicia una carpeta de resultados nueva. Sin `--out`, se crea una carpeta con fecha y hora.
@@ -43,7 +45,7 @@ python run_analysis.py --inputs data/inputs.json --out local_runs/00_manuscript 
 Para volver a dibujar una figura ya calculada:
 
 ```bash
-python workflow/08_figures_tables/render_figures.py --run local_runs/00_manuscript --figures Figure_3_environmental_functions
+Rscript workflow/08_figures_tables/render_figures.R --run local_runs/00_manuscript --figures Figure_3_environmental_functions
 ```
 
 ## Alcance de los insumos
@@ -57,5 +59,5 @@ Los archivos grandes de entrada se distribuyen por separado; las figuras, tablas
 Para componer el mapa y las fotografías (Figuras S1–S5), descomprime el paquete de contexto de campo y ejecuta:
 
 ```bash
-python workflow/08_figures_tables/render_field_context.py --input data/field_context --out local_runs/00_manuscript/figures
+Rscript workflow/08_figures_tables/render_field_context.R --input data/field_context --out local_runs/00_manuscript/figures
 ```
