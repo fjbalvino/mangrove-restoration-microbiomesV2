@@ -26,7 +26,7 @@ Use `python workflow/08_figures_tables/render_figures.py --run RUN --figures NAM
 | `Figure_1_environment` | Sample design and paired environmental means (00, 01) |
 | `Figure_2_structure_and_core` | Community coordinates, nine tests and conserved-reference core coverage (03) |
 | `Figure_3_environmental_functions` | Gene association counts and annotation enrichments (06, 09) |
-| `Figure_4_vertical_reorganization` | Cycle-wide depth contrasts and field means (01, 10) |
+| `Figure_4_vertical_reorganization` | Cycle-wide depth contrasts, primary normalized marker matrix and paired field means (01, 10) |
 | `Figure_5_reference_proximity` | Aitchison distances to the local conserved reference (03) |
 | `Figure_S1_diversity_and_depth` | Hill diversity and within-locality depth tests (03) |
 | `Figure_S2_quantification_sensitivity` | Marker contrasts under five quantification variants (10) |

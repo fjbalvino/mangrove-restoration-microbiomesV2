@@ -261,41 +261,142 @@ if 'Figure_3_environmental_functions' in requested:
     
 
 if 'Figure_4_vertical_reorganization' in requested:
-    env=pd.read_csv(DATA/'environment_51_plot_depth_means.tsv',sep='\t').set_index('sample_id').loc[meta.index]
-    primary=pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv',sep='\t').query('variant=="primary"')
-    depthcycle=pd.read_csv(DATA/'depth_by_cycle.tsv',sep='\t').query('variant=="primary"')
-    coverage=pd.read_csv(DATA/'cobertura_ciclos.tsv',sep='\t').set_index('ciclo')
-    # Figure 4: quantitative vertical organization and chemical pool directions.
-    # Representative single markers are named by function; identities stay in S5.
-    fig=plt.figure(figsize=(7.1,6.0));gs=fig.add_gridspec(2,1,height_ratios=[1,1.15],hspace=.8)
-    ax=fig.add_subplot(gs[0]);rng=np.random.default_rng(28)
-    for i,cy in enumerate(CYC):
-     d=depthcycle[depthcycle.cycle==cy];sig=d.p_Holm_437<.05
-     ax.scatter(d.mediana_log2,i+rng.uniform(-.23,.23,len(d)),s=9,c=np.where(sig,'#087f8c','#c4c9cd'),alpha=.8,lw=0)
-     ax.plot([d.mediana_log2.median()]*2,[i-.28,i+.28],color='#222',lw=1.5)
-    ax.axvline(0,color='#666',ls='--',lw=.8)
-    ax.set_yticks(range(5),[f'{lab} (n={coverage.loc[cy,"evaluados"]})' for cy,lab in zip(CYC,CLAB)]);ax.invert_yaxis()
-    ax.set_xlabel('Median paired log₂(40 / 5 cm) representation')
-    title(ax,'A','Functional organization across sediment horizons')
-    ax.text(1,-.34,'Teal: panel-wide Holm P < 0.05; black: cycle median',transform=ax.transAxes,ha='right',fontsize=7)
-    ax=fig.add_subplot(gs[1]);rows=[]
-    for ko,name,chem,clabel in [('K00284','N assimilation','ammoniacal_N','Ammoniacal nitrogen'),('K11180','Sulfur transformation','sulfide','Sulfide'),('K00937','P storage','phosphate','Phosphate')]:
-     r=primary[primary.KO==ko].iloc[0]
-     rows.append({'label':name,'kind':'Genetic representation','lower':int(r.disminuyen),'higher':int(r.aumentan),'source':ko})
-     wide=env.pivot(index='site_id',columns='depth_cm',values=chem);delta=wide[40]-wide[5]
-     rows.append({'label':clabel,'kind':'Dissolved pool','lower':int((delta<0).sum()),'higher':int((delta>0).sum()),'source':chem})
-    for i,r in enumerate(rows):
-     color='#087f8c' if r['kind']=='Genetic representation' else '#d18c35'
-     ax.barh(i,-r['lower'],color=color,height=.65);ax.barh(i,r['higher'],color=color,height=.65)
-     if r['lower']:ax.text(-r['lower']-.4,i,str(r['lower']),ha='right',va='center',fontsize=8)
-     if r['higher']:ax.text(r['higher']+.4,i,str(r['higher']),ha='left',va='center',fontsize=8)
-     if i in [1,3]:ax.axhline(i+.5,color='.88',lw=.7)
-    ax.axvline(0,color='#555',lw=.8);ax.set_yticks(range(6),[r['label'] for r in rows]);ax.invert_yaxis();ax.set_xlim(-21,21)
-    ax.set_xticks([-17,-10,0,10,17],['17','10','0','10','17'])
-    ax.set_xlabel('Plots with lower values     |     Plots with higher values\n40 cm compared with 5 cm')
-    title(ax,'B','Genetic representation and dissolved pools')
-    fig.subplots_adjust(left=.29,right=.98,bottom=.12,top=.94)
-    pd.DataFrame(rows).to_csv(FIG/'vertical_direction_examples.tsv',sep='\t',index=False)
-    save(fig,'Figure_4_vertical_reorganization')
+    env = pd.read_csv(DATA/'environment_51_plot_depth_means.tsv', sep='\t').set_index('sample_id').loc[meta.index]
+    primary = pd.read_csv(DATA/'profundidad_437_sensibilidades.tsv', sep='\t').query('variant=="primary"')
+    depthcycle = pd.read_csv(DATA/'depth_by_cycle.tsv', sep='\t').query('variant=="primary"')
+    normalized = pd.read_csv(DATA/'primary_normalized.tsv', sep='\t', index_col=0)
+    n_plots = meta.profile_id.nunique()
+    n_markers = primary.KO.nunique()
+    lower_color, higher_color = '#007F5F', '#D18122'
+
+    # Direction has the same color in both panels. Marker fill encodes the
+    # multiplicity-adjusted test in A; B counts paired plots, not effect size.
+    fig = plt.figure(figsize=(7.3, 6.65))
+    ax = fig.add_axes([.335, .585, .64, .285])
+    fig.text(.035, .972, 'A  Depth contrasts in biogeochemical gene representation',
+             fontsize=10.2, fontweight='bold', va='top')
+    fig.text(.335, .925, f'Each point = one KO; median across {n_plots} paired plots',
+             fontsize=9, va='top')
+    rng = np.random.default_rng(28)
+    cycle_labels = []
+    for i, (cycle, label) in enumerate(zip(CYC, CLAB)):
+        d = depthcycle[depthcycle.cycle.eq(cycle)].copy()
+        if not d.KO.is_unique:
+            raise ValueError('Duplicate KO within a cycle')
+        cycle_labels.append(f'{label} ({len(d)} KOs)')
+        values = d.mediana_log2.to_numpy()
+        supported = d.p_Holm_437.lt(.05).to_numpy()
+        colors = np.where(values < 0, lower_color, higher_color)
+        yy = i + rng.uniform(-.23, .23, len(d))
+        ax.scatter(values[~supported], yy[~supported], s=13, facecolors='none',
+                   edgecolors=colors[~supported], linewidths=.55, alpha=.38, zorder=2)
+        ax.scatter(values[supported], yy[supported], s=20, c=colors[supported],
+                   edgecolors='white', linewidths=.25, zorder=3)
+        median = np.median(values)
+        ax.plot([median, median], [i-.30, i+.30], color='#222222', lw=1.8, zorder=4)
+    ax.axvline(0, color='#555555', ls='--', lw=.8, zorder=1)
+    ax.set_yticks(range(len(CYC)), cycle_labels)
+    ax.tick_params(labelsize=9)
+    ax.set_ylim(len(CYC)-.5, -.55)
+    ax.set_xlim(-3.3, 2.15)
+    ax.set_xticks([-3, -2, -1, 0, 1, 2], ['0.125', '0.25', '0.5', '1', '2', '4'])
+    ax.set_xlabel('Median 40 / 5 cm ratio (logarithmic scale)\n0.5 = half as much; 1 = equal; 2 = twice as much',
+                  fontsize=9, labelpad=7)
+    ax.text(.20, 1.045, 'Lower at 40 cm', color=lower_color, transform=ax.transAxes,
+            ha='center', fontsize=9)
+    ax.text(.81, 1.045, 'Higher at 40 cm', color=higher_color, transform=ax.transAxes,
+            ha='center', fontsize=9)
+    handles = [
+        Line2D([], [], marker='o', ls='', color='#444444', markersize=4,
+               label='Holm P < 0.05'),
+        Line2D([], [], marker='o', ls='', markeredgecolor='#777777', markerfacecolor='none',
+               markersize=4, label='Holm P ≥ 0.05'),
+        Line2D([], [], marker='|', ls='', color='#222222', markeredgewidth=1.8,
+               markersize=9, label='Cycle median')]
+    fig.legend(handles=handles, loc='center', bbox_to_anchor=(.655, .463),
+               ncol=3, frameon=False, fontsize=9, handletextpad=.35, columnspacing=.85)
+
+    rows, paired_records = [], []
+    selections = [
+        ('K00284', 'N assimilation marker', 'ammoniacal_N', 'Ammoniacal N concentration'),
+        ('K11180', 'S transformation marker', 'sulfide', 'Sulfide concentration'),
+        ('K00937', 'P storage marker', 'phosphate', 'Phosphate concentration')]
+    for ko, label, chemistry, chemistry_label in selections:
+        gene_values = meta[['profile_id', 'depth_cm']].copy()
+        gene_values['value'] = normalized.loc[ko, gene_values.index]
+        gene_wide = gene_values.pivot(index='profile_id', columns='depth_cm', values='value')
+        gene_delta = np.log2(gene_wide[40]/gene_wide[5])
+        chemical_wide = env.pivot(index='site_id', columns='depth_cm', values=chemistry)
+        chemical_delta = chemical_wide[40]-chemical_wide[5]
+        for name, kind, source, wide, delta, tolerance in [
+            (label, 'Genetic marker', ko, gene_wide, gene_delta, 1e-12),
+            (chemistry_label, 'Measured concentration', chemistry, chemical_wide, chemical_delta, 0)]:
+            if len(wide) != n_plots or not np.isfinite(wide[[5, 40]]).all().all():
+                raise ValueError('Incomplete paired values for '+source)
+            lower = int(delta.lt(-tolerance).sum())
+            higher = int(delta.gt(tolerance).sum())
+            ties = n_plots-lower-higher
+            rows.append(dict(label=name, kind=kind, lower=lower, higher=higher,
+                             ties=ties, n_plots=n_plots, source=source))
+            paired_records.extend(dict(source=source, kind=kind, plot=plot,
+                 value_5=float(wide.loc[plot, 5]), value_40=float(wide.loc[plot, 40]),
+                 direction='lower' if value < -tolerance else 'higher' if value > tolerance else 'equal')
+                 for plot, value in delta.items())
+        summary = primary.set_index('KO').loc[ko]
+        if rows[-2]['lower'] != int(summary.disminuyen) or rows[-2]['higher'] != int(summary.aumentan):
+            raise ValueError('Paired marker counts disagree with the numerical analysis')
+
+    fig.text(.035, .411, 'B  How many plots have lower or higher values at 40 cm?',
+             fontsize=10.2, fontweight='bold', va='top')
+    fig.text(.335, .370, f'Each row compares the same {n_plots} plots at 40 and 5 cm',
+             fontsize=9, va='top')
+    ax = fig.add_axes([.335, .095, .64, .225])
+    positions = [0, 1, 2.45, 3.45, 4.90, 5.90]
+    for y, row in zip(positions, rows):
+        ax.barh(y, -row['lower'], color=lower_color, height=.64)
+        ax.barh(y, row['higher'], color=higher_color, height=.64)
+        ax.text(-row['lower']-.55, y, str(row['lower']), ha='right', va='center', fontsize=9)
+        ax.text(row['higher']+.55, y, str(row['higher']), ha='left', va='center', fontsize=9)
+    for y in [1.725, 4.175]:
+        ax.axhline(y, color='#dddddd', lw=.6, zorder=0)
+    ax.axvline(0, color='#666666', lw=.75)
+    ax.set_yticks(positions, [r['label'] for r in rows], fontsize=9)
+    ax.tick_params(labelsize=9)
+    ax.set_ylim(6.55, -.65)
+    ax.set_xlim(-n_plots-3, n_plots+3)
+    ax.set_xticks([-n_plots, -10, 0, 10, n_plots], [str(n_plots), '10', '0', '10', str(n_plots)])
+    ax.set_xlabel(f'Number of plots (out of {n_plots})', fontsize=9, labelpad=6)
+    ax.text(.25, 1.055, 'Lower at 40 cm', color=lower_color, transform=ax.transAxes,
+            ha='center', fontsize=9)
+    ax.text(.75, 1.055, 'Higher at 40 cm', color=higher_color, transform=ax.transAxes,
+            ha='center', fontsize=9)
+    ties_total = sum(r['ties'] for r in rows)
+    ties_note = ('No ties occurred in B. ' if ties_total == 0 else
+                 f'Ties are omitted from B ({ties_total} paired comparisons). ')
+
+    pd.DataFrame(rows).to_csv(FIG/'vertical_direction_examples.tsv', sep='\t', index=False)
+    pd.DataFrame(paired_records).to_csv(FIG/'Figure_4_plot_directions.tsv', sep='\t', index=False)
+    caption = (
+        'Figure 4. Vertical gene representation and dissolved nutrient pools. '
+        f'A, each point represents one KEGG orthologue (KO): its median 40/5 cm ratio across {n_plots} paired plots. '
+        'Ratios below 1 indicate lower reference-normalized representation at 40 cm; ratios above 1 indicate higher representation. '
+        f'Filled points have Holm P < 0.05 across {n_markers} unique KOs; open points have Holm P ≥ 0.05. '
+        'Black ticks mark cycle medians. KOs can belong to multiple cycles. '
+        f'B, bars count plots with lower (left, green) or higher (right, orange) values at 40 cm than at 5 cm, out of {n_plots}. '
+        'Colors encode direction in both panels. Row labels distinguish genetic markers from measured concentrations; chemical values are matched plot–horizon means. '
+        + ties_note +
+        'Marker identities, specificity and quantification sensitivities are in Supplementary Table S5 and Figure S2; cycle coverage is in Figure S3. '
+        'These are paired depth contrasts, not temporal changes or process rates; adjacent rows do not establish a causal gene–solute relationship.'
+    )
+    (FIG/'Figure_4_caption.txt').write_text(caption+'\n')
+    chemical_counts = '; '.join(f"{row['label']}: {row['lower']} lower, {row['higher']} higher" for row in rows[1::2])
+    alt = (
+        'Alt text: A shows per-marker depth ratios; green is lower at 40 cm and orange is higher. '
+        'Filled points have statistical support after Holm correction. B counts paired plots, '
+        f'with lower representation of each selected genetic marker in all {n_plots} plots. '
+        + chemical_counts + '.'
+    )
+    (FIG/'Figure_4_alt_text.txt').write_text(alt+'\n')
+    save(fig, 'Figure_4_vertical_reorganization')
 
 print("Figures written:", ", ".join(sorted(requested)), "in", FIG)
