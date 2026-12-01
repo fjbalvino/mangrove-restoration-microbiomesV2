@@ -12,6 +12,6 @@ The folder includes metadata, index calibration data, taxon counts and lineages,
 
 [The data dictionary](../docs/DATA_DICTIONARY.md) explains fields, units and the boundary at quantified counts and matrices. Raw FASTQ and the upstream mapping/aggregation inputs are outside this delivery. Previous model fits and manuscript text are not analytical inputs.
 
-Release 0.4.0 combines the unchanged scientific inputs from 0.3.0 with the original field images and current R instructions. [Release metadata](../config/data_release.json) identifies this delivery. `FILE_MANIFEST.tsv` gives file sizes and SHA-256 hashes; an optional integrity check, run inside `data/`, is `sha256sum -c checksums.sha256`.
+Release 0.5.0 reconciles salinity in the metadata and MHI calibration with the original field measurements. Environmental indices use 19 variables, including one volume-corrected representation of the ammoniacal-nitrogen assay. Sample membership and restoration-stage assignments are unchanged. [Release metadata](../config/data_release.json) identifies this delivery. `FILE_MANIFEST.tsv` gives file sizes and SHA-256 hashes; an optional integrity check, run inside `data/`, is `sha256sum -c checksums.sha256`.
 
 This is the project Drive delivery, not yet a public repository deposition with a DOI. Large data files and images remain outside GitHub.
