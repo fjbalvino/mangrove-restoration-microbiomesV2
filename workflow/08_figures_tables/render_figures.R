@@ -94,14 +94,22 @@ render_figures <- function(run, figures = "all") {
         format(n, big.mark = ",", trim = TRUE))) + theme(plot.caption = element_text(hjust = 0,
       size = 8), panel.grid = element_blank())
     z <- read("environment_selected_function_enrichment.tsv")
-    z <- z[match(c("K21572", "K02027", "K01179"), z$term), ]
-    z$lab <- factor(1:3, levels = 3:1, labels = rev(c("Starch\nbinding", "Sugar transport\nbinding",
-      "Cellulose\nhydrolysis")))
+    display_names <- c(GerE = "LuxR-type DNA-binding\ndomain",
+      HATPase_c = "ATPase domain\n(HATPase_c)",
+      Response_reg = "Response-regulator\nreceiver domain",
+      HisKA_3 = "Histidine-kinase\nsignalling domain")
+    labels <- vapply(seq_len(nrow(z)), function(i) {
+      if (z$term[i] %in% names(display_names)) display_names[[z$term[i]]]
+      else paste(strwrap(z$name[i], width = 24), collapse = "\n")
+    }, "")
+    z$lab <- factor(seq_len(nrow(z)), levels = rev(seq_len(nrow(z))), labels = rev(labels))
+    xmax <- max(z$fold_enrichment) * 1.25
     b <- ggplot(z, aes(fold_enrichment, lab)) + geom_vline(xintercept = 1, linetype = 2, colour = "#777777",
       linewidth = 0.35) + geom_segment(aes(x = 1, xend = fold_enrichment, yend = lab), colour = "#0072b2",
       linewidth = 0.8) + geom_point(colour = "#0072b2", size = 2.8) + geom_text(aes(label = sprintf("%.2f",
-      fold_enrichment)), hjust = -0.6, size = 2.9) + scale_x_continuous(limits = c(0.75, 3.5),
-      breaks = 1:3) + labs(title = "B  Carbon acquisition", x = "Fold enrichment", y = NULL, caption = "Selected annotations among negative\nNDMI associations; enrichment q ≤ 0.10") +
+      fold_enrichment)), hjust = -0.6, size = 2.9) + scale_x_continuous(limits = c(0.75, xmax)) +
+      labs(title = "B  Regulation-related domains", x = "Fold enrichment", y = NULL,
+      caption = "Negative nutrient–sulfide associations\nRetained with gene q ≤ 0.05") +
       theme(plot.caption = element_text(hjust = 0, size = 8), panel.grid = element_blank())
     save(a + b + plot_layout(widths = c(1.3, 1)), "Figure_3_environmental_functions", 7.5, 3.8)
   }

@@ -28,6 +28,7 @@ section <- function(number, paths, run, workers, field_context = NULL) {
     preflight(paths, d)
   }
   if (number == "01") {
+    source_module("01_environment_indices/field_salinity.R")
     source_module("01_environment_indices/build_indices.R")
     source_module("01_environment_indices/environment.R")
     mf <- build_indices(paths, d)
@@ -52,6 +53,8 @@ section <- function(number, paths, run, workers, field_context = NULL) {
     source_module("03_taxonomic_structure/community.R")
     calculate_community(paths, cohort(file.path(d, "metadata.csv")), read_tab(file.path(d, "environment_51_plot_depth_means.tsv")),
       d)
+    source_module("03_taxonomic_structure/preprocessing_sensitivity.R")
+    calculate_preprocessing_sensitivity(paths, cohort(file.path(d, "metadata.csv")), d)
   }
   if (number == "04") {
     rscript(file.path(W, "03_taxonomic_structure/screen_taxa.R"), c("--counts", paths$taxonomy, "--metadata",

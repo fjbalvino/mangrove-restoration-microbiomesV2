@@ -80,7 +80,7 @@ build_tables <- function(run, complete = FALSE) {
   emit("Table_S7B", "Local descriptive proximity", bind_rows(local), c("beta_distancias.tsv", "convergencia_437_sensibilidades.tsv"))
   for (z in list(c("A", "environment_axes_definition.tsv", "PCA axis loadings"), c("B", "environment_gene_discoveries.tsv",
     "Gene discoveries"), c("D", "environment_gene_test_families.tsv", "Complete multiplicity families"),
-    c("E", "environment_selected_function_enrichment.tsv", "Selected carbohydrate-related KO enrichments"),
+    c("E", "environment_selected_function_enrichment.tsv", "Persistent nutrient-sulfide annotation enrichments"),
     c("F", "environment_candidate_modules.tsv", "Module enrichments and sensitivity"))) emit(paste0("Table_S8",
     z[1]), z[3], read(z[2]), z[2])
   z <- read("environment_gene_sensitivity_counts.tsv")

@@ -5,7 +5,7 @@
 | Path | Contents and role |
 | --- | --- |
 | `metadata/samples.csv` | 51 rows; `sample_id`, `locality`, `restoration4`, `depth_cm`, `lat_block`, restoration year and environmental covariates. Derived HI/MHI/PCA scores are omitted. |
-| `indices/MHI_calibration.csv` | 57 original calibration rows and raw environmental variables; locality/stage define the MHI reference. |
+| `indices/MHI_calibration.csv` | 57 calibration rows and reconciled environmental variables; locality/stage define the MHI reference. |
 | `indices/HI_design.csv` | Sample IDs, locality, depth and collapsed stage of the fixed 51-sample HI calibration. |
 | `indices/HI_CLR.csv` | Fixed 1,467-feature taxonomic CLR calibration, with 57 sample columns. The HI design selects 51 columns. This is an input matrix, not a prior PCA fit. |
 | `taxonomy/counts.tsv` | Species-by-sample nonnegative counts; first column is the taxon identifier, remaining columns are the 51 sample IDs. |
@@ -27,7 +27,7 @@
 | `references/ko_names.tsv` | KO label lookup for cycle output. |
 | `field_context/` | Original sampling map and 21 field photographs, credits and checksums, used to compose Figures S1–S5. These are presentation sources, not ecological model inputs. |
 
-Environmental units follow the supplied column names and field workbook: nominal depth in cm, temperature in °C, salinity in practical salinity units, pH, and redox in mV. Nutrient columns retain their original molecular/elemental definitions; module 01 reconstructs the recorded concentrations before plotting median-normalized pools. The predictor table's original calibrated variables and the workbook's reconstructed display quantities are kept distinct.
+Environmental units follow the supplied column names and field workbook: nominal depth in cm, temperature in °C, salinity in practical salinity units, pH, and redox in mV. Nutrient columns retain their original molecular/elemental definitions; module 01 reconstructs the recorded concentrations before plotting median-normalized pools. Salinity in both samples.csv and MHI_calibration.csv is reconciled to the three-measurement field mean at each plot and horizon. The column n_nh4plus_umol_l is a scaled representation of the volume-corrected ammoniacal-nitrogen assay, not an independent speciation measurement. The uncorrected column n_nh3_mg_l_campo is retained for provenance but excluded from PCA and MHI. Both use the same 19-variable set.
 
 ## Upstream boundary
 

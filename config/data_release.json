@@ -1,13 +1,13 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "schema": "study-data-v1",
   "distribution": "ready-to-use data directory",
   "project_folder_url": "https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz",
   "input_file_count": 110,
-  "total_bytes": 3170825435,
+  "total_bytes": 3170825613,
   "manifest_file": "FILE_MANIFEST.tsv",
-  "manifest_sha256": "46973a6f8095d255487719ee394dfd72fd85a5a6634c2301d4b787e6bd5e2542",
+  "manifest_sha256": "dbec896bb3e82303b8a2aa2623a7b2436a5c2b564239fcabb68b8949e2072ffe",
   "public_deposit_url": null,
   "includes_field_context": true,
-  "compatible_code_commit": "1f30e413d84264f85e44f74b2e9fd4b3e5c93c0e"
+  "compatible_code_version": "0.5.0"
 }

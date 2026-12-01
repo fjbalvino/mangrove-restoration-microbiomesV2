@@ -4,7 +4,7 @@ entry <- sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FA
 ROOT <- normalizePath(file.path(dirname(entry), ".."))
 source(file.path(ROOT, "workflow/lib/study_io.R"))
 source(file.path(ROOT, "workflow/lib/stats_cns.R"))
-for (f in c("01_environment_indices/build_indices.R", "02_metagenomics/prepare_genes.R", "03_taxonomic_structure/community.R",
+for (f in c("01_environment_indices/build_indices.R", "01_environment_indices/field_salinity.R", "02_metagenomics/prepare_genes.R", "03_taxonomic_structure/community.R",
   "06_gene_associations/read_based/fit_random_intercept.R", "09_environment_enrichment/rule_logic.R")) source(file.path(ROOT,
   "workflow", f))
 check <- function(name, expr) {
@@ -34,6 +34,21 @@ check("The 26-sample composition filter is distinct from the reference core", {
   b <- a
   b[2, 1:26] <- 9/26
   stopifnot(identical(composition_mask(a, b), c(FALSE, FALSE, TRUE, FALSE)))
+})
+check("Salinity is matched by plot-depth and transcription errors fail", {
+  m <- data.frame(sample_id = c("TX4_3", "TX4_1"), depth_cm = c(5, 40),
+    salinity_ups = c(43.27, 48.5))
+  field <- data.frame(site_id = c("TX4", "TX4"), depth_cm = c(40, 5),
+    salinity_ups = c(48.5, 43.27))
+  near(match_field_salinity(m, field)$salinity_ups, c(43.27, 48.5))
+  m$salinity_ups[1] <- 0.7755744793
+  stopifnot(inherits(try(match_field_salinity(m, field), silent = TRUE), "try-error"))
+  stopifnot(inherits(try(match_field_salinity(m, field[1, ]), silent = TRUE), "try-error"))
+})
+check("The raw and volume-corrected nitrogen assay are not double-counted", {
+  stopifnot(length(VARIABLES) == 19L,
+    "n_nh4plus_umol_l" %in% VARIABLES,
+    !"n_nh3_mg_l_campo" %in% VARIABLES)
 })
 check("Median/MAD MHI is invariant to positive changes of units", {
   a <- as.data.frame(setNames(lapply(seq_along(VARIABLES), function(j) (1:4) * j), VARIABLES))

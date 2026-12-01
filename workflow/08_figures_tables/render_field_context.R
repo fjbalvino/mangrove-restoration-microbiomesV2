@@ -19,7 +19,14 @@ render_field_context <- function(input, out) {
     grDevices::dev.off()
   }
   a <- read_image(file.path(input, "sampling_map.png"))
-  save("Figure_S1_sampling_map", 7.1, 7.1 * dim(a)[1]/dim(a)[2], function() draw_image(a))
+  save("Figure_S1_sampling_map", 7.1, 7.1 * dim(a)[1]/dim(a)[2], function() {
+    draw_image(a)
+    # Replace only the clipped inset heading; map features and symbols stay intact.
+    grid::grid.rect(x = 0.850, y = 0.966, width = 0.289, height = 0.052,
+      gp = grid::gpar(fill = "white", col = NA))
+    grid::grid.text("Carmen, Campeche", x = 0.850, y = 0.966,
+      gp = grid::gpar(fontsize = 10.5, fontface = "bold"))
+  })
   panel <- function(images, labels, nrow, ncol) {
     grid::grid.newpage()
     grid::pushViewport(grid::viewport(layout = grid::grid.layout(nrow, ncol)))
@@ -32,6 +39,11 @@ render_field_context <- function(input, out) {
       cellh <- grid::convertHeight(grid::unit(1, "npc"), "in", valueOnly = TRUE) * 0.88
       w <- min(cellw, cellh * aspect)
       h <- w/aspect
+      # Embed at the 600-dpi publication size instead of full camera resolution.
+      nr <- min(dim(a)[1], ceiling(h * 600))
+      nc <- min(dim(a)[2], ceiling(w * 600))
+      a <- a[round(seq(1, dim(a)[1], length.out = nr)),
+        round(seq(1, dim(a)[2], length.out = nc)), , drop = FALSE]
       grid::grid.raster(a, x = 0.5, y = 0.46, width = grid::unit(w, "in"), height = grid::unit(h,
         "in"), interpolate = TRUE)
       grid::grid.text(labels[i], x = 0.02, y = 0.97, just = c("left", "top"), gp = grid::gpar(fontsize = 9,

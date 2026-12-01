@@ -2,7 +2,7 @@
 
 **Inputs:** New gene models, selected gene annotation sets and fixed KEGG/PFAM references.
 
-**Analysis:** `enrichment.R` calculates signed overrepresentation and module tests, then the stricter gene-threshold and single-KO sensitivities. Gene universes are restricted to usable annotated tests.
+**Analysis:** `enrichment.R` calculates signed overrepresentation and module tests, then the stricter gene-threshold and single-KO sensitivities. Gene universes are restricted to usable annotated tests. Figure 3B uses the three lowest primary enrichment q values among negative nutrient–sulfide contrasts retained at gene q ≤ 0.05. This descriptive rule is applied to the complete calculated family.
 
 **Outputs:** `enrichment/`, `enrichment_single_KO/`, numerical source tables; Figure 3B and S8E–F.
 

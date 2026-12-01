@@ -1,10 +1,10 @@
 # Mangrove restoration microbiomes V2
 
-Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.4.0 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
+Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.5.0 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
 
 The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
-[Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md)
+[Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md) · [Upstream quantification](docs/QUANTIFICATION.md)
 
 ## Run the manuscript
 

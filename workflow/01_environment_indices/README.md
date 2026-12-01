@@ -2,7 +2,7 @@
 
 **Inputs:** Raw metadata covariates, 57-row MHI calibration, fixed HI CLR calibration and the field workbook.
 
-**Analysis:** `build_indices.R` recalculates environmental PCA, MHI and HI; `environment.R` reconstructs field quantities; the R field models retain plot/core structure.
+**Analysis:** `build_indices.R` recalculates environmental PCA, MHI and HI. Salinity must match the original field means, and the ammoniacal-nitrogen assay is included once in the 19-variable PCA/MHI set; `environment.R` reconstructs field quantities; the R field models retain plot/core structure.
 
 **Outputs:** Recalculated `metadata.csv`, loadings, calibration values, field summaries and model tables. Figure 1; S2 and S8A.
 

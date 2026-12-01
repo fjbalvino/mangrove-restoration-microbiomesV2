@@ -1,7 +1,7 @@
 BLOCKS <- list(vegetation_landscape = c("shdi", "ndvi_p50", "ndvi_sd"), water_inundation = c("ndwi_p50",
   "ndwi_sd", "mndwi_p50", "mndwi_sd", "water_prop_mndwi"), moisture_stress = c("ndmi_p50", "ndmi_sd"),
   physicochemical = c("temperature_c", "salinity_ups", "ph", "redox_shallow_mv"), nutrients_redox = c("n_no2_umol_l",
-    "n_no3_umol_l", "n_nh3_mg_l_campo", "n_nh4plus_umol_l", "p_po4_3_umol_l", "s_2_umol"))
+    "n_no3_umol_l", "n_nh4plus_umol_l", "p_po4_3_umol_l", "s_2_umol"))
 ANCHORS <- list(vegetation_landscape = c("shdi", 1), water_inundation = c("water_prop_mndwi", -1), moisture_stress = c("ndmi_p50",
   1), physicochemical = c("salinity_ups", 1), nutrients_redox = c("s_2_umol", 1))
 VARIABLES <- unlist(BLOCKS, use.names = FALSE)
@@ -62,6 +62,9 @@ taxonomic_hi <- function(clr, metadata) {
 build_indices <- function(paths, out) {
   m <- read_tab(paths$metadata)
   assert(!anyDuplicated(m$sample_id))
+  salinity <- field_salinity_means(paths$field)
+  m <- match_field_salinity(m, salinity)
+  write_tab(salinity, file.path(out, "field_salinity_plot_horizon.tsv"))
   derived <- grepl("^(ECI_|env_global_|MHI|RBMA)|^HI$|^(vegetation_landscape|water_inundation|moisture_stress|physicochemical|nutrients_redox)_[Pp][Cc]",
     names(m))
   m <- m[, !derived, drop = FALSE]
@@ -79,6 +82,7 @@ build_indices <- function(paths, out) {
   colnames(rotation) <- paste0("PC", seq_len(ncol(rotation)))
   write_tab(as.data.frame(rotation), file.path(out, "ECI_loadings.tsv"), "variable")
   cal <- read_tab(file.path(paths$indices, "MHI_calibration.csv"))
+  cal <- match_field_salinity(cal, salinity)
   write_tab(cal[, c("sample_id", "locality", "restoration4", "depth_cm", "lat_block")], file.path(out,
     "MHI_calibration_design.tsv"))
   h <- environmental_mhi(cal)

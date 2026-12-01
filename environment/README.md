@@ -1,6 +1,6 @@
 # Software environment
 
-The complete statistical workflow runs in R 4.5.3 on Linux. Exact tested package versions are recorded in `R_packages.json`; each execution also exports `sessionInfo.txt`. Models are stored in native RDS files.
+The complete statistical workflow runs in R 4.5.0 on Linux. Exact tested package versions are recorded in `R_packages.json`; each execution also exports `sessionInfo.txt`. Models are stored in native RDS files.
 
 ```bash
 Rscript environment/install_R.R

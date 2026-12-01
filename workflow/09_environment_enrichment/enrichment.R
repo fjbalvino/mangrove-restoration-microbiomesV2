@@ -22,16 +22,22 @@ calculate_enrichment <- function(paths, run, out) {
   nm[[1]] <- sub("^ko:", "", nm[[1]])
   terms$name <- nm[[2]][match(terms$term, nm[[1]])]
   write_tab(terms, file.path(out, "environment_primary_enriched_terms.tsv"))
-  examples <- c(K21572 = "SusD starch-binding proteins", K02027 = "Multiple-sugar binding proteins",
-    K01179 = "Endoglucanases")
-  selected <- lapply(names(examples), function(term) {
-    z <- terms[terms$term == term & terms$ontology == "KO" & terms$axis == "moisture_stress_PC1" &
-      terms$direction == "negative", ]
-    assert(nrow(z) == 1, paste("Selected term does not meet reporting criteria:", term))
-    z[["function"]] <- examples[[term]]
-    z
-  })
-  write_tab(bind_rows(selected), file.path(out, "environment_selected_function_enrichment.tsv"))
+  pf <- read_tab(file.path(paths$enrichment, "reference/Pfam-A.clans.tsv.gz"),
+    header = FALSE, sep = "\t", quote = "")
+  pf_rows <- terms$ontology == "PFAM"
+  terms$name[pf_rows] <- pf[[5]][match(terms$term[pf_rows], pf[[4]])]
+  write_tab(terms, file.path(out, "environment_primary_enriched_terms.tsv"))
+  # Display the three strongest negative nutrient-sulfide enrichments that
+  # persist when the associated-gene threshold is tightened to q <= 0.05.
+  # Selection is descriptive and uses the full corrected enrichment family.
+  selected <- terms[terms$axis == "nutrients_redox_PC1" &
+    terms$direction == "negative" & terms$retained_gene_q005, ]
+  selected <- selected[order(selected$q_ora_global, selected$term), ]
+  assert(nrow(selected) >= 3L, "Fewer than three persistent nutrient-sulfide enrichments")
+  selected <- head(selected, 3L)
+  selected[["function"]] <- selected$name
+  selected$display_selection <- "Three lowest primary enrichment q values among negative nutrient-sulfide contrasts retained at gene q <= 0.05"
+  write_tab(selected, file.path(out, "environment_selected_function_enrichment.tsv"))
   counts <- aggregate(cbind(enriched_terms = rep(1L, nrow(terms)), retained_gene_q005 = as.integer(terms$retained_gene_q005),
     retained_single_KO = as.integer(terms$retained_single_KO)) ~ axis + ontology + direction, terms,
     sum, na.rm = TRUE)
