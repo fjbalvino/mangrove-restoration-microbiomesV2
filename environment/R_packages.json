@@ -18,11 +18,12 @@
     "numDeriv": "2016.8.1.1",
     "Matrix": "1.7.5",
     "png": "0.1.9",
-    "jpeg": "0.1.11"
+    "jpeg": "0.1.11",
+    "maps": "3.4.2.1"
   },
   "optional_packages": {
     "diptest": "0.77.2",
-    "TITAN2": "2.4.4",
-    "maps": "3.4.2.1"
+    "TITAN2": "2.4.4"
   }
 }
+

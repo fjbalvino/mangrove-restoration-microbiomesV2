@@ -40,14 +40,9 @@ render_figures <- function(run, figures = "all") {
       x = "Nominal depth (cm)", y = ylab)
   }
   if ("Figure_1_environment" %in% figures) {
-    env <- read("environment_51_plot_depth_means.tsv")
-    fields <- c("salinity", "pH", "redox", "ammoniacal_N", "phosphate", "sulfide")
-    titles <- c("Salinity", "pH", "Redox potential", "Ammoniacal nitrogen", "Phosphate", "Sulfide")
-    ylabs <- c("Practical salinity", "pH", "Redox potential (mV)", rep("Value / cohort median", 3))
-    ps <- lapply(1:6, function(i) paired_plot(env, fields[i], paste(LETTERS[i], titles[i]), ylabs[i],
-      i >= 4))
-    save(wrap_plots(ps, ncol = 3, guides = "collect") & theme(legend.position = "top"), "Figure_1_environment",
-      7.5, 6.1)
+    sampling <- new.env(parent = environment())
+    sys.source(file.path(ROOT, "workflow/08_figures_tables/render_sampling_environment.R"), envir = sampling)
+    sampling$render_sampling_environment(d, out, stem = "Figure_1_environment")
   }
   if ("Figure_2_structure_and_core" %in% figures) {
     coords <- merge(read("ordination_coordinates.tsv"), m, by = "sample_id", sort = FALSE)
@@ -311,9 +306,10 @@ render_figures <- function(run, figures = "all") {
 }
 if (sys.nframe() == 0L) {
   entry <- sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FALSE))])
-  root <- normalizePath(file.path(dirname(entry), "../.."))
-  source(file.path(root, "workflow/lib/study_io.R"))
+  ROOT <- normalizePath(file.path(dirname(entry), "../.."))
+  source(file.path(ROOT, "workflow/lib/study_io.R"))
   a <- cli_args()
   render_figures(require_arg(a, "run"), if (is.null(a$figures))
     "all" else strsplit(a$figures, ",", fixed = TRUE)[[1]])
 }
+

@@ -45,11 +45,9 @@ The renderer exports every observed distance, baseline and contrast to `Figure_5
 
 ## Sampling-design layout for Figure 1
 
-`render_sampling_environment.R` adds a reproducible sampling panel above the six environmental profiles. It also exports panel A on its own. This is an optional layout; the standard `render_figures.R` entry point is unchanged.
+`render_figures.R` now renders the sampling design as panel A above environmental panels B–G. The existing figure name, `Figure_1_environment`, is retained, so both the full workflow and the single-figure command generate the integrated figure. The standard installer includes `maps` for the regional outline.
 
-```r
-if (!requireNamespace("maps", quietly = TRUE)) install.packages("maps")
-```
+The helper also exports panel A on its own and can be invoked directly:
 
 ```bash
 Rscript workflow/08_figures_tables/render_sampling_environment.R \
@@ -60,6 +58,7 @@ The inputs are `sample_design.tsv` and `environment_51_plot_depth_means.tsv`. Pl
 
 Panel A shows one circle per independent plot: 6 in Carmen, 6 in Cozumel and 5 in Tuxpan, each with three paired horizons. Colours consistently identify locality. The conserved-reference column is shaded. Map locations are mean coordinates of plots within each locality; coastline geometry comes from the `maps` world database. The depth diagram shows sampled sections (5–15, 20–30 and 40–50 cm), corresponding to nominal depths 5, 20 and 40 cm. Stage categories are spatial conditions and are not joined by a temporal arrow.
 
-The six environmental panels become B–G and retain the existing coordinates, pairing, colours, normalization and median summaries. The renderer exports a generated caption, per-plot identities, allocation counts, locality coordinates, plotted environmental values and medians alongside 600-dpi PNG and vector PDF files. No manuscript text or previous figure is used as numerical input. Integration into the manuscript requires the new caption and panel lettering; Table 1 can remain as the exact numerical allocation.
+The six environmental panels are B–G and retain the existing coordinates, pairing, colours, normalization and median summaries. The renderer exports a generated caption, per-plot identities, allocation counts, locality coordinates, plotted environmental values and medians alongside 600-dpi PNG and vector PDF files. No manuscript text or previous figure is used as numerical input. The manuscript cites A for sampling design and B–G for environmental profiles; Table 1 retains the exact numerical allocation.
 
 Executed with R 4.5.0, ggplot2 3.5.1, patchwork 1.3.0 and maps 3.4.2.1. The six environmental panels were compared with the existing R renderer: all plotted coordinates, groups and colours agreed across the three layers of each panel.
+

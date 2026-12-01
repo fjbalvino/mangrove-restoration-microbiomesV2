@@ -131,7 +131,7 @@ environment_panels <- function(env) {
     values = do.call(rbind, source), medians = do.call(rbind, medians))
 }
 
-render_sampling_environment <- function(input, out) {
+render_sampling_environment <- function(input, out, stem = "Figure_1_sampling_and_environment") {
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
   z <- validate_inputs(read_tsv(file.path(input, "sample_design.tsv")),
     read_tsv(file.path(input, "environment_51_plot_depth_means.tsv")))
@@ -166,21 +166,19 @@ render_sampling_environment <- function(input, out) {
       dpi = 160, bg = "white", type = "cairo")
   }
   save(a$plot, "Figure_1A_sampling_design", 2.55)
-  save(combined, "Figure_1_sampling_and_environment", 8.65)
+  save(combined, stem, 8.65)
   n_by_site <- as.integer(rowSums(a$counts))
-  caption <- paste0("Figure 1. Sampling design and paired environmental profiles across mangrove restoration conditions. ",
-    "A, study localities, allocation of independent plots among restoration conditions, and sampled sediment sections. ",
-    "Each circle in the allocation diagram represents one plot; colours identify locality. The shaded column identifies conserved references. ",
-    "Map symbols mark mean plot coordinates within each locality; the regional outline uses the maps package world database. ",
-    sprintf("The %s plots each contributed %s paired horizons, yielding %s metagenomes. ", nrow(a$plots), length(DEPTHS), nrow(z$m)),
-    "Stages are spatial field categories, not observations along a temporal trajectory. ",
-    "B–G, thin lines connect plot-horizon environmental means; thick lines and points show locality medians ",
+  caption <- paste0("Figure 1. Sampling design and paired environmental profiles. ",
+    "(A) Localities, plot allocation and sediment sections: ",
+    sprintf("%s plots × %s paired horizons = %s metagenomes. ", nrow(a$plots), length(DEPTHS), nrow(z$m)),
+    "Circles represent independent plots; colours identify locality and shading marks conserved references. ",
+    "Map symbols show mean plot coordinates within each locality. ",
+    "(B–G) Practical salinity (B), pH (C), redox potential (D), ammoniacal nitrogen (E), phosphate (F) and sulfide (G). ",
+    "Thin lines connect plot-horizon means, each averaging three field measurements; thick lines and points show locality medians ",
     sprintf("(Carmen, n = %s; Cozumel, n = %s; Tuxpan, n = %s plots). ", n_by_site[1], n_by_site[2], n_by_site[3]),
-    "Each plot-horizon environmental value averages three field measurements. Panels show practical salinity (B), pH (C), ",
-    "redox potential (D), ammoniacal nitrogen (E), phosphate (F), and sulfide (G). ",
-    sprintf("In E–G, values are divided by the median of all %s plot-horizon means and interpreted on this relative scale. ", nrow(z$m)),
-    "Nominal depths 5, 20 and 40 cm correspond to the sediment sections 5–15, 20–30 and 40–50 cm shown in A. ",
-    "Lines represent paired depths. These descriptive profiles do not estimate microbial transformation rates.")
+    sprintf("E–G are scaled by the median across all %s plot-horizon means. ", nrow(z$m)),
+    "Nominal depths of 5, 20 and 40 cm correspond to the sections shown in A. ",
+    "Stages are spatial categories; lines connect paired depths. Profiles do not estimate microbial transformation rates.")
   writeLines(caption, file.path(out, "Figure_1_caption.txt"), useBytes = TRUE)
   capture.output(sessionInfo(), file = file.path(out, "R_sessionInfo.txt"))
   cat("Figure 1 rendered from 51 sample records and 17 independent plots. Table 1 counts agree.\n")
@@ -191,3 +189,4 @@ if (sys.nframe() == 0L) {
   if (length(args) != 2L) stop("Usage: Rscript render_sampling_environment.R INPUT_DIRECTORY OUTPUT_DIRECTORY")
   render_sampling_environment(args[1], args[2])
 }
+

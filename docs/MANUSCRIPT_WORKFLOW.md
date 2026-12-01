@@ -4,8 +4,8 @@ Run from the repository root. Analysis commands use `run_analysis.R --inputs dat
 
 | Scientific section | Numerical producer | Inputs | Display and numerical output |
 | --- | --- | --- | --- |
-| Sampling design | `00_preflight/preflight.R` | Sample metadata, matrix column IDs | Table 1, S1; `source_data/sample_design.tsv` |
-| Environmental setting | `01_environment_indices/environment.R`, `field_models/620_fisicoquimica_jerarquica.R` | Field workbook and plot mapping | Figure 1; Table S2; field observations, means, paired directions and KR models |
+| Sampling design | `00_preflight/preflight.R`, `08_figures_tables/render_sampling_environment.R` | Sample metadata, matrix column IDs and plot coordinates | Figure 1A; Table 1, S1; `source_data/sample_design.tsv` |
+| Environmental setting | `01_environment_indices/environment.R`, `field_models/620_fisicoquimica_jerarquica.R` | Field workbook and plot mapping | Figure 1B–G; Table S2; field observations, means, paired directions and KR models |
 | Environmental and microbiome indices | `01_environment_indices/build_indices.R` | Measured covariates; MHI and HI calibration datasets | S8A, S10; `metadata.csv`, PCA loadings, HI/MHI scores and calibration parameters |
 | Matrix preparation | `02_metagenomics/prepare_functional.R`, `prepare_genes.R` | Complete KO/PFAM matrices; all per-sample gene count/RPK records and annotations | `functional_matrices/`, `gene_models/prepared/` |
 | Diversity and community organization | `03_taxonomic_structure/community.R` | Taxon counts, complete KO/PFAM matrices, field means | Figure 2A–C, S6; S3A–C, S6; coordinates, tests and Hill diversity |
@@ -23,7 +23,7 @@ Use `Rscript workflow/08_figures_tables/render_figures.R --run RUN --figures NAM
 
 | NAME | Required calculated quantities |
 | --- | --- |
-| `Figure_1_environment` | Sample design and paired environmental means (00, 01) |
+| `Figure_1_environment` | Sampling design (A) and paired environmental means (B–G), calculated by 00 and 01 |
 | `Figure_2_structure_and_core` | Community coordinates, nine tests and conserved-reference core coverage (03) |
 | `Figure_3_environmental_functions` | Gene association counts and annotation enrichments (06, 09) |
 | `Figure_4_vertical_reorganization` | Cycle-wide depth contrasts, primary normalized marker matrix and paired field means (01, 10) |
@@ -49,3 +49,4 @@ The renderer makes layouts with R/grid. A rectangular crop removes phone-interfa
 Module 04 reproduces the original global and depth-specific TITAN2 design and generates its own `Taxonomic_change_points` figure. It is not numbered as a current manuscript figure. Module 07 records the removal of networks; it is not a prerequisite for any figure or test.
 
 Figure identities and colors are display configuration. Effect estimates, P values, counts, proportions and plotted coordinates are read from newly calculated data, never stored as constants taken from prose.
+
