@@ -48,6 +48,12 @@ Para volver a dibujar una figura ya calculada:
 Rscript workflow/08_figures_tables/render_figures.R --run local_runs/00_manuscript --figures Figure_3_environmental_functions
 ```
 
+## Cuantificación de abundancias de MAGs
+
+La nueva [sección de cuantificación de MAGs](upstream/mag_quantification/README_ES.md) documenta el procesamiento de las 51 muestras contra un catálogo común de 1,540 representantes de Bacteria y Archaea. Incluye el código Python ejecutado, los parámetros de minimap2 y CoverM, las definiciones de abundancia y cobertura, la agregación taxonómica y la auditoría independiente de las matrices.
+
+Este procesamiento previo se ejecuta por separado de `run_analysis.R`; no sustituye los insumos taxonómicos del manuscrito ni la calibración de HI. La sección distingue los archivos necesarios para repetir el mapeo de los necesarios para revisar las matrices sin volver a alinear las lecturas.
+
 ## Alcance de los insumos
 
 Los datos se distribuyen en la [carpeta del proyecto](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz); todavía no tienen un DOI de depósito público. El paquete contiene las matrices y los conteos cuantificados, los datos ambientales, las anotaciones y la calibración de índices. No necesita tablas de modelos previos, textos del manuscrito ni resultados numéricos transcritos.
@@ -61,3 +67,4 @@ Para volver a componer únicamente el mapa y las fotografías (Figuras S1–S5):
 ```bash
 Rscript workflow/08_figures_tables/render_field_context.R --input data/field_context --out local_runs/00_manuscript/figures
 ```
+

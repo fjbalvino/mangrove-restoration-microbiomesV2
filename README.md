@@ -4,7 +4,7 @@ Reproducible analysis code for the same mangrove-restoration manuscript, organiz
 
 The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
-[Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md) · [Upstream quantification](docs/QUANTIFICATION.md)
+[Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md) · [Functional quantification](docs/QUANTIFICATION.md) · [MAG abundance quantification](upstream/mag_quantification/README.md)
 
 ## Run the manuscript
 
@@ -61,6 +61,12 @@ Rscript environment/install_R.R --titan
 Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 04 --resume
 ```
 
+## MAG abundance quantification
+
+The [upstream MAG section](upstream/mag_quantification/README.md) documents competitive mapping of the 51 filtered metagenomes to 1,540 dereplicated Bacteria and Archaea representatives. It includes the executed Python code, minimap2/CoverM parameters, metric definitions, taxonomy aggregation, an independent matrix auditor and run provenance. [Spanish documentation](upstream/mag_quantification/README_ES.md) is also available.
+
+This upstream workflow is separate from `run_analysis.R`. It does not replace the manuscript's existing taxonomic inputs or HI calibration. Repeating mapping requires the original FASTQ/reference files and validated input bundle; auditing the completed matrices requires only the review archive and the documented Python dependencies.
+
 ## Data and reproducibility boundary
 
 The [data folder](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz) contains measurements, taxon counts, corrected KO/PFAM count/RPK matrices, complete per-sample gene count/RPK exports, annotations, index calibration data and field images. See [data access](data/README.md). This is the project Drive delivery; a public data-deposit DOI has not yet been assigned.
@@ -79,3 +85,4 @@ Rscript environment/check_syntax.R
 The tests check numerical transformations, filtering, sample alignment, pathway logic, bootstrap weights and batched REML/Satterthwaite calculations against independent calculations and equivalent lmerTest fits. They do not substitute for running the study data. Scientific input and design checks remain in the analysis code.
 
 [Scripting sources and citation](docs/SOURCES.md)
+
