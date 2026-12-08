@@ -1,0 +1,4 @@
+# Verified audit environment: Python 3.12.16; Python >=3.10 required by auditor.
+# Historical mapping scripts use the Python standard library only.
+numpy==2.3.5
+pandas==2.2.3

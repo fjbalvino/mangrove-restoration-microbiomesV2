@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "scope": "MAG representative quantification; separate from manuscript R analysis and functional gene quantification",
+  "run_id": "05_cuantificar_MAGs_51_20261207_165458_4125255",
+  "pilot_run_id": "04_piloto_coverm_MAGs_CC3_2_v2_20261207_160531_4069131",
+  "status": "COMPLETED",
+  "completed_local": "2026-12-08T05:57:54-06:00",
+  "timezone": "America/Mexico_City",
+  "wall_seconds": 46964.113701060414,
+  "n_samples": 51,
+  "sample_ids": [
+    "CC1_1",
+    "CC1_2",
+    "CC1_3",
+    "CC2_1",
+    "CC2_2",
+    "CC2_3",
+    "CC3_1",
+    "CC3_2",
+    "CC3_3",
+    "CC4_1",
+    "CC4_2",
+    "CC4_3",
+    "CC5_1",
+    "CC5_2",
+    "CC5_3",
+    "CC6_1",
+    "CC6_2",
+    "CC6_3",
+    "CZ1_1",
+    "CZ1_2",
+    "CZ1_3",
+    "CZ2_1",
+    "CZ2_2",
+    "CZ2_3",
+    "CZ3_1",
+    "CZ3_2",
+    "CZ3_3",
+    "CZ4_1",
+    "CZ4_2",
+    "CZ4_3",
+    "CZ5_1",
+    "CZ5_2",
+    "CZ5_3",
+    "CZ6_1",
+    "CZ6_2",
+    "CZ6_3",
+    "TX1_1",
+    "TX1_2",
+    "TX1_3",
+    "TX3_1",
+    "TX3_2",
+    "TX3_3",
+    "TX4_1",
+    "TX4_2",
+    "TX4_3",
+    "TX5_1",
+    "TX5_2",
+    "TX5_3",
+    "TX6_1",
+    "TX6_2",
+    "TX6_3"
+  ],
+  "n_representatives": 1540,
+  "domain_counts": {
+    "Bacteria": 1339,
+    "Archaea": 201
+  },
+  "reference": {
+    "reference_fasta": "/home/fjbalvino/MAGs_restauracion/Taxonomia_por_muestra/Resultados/04_piloto_coverm_MAGs_CC3_2_v2_20261207_160531_4069131/reference/catalogo_1540.fna",
+    "reference_sha256": "515d545e200776106e4071aae8a175647b820abec650597d9a8188cf9b922174",
+    "genome_definition_sha256": "aeac516c7e4841dd3bc72b35ba9148ee78e36ff342c1bee96fa01d7d413411f1",
+    "n_genomes": 1540,
+    "n_contigs": 575286,
+    "total_bp": 4412130051,
+    "source_files_preserved": true,
+    "index": "/home/fjbalvino/MAGs_restauracion/Taxonomia_por_muestra/Resultados/04_piloto_coverm_MAGs_CC3_2_v2_20261207_160531_4069131/reference/catalogo_1540.mmi",
+    "index_bytes": 13846948346,
+    "index_sha256": "edd49ceb1bf565f7b74fdcbf1834bb33af611e82b59c76a5d436f74ec1c3dada",
+    "index_parts": 1,
+    "minimap2_version": "2.17-r941",
+    "index_batch": "8G"
+  },
+  "software_versions": {
+    "coverm": "coverm 0.6.1",
+    "minimap2": "2.17-r941",
+    "samtools": "samtools 1.12"
+  },
+  "mapping": {
+    "preset": "sr",
+    "secondary": false,
+    "mapper_threads": 16,
+    "sort_additional_threads": 4,
+    "sort_memory_per_thread": "1G",
+    "index_batch": "8G",
+    "index_parts": 1,
+    "minimum_MAPQ": null,
+    "require_proper_pair": false
+  },
+  "coverm": {
+    "methods": [
+      "count",
+      "mean",
+      "covered_bases",
+      "length",
+      "relative_abundance"
+    ],
+    "identity_percent": 95,
+    "aligned_percent": [
+      75,
+      90
+    ],
+    "min_covered_fraction": 0,
+    "contig_end_exclusion": 0,
+    "exclude_supplementary": true,
+    "threads": 8,
+    "output_format": "dense"
+  },
+  "derived_breadth_thresholds": [
+    0.1,
+    0.5
+  ],
+  "preferred_aligned_percent_for_review": 90,
+  "input_bundle_sha256": {
+    "discrepancias_GTDB.tsv": "2ad9b31516e57c46bb565950e99d9ddd3fd959c63ffb45c9a0915dd946e88f7c",
+    "metadata.csv": "01f8b4d19178e12fcbf3386430c73aebe39f08de431c5d86ae89c3287a73c2ba",
+    "lecturas_51.tsv": "c1d1df7a06927a6354d85d88ba388ffdac211af835361883bd319d30a63ad7e3",
+    "reference_summary.json": "0810d652d1b6384d2874b6f9c6325f90e410e4d62920d84713a582a655684615",
+    "representantes.tsv": "0a3e63654603b8c51ff604c4c4791ef309ced7159e83ad7dfd42ac6d22de39a0",
+    "manifest_1540.tsv": "618bb886a319cc1e846e3043e4e9d2ea76be406fd6c03c2b37b6c77ed56d6876",
+    "pilot_summary.json": "269fb43ba8058b7387935219d76406d502a7394c1774e250a380d8bdb9722465",
+    "taxonomia_representantes.tsv": "b5529f5ddbfc44ade3179b69775958a2a8d1d9a406970a775c5d865fbd489575",
+    "pilot_core.py": "cdb0703975b33802d6b936d4705dd5e9871e49b688b0b81a974bd43ab232da2f"
+  },
+  "upstream_drep_sha256": {
+    "Results/05-binning/drep_results/global_v2/data_tables/Bdb.csv": "7fa1a8e8823dd442a032ca184c077b25eeccbba4f497451126a80b654b4fe62f",
+    "Results/05-binning/drep_results/global_v2/data_tables/Cdb.csv": "a179c4127e72f31b61a69f4e5c4e214f945e9e54e22b023936c8335a1864a28c",
+    "Results/05-binning/drep_results/global_v2/data_tables/Wdb.csv": "7102249c3765af325e1b9bf116e8e230b3e4c6d46696988d4765c0c4c99a74f3",
+    "Results/05-binning/drep_results/global_v2/data_tables/genomeInfo.csv": "a145d7984cde5ef2eb88b8263e69ee6a6af71e35e61a3f4ac522e66269b07cfb"
+  },
+  "workflow_hash": "91b747c030bba199a608e59338ab6aeb028e279215b53cf8178fa9b34aa50f2c:fb7f78d17f2d67a13ed3eb98a668862f99f55e02ab8ee3665d2c6a5fe589bc2b",
+  "source_archive_sha256": "7b607ff77c04c45c3b76dcb3166708d6a380b94cc63e7ace47c45398e70c5046",
+  "audit": {
+    "status": "PASS_WITH_NOTES",
+    "n_files_sha256": 1633,
+    "n_checks": 4568,
+    "n_matrices": 98,
+    "input_reads_total": 12829204594,
+    "recruited_reads_total_90_from_MAG_table_sum": 4010881285,
+    "recruited_reads_total_90_from_logs_and_pilot": 4010881282,
+    "mean_sample_recruitment_pct_90": 31.494544076855775,
+    "mean_MAGs_per_sample_breadth50": 281.7647058823529,
+    "known_taxonomic_conflict_clusters": 5,
+    "representatives_with_species_assignment": 20,
+    "rounding_differences": [
+      {
+        "sample_id": "TX3_1",
+        "aligned_percent": 75,
+        "sum_MAG_counts": 146848203,
+        "exact_total_in_log": 146848202,
+        "difference": 1,
+        "float32_rounding_bound": 3.0,
+        "n_MAGs_at_precision_limit": 2
+      },
+      {
+        "sample_id": "TX3_1",
+        "aligned_percent": 90,
+        "sum_MAG_counts": 145213640,
+        "exact_total_in_log": 145213638,
+        "difference": 2,
+        "float32_rounding_bound": 3.0,
+        "n_MAGs_at_precision_limit": 2
+      },
+      {
+        "sample_id": "TX4_2",
+        "aligned_percent": 75,
+        "sum_MAG_counts": 100533753,
+        "exact_total_in_log": 100533754,
+        "difference": -1,
+        "float32_rounding_bound": 1.0,
+        "n_MAGs_at_precision_limit": 1
+      },
+      {
+        "sample_id": "TX6_2",
+        "aligned_percent": 90,
+        "sum_MAG_counts": 114121224,
+        "exact_total_in_log": 114121223,
+        "difference": 1,
+        "float32_rounding_bound": 2.0,
+        "n_MAGs_at_precision_limit": 2
+      }
+    ],
+    "python_environment": {
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5"
+    }
+  }
+}
