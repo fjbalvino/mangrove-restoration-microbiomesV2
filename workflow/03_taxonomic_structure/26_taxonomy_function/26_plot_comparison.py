@@ -31,7 +31,8 @@ def main():
   test=ht[(ht.layer==layer)&(ht.response==metric)&(ht.role=='primary')].iloc[0];q=test.q_BH_supplementary if layer=='PFAM' else test.q_BH_primary
   ax.text(.98,.98,f'Global stage q = {q:.3f}',transform=ax.transAxes,ha='right',va='top',fontsize=8.3)
   ax.set_xticks(range(5),short);ax.set_xlim(-.6,4.6);ax.margins(y=.22);ax.yaxis.set_major_locator(MaxNLocator(4));ax.yaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{x:,.0f}'));ax.grid(axis='y',color='#e5e5e5',lw=.5)
-  labels={'q0_richness':'Observed richness','q1_exp_shannon':'Exponential Shannon diversity','q2_inverse_simpson':'Inverse Simpson diversity'};ax.set_ylabel(labels[metric]);style(ax)
+  # Wrap the long Shannon label so it stays below the panel heading at print size.
+  labels={'q0_richness':'Observed richness','q1_exp_shannon':'Exponential Shannon\ndiversity','q2_inverse_simpson':'Inverse Simpson diversity'};ax.set_ylabel(labels[metric]);style(ax)
  def composition(ax,layer):
   d=pd.read_csv(r/f'{layer}_pcoa.csv');eig=pd.read_csv(r/f'{layer}_pcoa_eigenvalues.csv')
   for s in stages:
