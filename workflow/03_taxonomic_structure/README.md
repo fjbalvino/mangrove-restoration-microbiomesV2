@@ -13,3 +13,7 @@ Rscript run_analysis.R --inputs data/inputs.json --out local_runs/03_taxonomic_s
 ```
 
 To append only this module to an existing completed set of prerequisites, use `--sections 03 --resume` and the same output directory. Module 08 must follow all current manuscript calculations. See the [manuscript display map](../../docs/MANUSCRIPT_WORKFLOW.md) for exact figure dependencies.
+
+## Current Kaiju–function comparison
+
+The additive [script 26 workflow](26_taxonomy_function/README.md) generates the paired taxonomy–KO Figure 2 with canonical metadata, matched profile permutations, conditional depth partitions and independent numerical validation. It leaves this historical Kraken workflow unchanged. Read its analysis plan and scope limits before comparing layers.

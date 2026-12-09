@@ -1,0 +1,33 @@
+{
+  "stage_colors": {
+    "Degraded": "#E41A1C",
+    "Early restoration": "#FDAE61",
+    "Intermediate restoration": "#FFF7A8",
+    "Advanced restoration": "#A6DDA0",
+    "Conserved": "#2B83BA"
+  },
+  "locality_shapes_R": {
+    "Carmen": 21,
+    "Cozumel": 22,
+    "Tuxpan": 24
+  },
+  "locality_markers_matplotlib": {
+    "Carmen": "o",
+    "Cozumel": "s",
+    "Tuxpan": "^"
+  },
+  "locality_colors": {
+    "Carmen": "#087f8c",
+    "Cozumel": "#d56b29",
+    "Tuxpan": "#6b51a3"
+  },
+  "depth_scale_mm": [
+    2.5,
+    4.8
+  ],
+  "depth_size_function": "2.5 + (4.8-2.5)*sqrt((depth-5)/35); ggplot2 area palette",
+  "stage_shape_source": "field/config/estetica.csv (reviewed manuscript V2 configuration)",
+  "depth_size_source": "workflow/01_environment_indices/field_models/620_figuras.R",
+  "locality_color_source": "workflow/08_figures_tables/render_sampling_environment.R",
+  "repository_head": "da8c9934685f25bb9d2eebcb39810f820fe6b9c8"
+}
