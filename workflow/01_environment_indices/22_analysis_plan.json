@@ -1,0 +1,49 @@
+{
+  "analysis": "22_environment_PCA_stage",
+  "canonical_sha256": "6658f8cff1358cd5e7d2842a5d6a9a0d52cb9cd7ce36e3beebe92f063ebc9b43",
+  "questions": {
+    "locality": "Descriptive separation and adjusted association among the three sampled localities",
+    "stage": "Adjusted environmental association among five restoration stages; observational, not recovery trajectory"
+  },
+  "independent_unit": "17 plots/profile_id; three depth horizons per plot; 51 observations",
+  "primary_sediment": "9 non-duplicated physical/solute variables; nutrient asinh(x/positive-median), then sample-SD standardization; descriptive PCA on 51 horizons",
+  "primary_stage_estimand": "Differences among profile-average transformed environmental vectors after locality adjustment; 17 plot-level rows; all variables/dimensions used",
+  "landscape": "10 remote fields + instantaneous inundation at 17 plots; standardized untransformed; separate PCA and tests",
+  "primary_tests": [
+    "sediment: stage | locality",
+    "sediment: locality | stage",
+    "landscape: stage | locality",
+    "landscape: locality | stage"
+  ],
+  "multiplicity": "Holm across all four primary tests; alpha .05",
+  "permutations": "9999 distinct nonidentity permutations of plot residuals within locality for stage; within stage for locality; seed 22001/22002; reduced-model partial RDA",
+  "dispersion": "Spatial-median bias-adjusted distances in nuisance-residualized profile space; restricted permutation diagnostic; not proof of homogeneity",
+  "secondary_depth_tests": "Stage | locality separately at 5/20/40 cm; Holm across three, no claim of interaction from differing P",
+  "sensitivity": [
+    "whole-profile permutation of 51 horizons adjusted for locality+depth",
+    "raw standardized nutrients",
+    "log1p(x/positive-median) nutrients",
+    "omit temperature due sampling-date/locality confounding",
+    "leave one profile out; effect estimates, not threshold-driven selection"
+  ],
+  "integrated_descriptive": "20 fields at plot level, standardized and equal total weight for physical (4), nutrients (5), landscape/inundation (11); sensitivity visualization, no additional primary tests",
+  "Sup": "Four Sup chemical variables projected/associated descriptively with plot PCA axes in observed 15 plots; no imputation; zero inundation is observed",
+  "pairwise": "No confirmatory pairwise stage tests: usually one plot per locality x stage; global tests and descriptive adjusted contrasts only",
+  "limitations": [
+    "Unreplicated local stage contrasts",
+    "three localities and one campaign",
+    "temperature partly confounded with sampling date",
+    "nutrient assay units unresolved but relative transformations invariant to multiplicative unit changes",
+    "landscape predictors correlated, check balanced-block descriptive sensitivity"
+  ],
+  "aesthetics": "Recover manuscript V2 canonical stage fill, locality shape and depth size; locality-color version uses V2 locality palette",
+  "status": "specified before inferential model execution",
+  "secondary_variable_tests": "20 univariate partial tests of stage | locality on plot-level values (9 sediment, 11 landscape/inundation), BH across all 20; descriptive adjusted means and observed independent points; no post-hoc pairwise significance labels",
+  "precision_extension": {
+    "initial_permutations": 9999,
+    "final_permutations": 99999,
+    "reason": "Two exploratory variable BH values were 0.048, near .05. One fixed precision extension for ALL primary, secondary and sensitivity tests; no change to models, transformations or hypotheses; no further precision extensions based on threshold crossing.",
+    "initial_results_preserved": "initial_9999/"
+  },
+  "post_primary_diagnostic": "Added locality | stage without temperature to address the identified locality/date confounding; same 99,999 permutations, no additional primary test."
+}

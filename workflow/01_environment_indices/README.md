@@ -28,3 +28,12 @@ Use the single reviewed `metadata_restauracion_manglares.csv` and validate it wi
 [canonical metadata guide](21_CANONICAL_METADATA.md) for the correction record,
 measurement levels and rebuild commands. The frozen reproduction workflow above
 remains historical; its generated metadata is not a competing current source.
+
+
+## PCA and restoration-stage inference from the current metadata
+
+Use the [environmental PCA extension](22_ENVIRONMENT_PCA.md) to separate locality
+and stage associations while respecting the 17 plots and three repeated depths.
+It retains pH, uses nine sediment variables and a separate landscape/inundation
+domain, preserves V2 aesthetics and validates restricted permutation tests
+independently. This is a new analysis; it does not overwrite historical results.
