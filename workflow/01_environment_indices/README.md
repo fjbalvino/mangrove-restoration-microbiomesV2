@@ -20,3 +20,11 @@ For the environmental profiles and PCA review preceding an integrative figure,
 use the separate [descriptive extension](20_ENVIRONMENT_CHARACTERIZATION.md).
 It preserves the original inferential models and produces local review outputs
 from verified inputs; no data or figures are stored in the repository.
+
+## Current metadata for new analyses
+
+Use the single reviewed `metadata_restauracion_manglares.csv` and validate it with
+[`metadata_current.py`](metadata_current.py). See the
+[canonical metadata guide](21_CANONICAL_METADATA.md) for the correction record,
+measurement levels and rebuild commands. The frozen reproduction workflow above
+remains historical; its generated metadata is not a competing current source.

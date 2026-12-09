@@ -1,0 +1,39 @@
+{
+  "canonical_filename": "metadata_restauracion_manglares.csv",
+  "sha256": "6658f8cff1358cd5e7d2842a5d6a9a0d52cb9cd7ce36e3beebe92f063ebc9b43",
+  "n_samples": 51,
+  "n_profiles": 17,
+  "n_columns": 81,
+  "schema": "restoration-canonical-metadata-v1",
+  "status": "current",
+  "environmental_columns": [
+    "shdi",
+    "ndvi_p50",
+    "ndvi_sd",
+    "ndwi_p50",
+    "ndwi_sd",
+    "mndwi_p50",
+    "mndwi_sd",
+    "water_prop_mndwi",
+    "ndmi_p50",
+    "ndmi_sd",
+    "temperature_c",
+    "salinity_ups",
+    "ph",
+    "redox_shallow_mv",
+    "n_no2_umol_l",
+    "n_no3_umol_l",
+    "n_nh4plus_umol_l",
+    "p_po4_3_umol_l",
+    "s_2_umol"
+  ],
+  "historical_indices": [
+    "HI",
+    "RBMA1"
+  ],
+  "historical_indices_source": "Kraken V2; not Kaiju",
+  "missing_sup_profiles": [
+    "CC5",
+    "CC6"
+  ]
+}
