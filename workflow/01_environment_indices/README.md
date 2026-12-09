@@ -13,3 +13,10 @@ Rscript run_analysis.R --inputs data/inputs.json --out local_runs/01_environment
 ```
 
 To append only this module to an existing completed set of prerequisites, use `--sections 01 --resume` and the same output directory. Module 08 must follow all current manuscript calculations. See the [manuscript display map](../../docs/MANUSCRIPT_WORKFLOW.md) for exact figure dependencies.
+
+## Descriptive environmental characterization
+
+For the environmental profiles and PCA review preceding an integrative figure,
+use the separate [descriptive extension](20_ENVIRONMENT_CHARACTERIZATION.md).
+It preserves the original inferential models and produces local review outputs
+from verified inputs; no data or figures are stored in the repository.
