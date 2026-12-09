@@ -82,3 +82,22 @@ before updating the canonical manifest. Do not silently replace the checksum.
 Future corrections should update the same investigator-managed filename and
 version history, then this manifest and change record; do not create competing
 files labelled final/latest/current.
+
+## All-variable descriptive figures
+
+The accompanying ecological review shows all nine sediment-horizon measurements,
+ten landscape fields and five Sup/instantaneous inundation variables. Reproduce
+the five descriptive figures with the reviewed script 20 field summary and the
+current metadata:
+
+```bash
+python workflow/01_environment_indices/21_environment_figures.py \
+  --metadata /path/to/metadata_restauracion_manglares.csv \
+  --field-scaled /path/to/20_field_scaled_51.tsv \
+  --out local_runs/21_environment_figures_YYYYMMDD_HHMMSS
+```
+
+Both inputs are checked by content hash; IDs, profile, depth and physical values
+must also agree. Nutrient panels are scaled by the cohort assay median, pending
+confirmation of final laboratory units. Graphs show observed values, medians and
+interquartile ranges; no new significance tests or mechanistic rates are inferred.
