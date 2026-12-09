@@ -37,3 +37,12 @@ and stage associations while respecting the 17 plots and three repeated depths.
 It retains pH, uses nine sediment variables and a separate landscape/inundation
 domain, preserves V2 aesthetics and validates restricted permutation tests
 independently. This is a new analysis; it does not overwrite historical results.
+
+
+## Compact environmental manuscript section
+
+The [manuscript figure and section guide](23_MANUSCRIPT_ENVIRONMENT.md) documents
+three complementary panels: unadjusted profile PCA grouped by locality,
+locality-adjusted PCA grouped by restoration stage, and the matching adjusted
+variable–axis correlations. The code adds descriptive centroids and ellipses,
+retains V2 aesthetics, and preserves all inference from extension 22.
