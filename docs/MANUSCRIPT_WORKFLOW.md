@@ -50,3 +50,12 @@ Module 04 reproduces the original global and depth-specific TITAN2 design and ge
 
 Figure identities and colors are display configuration. Effect estimates, P values, counts, proportions and plotted coordinates are read from newly calculated data, never stored as constants taken from prose.
 
+## Local gradient report
+
+The [standalone Python section](../workflow/03_taxonomic_structure/31_34_local_gradients/README.md) has its own display numbering. Run it directly from quantified matrices. It is independent of modules 04 and 08 and of the Kaiju–function comparison.
+
+| Report output | Numerical source | Display code |
+| --- | --- | --- |
+| Table 1 and Figure 1 | Analyses 31 and 32, four-stage community distances and adjusted tests | `tables34.py` and `render34.py` |
+| Table 2 and Figures 2–4 | Complete local feature tests, abundance support, directional rankings and individual profiles | `tables34.py` and `render34.py` |
+| Sensitivity and support | Analysis 33 crosses transformation and stage count. Analyses 31 and 32 evaluate breadth or assigned-pair support. | `33_evaluate_gradient.py`, `selected_examples.csv` and `diagnostics.csv` |
