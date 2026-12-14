@@ -61,6 +61,10 @@ Rscript environment/install_R.R --titan
 Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript --sections 04 --resume
 ```
 
+## Local restoration gradients with Kaiju and MAGs
+
+[Analyses 31–34](workflow/03_taxonomic_structure/31_34_local_gradients/README.md) compare each locality and depth with its own Conserved reference. The standalone Python runner checks the quantified inputs and rebuilds the exact trend tests, sensitivity analyses, two tables and four figures of the local gradient report. [Spanish instructions](workflow/03_taxonomic_structure/31_34_local_gradients/README_ES.md) include the commands. This section uses separate external inputs and leaves the R workflow unchanged.
+
 ## MAG abundance quantification
 
 The [upstream MAG section](upstream/mag_quantification/README.md) documents competitive mapping of the 51 filtered metagenomes to 1,540 dereplicated Bacteria and Archaea representatives. It includes the executed Python code, minimap2/CoverM parameters, metric definitions, taxonomy aggregation, an independent matrix auditor and run provenance. [Spanish documentation](upstream/mag_quantification/README_ES.md) is also available.

@@ -17,3 +17,7 @@ To append only this module to an existing completed set of prerequisites, use `-
 ## Current Kaiju–function comparison
 
 The additive [script 26 workflow](26_taxonomy_function/README.md) generates the paired taxonomy–KO Figure 2 with canonical metadata, matched profile permutations, conditional depth partitions and independent numerical validation. It leaves this historical Kraken workflow unchanged. Read its analysis plan and scope limits before comparing layers.
+
+## Local restoration gradients
+
+[Analyses 31–34](31_34_local_gradients/README.md) compare MAG recruitment and Kaiju taxonomic assignments separately within nine locality and depth combinations. Each comparison uses the matched Conserved sample as a reference outside the four ordered stages. A five-stage sensitivity analysis is available alongside the main comparison. The [Spanish guide](31_34_local_gradients/README_ES.md) includes the one-command runner.

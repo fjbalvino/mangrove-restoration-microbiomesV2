@@ -48,6 +48,10 @@ Para volver a dibujar una figura ya calculada:
 Rscript workflow/08_figures_tables/render_figures.R --run local_runs/00_manuscript --figures Figure_3_environmental_functions
 ```
 
+## Gradientes locales con Kaiju y MAGs
+
+Los [análisis 31–34](workflow/03_taxonomic_structure/31_34_local_gradients/README_ES.md) comparan cuatro estadios por sitio y profundidad con su referencia local conservada. El flujo independiente de Python comprueba los insumos y reproduce las pruebas de tendencia, los análisis de sensibilidad, las dos tablas y las cuatro figuras del informe local. La guía especifica los archivos externos y los comandos de ejecución.
+
 ## Cuantificación de abundancias de MAGs
 
 La nueva [sección de cuantificación de MAGs](upstream/mag_quantification/README_ES.md) documenta el procesamiento de las 51 muestras contra un catálogo común de 1,540 representantes de Bacteria y Archaea. Incluye el código Python ejecutado, los parámetros de minimap2 y CoverM, las definiciones de abundancia y cobertura, la agregación taxonómica y la auditoría independiente de las matrices.
