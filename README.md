@@ -10,7 +10,7 @@ The study includes 51 metagenomes from 17 plots in Carmen, Cozumel and Tuxpan. E
 
 1. For Figure 1, use [analysis 22](workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) and [renderer 23](workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md).
 2. For Figure 2, run [analysis 26](workflow/03_taxonomic_structure/26_taxonomy_function/README.md) with the canonical metadata and the complete Kaiju, KO and Pfam matrices.
-3. For Figures 3, 4, S6, S9, S10 and Tables S3 and S6, use the command below. Set INPUTS to the directory containing the private 35, 37 and 38 input packages, and OUTPUT to a new directory outside the repository. Use Python 3.12 with system timezone data and Lato.
+3. For intermediate Figure 3 panels, Figure 4, S6, S9, S10 and Tables S3 and S6, use the command below. Set INPUTS to the directory containing the private 35, 37 and 38 input packages, and OUTPUT to a new directory outside the repository. Use Python 3.12 with system timezone data and Lato.
 4. For the retained R analyses, context images and assembly of Supplementary Data 1, follow the [display map](docs/MANUSCRIPT_WORKFLOW.md). The combined Python command covers analyses 35–40 only.
 
 ```bash
@@ -19,6 +19,10 @@ python run_integrated.py --inputs "$INPUTS" --out "$OUTPUT"
 ```
 
 See [the input manifest](workflow/05_functional_reference/35_38_local_synthesis/inputs.json), [the exact tests](workflow/05_functional_reference/39_40_shared_repertoire/README.md) and [the quantification boundary](docs/QUANTIFICATION.md). Study data and generated outputs stay outside Git.
+
+## Final ecological integration
+
+After assembling Supplementary Data 1, [run 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) to produce the six-panel Figure 3 and Supplementary Data 2. This replaces the four-panel intermediate from the Python runner.
 
 ## Earlier R release and reusable analyses
 

@@ -1,4 +1,4 @@
-"""Run analyses 35–40 and produce Fig. 3, 4, S6, S9, S10 and Tables S3/S6."""
+"""Run analyses 35–40 and produce intermediate Fig. 3, Fig. 4, S6, S9, S10 and Tables S3/S6."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -34,3 +34,5 @@ for ext in ['pdf','png']:
     for name in ['Figure_3','Figure_S6']:
         shutil.copyfile(next(now.glob('40_*[0-9]'))/(name+'.'+ext),figs/(name+'.'+ext))
 print('Completed analyses 35–40:',args.out)
+
+print('For the final six-panel Figure 3 and Supplementary Data 2 follow workflow/05_functional_reference/40B_ecological_integration/README.md')

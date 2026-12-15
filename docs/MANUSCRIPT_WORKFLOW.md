@@ -7,8 +7,9 @@ The integrated article follows the table below. For analyses 35–40, run [the o
 | Table 1, S1 | 00 preflight and matched profiles. See also 22_design_51 and 39/resultados/01_diseno. |
 | Figure 1 | [22](../workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) profile PCA and tests, [23](../workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md) compact display. The 171 measurements from 19 plots in S2 are a separate analysis. |
 | Figure 2 | [26](../workflow/03_taxonomic_structure/26_taxonomy_function/README.md) Hill estimates, stage and dispersion tests, conditional fractions and 99,999 partition permutations. |
-| Figure 3A,B | [39](../workflow/05_functional_reference/39_40_shared_repertoire/README.md), tables 06 and 07. Use joint adjustment in 12_familias. |
-| Figure 3C,D | 40/proximidad, column reduccion_pct_recentrada at 40 cm. |
+| Figure 3A,B and Supplementary Data 2 | [40B](../workflow/05_functional_reference/40B_ecological_integration/README.md). Use the final figure.py after packaging Data 1. The analysis adds paired directions, adjusted feature contributions, functional dimensions, depth tests and residual chemistry. |
+| Figure 3C,D | [39](../workflow/05_functional_reference/39_40_shared_repertoire/README.md), tables 06 and 07. Use joint adjustment in 12_familias. |
+| Figure 3E,F | 40/proximidad, column reduccion_pct_recentrada at 40 cm. |
 | Figure 4A–C | [35–38](../workflow/05_functional_reference/35_38_local_synthesis/README.md). Run the final wrapper for article numbering. |
 | S1–S5 figures | 08 field context renderer with original sampling map and photos. |
 | S6 figure | 40/control and sin_localidad. Five thresholds, three offsets and two reference sets. |

@@ -6,7 +6,7 @@ V2 es el repositorio definitivo del manuscrito integrado. El [mapa de figuras y 
 
 1. La Figura 1 usa el [análisis ambiental 22](workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) y la [visualización 23](workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md).
 2. La Figura 2 usa [Kaiju y KO en el análisis 26](workflow/03_taxonomic_structure/26_taxonomy_function/README.md). La clasificación por especie y el reclutamiento de lecturas a MAGs tienen denominadores distintos.
-3. Las Figuras 3, 4, S6, S9 y S10 y las Tablas S3 y S6 usan los análisis 35–40. Define INPUTS como la carpeta con los paquetes privados 35, 37 y 38 y OUTPUT como una ruta de salida nueva. Usa Python 3.12, la base de zonas horarias del sistema y Lato.
+3. Los paneles intermedios de la Figura 3, la Figura 4, S6, S9 y S10 y las Tablas S3 y S6 usan los análisis 35–40. Define INPUTS como la carpeta con los paquetes privados 35, 37 y 38 y OUTPUT como una ruta de salida nueva. Usa Python 3.12, la base de zonas horarias del sistema y Lato.
 
 ```bash
 python -m pip install -r workflow/05_functional_reference/39_40_shared_repertoire/requirements.txt
@@ -14,6 +14,10 @@ python run_integrated.py --inputs "$INPUTS" --out "$OUTPUT"
 ```
 
 Consulta las [instrucciones de 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) y el [cálculo del núcleo y los contrastes de 39–40](workflow/05_functional_reference/39_40_shared_repertoire/README.md). Las matrices y los resultados individuales se distribuyen fuera de Git. El flujo de R se conserva para los análisis que siguen vigentes y para reproducir la versión histórica. Su numeración de figuras es la anterior.
+
+## Integración ecológica final
+
+Una vez preparado el Suplemento de datos 1, [ejecuta 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) para producir la Figura 3 de seis paneles y el Suplemento de datos 2. Usa las tres matrices verificadas y una carpeta de salida nueva.
 
 ## Versión histórica de cinco figuras
 

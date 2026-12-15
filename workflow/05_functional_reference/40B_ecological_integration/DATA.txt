@@ -1,0 +1,34 @@
+Supplementary Data 2 | Local metabolic organisation and vertical contrasts
+Use with Supplementary Data 1 V2. Each tab-separated table has a header row.
+All observations represent community DNA or field measurements from one campaign.
+
+habitat: paired directions and medians by locality for the 17 sequenced plots. Plot-level
+satellite medians occupy the first numeric column only. Solute values and differences use
+the original field scale in environment_51_plot_depth_means.tsv. Compare directions within
+a variable. Do not compare magnitudes among assays.
+diversity: within-plot exact depth tests on exponential Shannon, Holm across nine.
+chemistry: within-profile R2 for salinity, redox and transformed phosphate. added_phosphate
+is the change from the two-variable model. Residual R2 and P remove common depth effects.
+Holm adjustment is separate from diversity. All profiles remain intact during permutation.
+locality_features: share_pct is the feature share of the stage- and depth-adjusted locality
+sum of squares in the full CLR catalogue. Each term can occur on multiple rows if enriched
+in multiple screens. Deduplicate by capa (catalogue) and id before summing. Q and q_BH refer
+to the separate equal-stage screen. top_site and counts of depths and stages leading are
+descriptive. nucleo denotes membership in the nine-reference core. cycle membership overlaps.
+The environmental columns refer to overrepresentation among associated gene clusters,
+not a direct association of the total KO or Pfam abundance with that predictor. Blanks mean
+no corresponding term in the reported enrichment list. They do not imply absence of a gene.
+dimensions: BH_hits counts q <= 0.05 among features in each panel. Site columns allocate
+these hits by highest stage-balanced CLR. No pairwise significance is implied. Transport
+(K05845–7, K03307, K02026–7) and regulation (GerE, HATPase_c, Response_reg) are selected
+examples, not exhaustive categories or a separately tested adaptation score.
+component_evidence: 90 rules, counted by locality. Unknown means unresolved evidence.
+See operational_rules.tsv in Supplementary Data 1 for the exact definitions and limits.
+five_quantifications: leading locality by stage-balanced mean log2 abundance for 437 KOs.
+Nine KOs have a zero in the both-mates variant. These rows are unranked for that variant.
+markers: 17 sets, joint Holm adjustment for levels and changes (34 tests). Mean columns
+use geometric means normalised against 76 reference KOs. Ratio is 40/5 cm. highest_of_5
+counts variants with highest mean at that site. increases_of_5 counts ratios above one.
+paired_profiles: Sqr and AprAB ratios with 40 minus 5 cm solute and redox changes. Five
+quantifications per plot share the same chemistry. Use primary for one record per plot.
+Stage codes D, E, I, A and C denote Degraded, Early, Intermediate, Advanced and Conserved.

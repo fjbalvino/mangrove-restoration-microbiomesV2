@@ -1,5 +1,7 @@
 # Shared repertoire and locality contrasts (39–40)
 
+The final six-panel Figure 3 and Supplementary Data 2 are produced by [40B](../40B_ecological_integration/README.md) after packaging Data 1.
+
 This module starts from the same 29 private input entries as [35–38](../35_38_local_synthesis/README.md). For a full run use the command in the [root README](../../../README.md). To continue from a complete run of 35–38 use a new output directory:
 
 ```bash
