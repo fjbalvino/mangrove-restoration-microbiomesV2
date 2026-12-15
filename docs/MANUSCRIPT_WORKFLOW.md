@@ -59,3 +59,17 @@ The [standalone Python section](../workflow/03_taxonomic_structure/31_34_local_g
 | Table 1 and Figure 1 | Analyses 31 and 32, four-stage community distances and adjusted tests | `tables34.py` and `render34.py` |
 | Table 2 and Figures 2–4 | Complete local feature tests, abundance support, directional rankings and individual profiles | `tables34.py` and `render34.py` |
 | Sensitivity and support | Analysis 33 crosses transformation and stage count. Analyses 31 and 32 evaluate breadth or assigned-pair support. | `33_evaluate_gradient.py`, `selected_examples.csv` and `diagnostics.csv` |
+
+## Local reference synthesis
+
+The working document on environmental conditions and community structure has its own figure numbers. Its [Python workflow](../workflow/05_functional_reference/35_38_local_synthesis/README.md) starts at quantified matrices and checks all 29 private inputs. Figure numbers here are independent of the R workflow and the earlier 31–34 report.
+
+| Working document | Source in the numbered output directories | Renderer |
+| --- | --- | --- |
+| Figure 3A | 37, tables 09, 21 and 23. Six associations and their sensitivity ranges across nine locality–depth combinations. | `figura.py` |
+| Figure 3B | 37, tables 15 and 24. Percentage reduction in distance for Advanced relative to Degraded and sensitivity of the sign. | `figura.py` |
+| Figure 3C | 38, table 11. Counts for the 17 marker sets across five quantifications. | `figura.py` |
+| Supplementary Figure S9 | 36, table 01. Aitchison distances to the conserved sample from the same locality and depth. | `supplementary_figures.py` |
+| Supplementary Figure S10 | 35, tables 04 and 10. Six selected examples of log₂ abundance ratios to the local reference. | `supplementary_figures.py` |
+
+The concordance tests use 11 profiles under restoration. Tests of an ordered trend also include three degraded profiles. The conserved profile in each locality supplies a reference outside the four stages. All comparisons of Advanced with Degraded are descriptive. KO and Pfam annotations describe community DNA and do not assign marker sets to individual MAGs. The [Spanish guide](../workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) maps the sensitivity analyses and secondary results to source tables.

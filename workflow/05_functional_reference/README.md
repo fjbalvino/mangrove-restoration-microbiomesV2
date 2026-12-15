@@ -13,3 +13,7 @@ Rscript run_analysis.R --inputs data/inputs.json --out local_runs/05_functional_
 ```
 
 To append only this module to an existing completed set of prerequisites, use `--sections 05 --resume` and the same output directory. Module 08 must follow all current manuscript calculations. See the [manuscript display map](../../docs/MANUSCRIPT_WORKFLOW.md) for exact figure dependencies.
+
+## Local reference synthesis
+
+[Analyses 35–38](35_38_local_synthesis/README.md) form a separate Python workflow for the local comparisons in the working document. It uses all three depths of each profile together for permutation tests, with one sequenced conserved profile per locality. See the [input guide](35_38_local_synthesis/README_ES.md) and [display map](../../docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis). The R module and its figure numbering are unchanged.

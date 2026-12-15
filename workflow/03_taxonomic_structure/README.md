@@ -21,3 +21,7 @@ The additive [script 26 workflow](26_taxonomy_function/README.md) generates the 
 ## Local restoration gradients
 
 [Analyses 31–34](31_34_local_gradients/README.md) compare MAG recruitment and Kaiju taxonomic assignments separately within nine locality and depth combinations. Each comparison uses the matched Conserved sample as a reference outside the four ordered stages. A five-stage sensitivity analysis is available alongside the main comparison. The [Spanish guide](31_34_local_gradients/README_ES.md) includes the one-command runner.
+
+## Local profiles and functional composition
+
+[Analyses 35–38](../05_functional_reference/35_38_local_synthesis/README.md) reuse the quantified Kaiju and MAG inputs to compare species, genomes, sediment chemistry and marker sets. The [supplementary renderer](../05_functional_reference/35_38_local_synthesis/supplementary_figures.py) draws the nine depth-matched community comparisons and the six examples in the working document. The figures in the original 31–34 report retain their own numbering.

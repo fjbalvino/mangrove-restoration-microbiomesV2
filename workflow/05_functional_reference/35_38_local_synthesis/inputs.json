@@ -1,0 +1,37 @@
+{
+  "35": {
+    "entradas/31/inputs/06_MAG_conteos_95id_90aln_breadth50.tsv": "cafd4101f92217528ba00cd5b568888c2a43d139256bed4acc706ec2e2a1bf5e",
+    "entradas/31/inputs/06_MAG_covered_fraction_95id_90aln.tsv": "015dd2ee788401d2a4f1d2468522c1475cbdc652e20555fc2ccf8ef686d4d477",
+    "entradas/31/inputs/06_MAG_relative_abundance_pct_95id_90aln.tsv": "3fa0451a9c45c39f2f9045f3492322bebc667d4700c3b629c331c31f143d55ce",
+    "entradas/31/inputs/29_MAG_counts_95id_90aln.tsv": "a67ae4f151fefdc2d2bd0347bcc73cf8fdf31fde24797fa9b675baac2d9d90e9",
+    "entradas/31/inputs/29_MAG_taxonomy.tsv": "3a479291861614673157aeeedeec7d1f1be4e4cfc4ba19083b5fcf3ebddd26f4",
+    "entradas/31/inputs/95id_75aln_05_MAG_count.tsv": "e6e4734979b5615a3677fec01b30bdd34e4b8062c4d4b36f1bba5ecdabc02521",
+    "entradas/31/inputs/metadata_restauracion_manglares.csv": "6658f8cff1358cd5e7d2842a5d6a9a0d52cb9cd7ce36e3beebe92f063ebc9b43",
+    "entradas/31/results/reference_four_groups/MAG_local_ranking.csv.gz": "db6b9f5296387d60a7ed8b32629d8b4bc607ba7addccdbdbea1f13e835ff96e6",
+    "entradas/32/inputs/13_Kaiju_especies_conteos_pares.tsv": "e1f04537c14ca34ba6aa0f21d18c98664b6172556d58a63b497781674abef409",
+    "entradas/32/inputs/13_taxonomia_especies.tsv": "4bfd7ce2ec0bc858234ceac59085c3610be1ea3559b8331bed677faa41e9c114",
+    "entradas/32/inputs/metadata_restauracion_manglares.csv": "6658f8cff1358cd5e7d2842a5d6a9a0d52cb9cd7ce36e3beebe92f063ebc9b43",
+    "entradas/32/results/reference_four_groups/species_local_ranking.csv.gz": "2dbe38341a85ca19e79e52201313eba522bc6ddef3d38d31c3c7add5229f4f0e"
+  },
+  "37": {
+    "37_Convergencia_integrada/insumos/PFAM_complete_RPK.tsv": "e6edbbb3203541792f0d6f766b9c100226adf01ff1dfe836400b8580fa59af32",
+    "37_Convergencia_integrada/insumos/PFAM_complete_counts.tsv": "8acfaa83798ca7662c2f73fb10618d7f77ab3e6fc3855443fc7ff283133ac538"
+  },
+  "38": {
+    "38_Procesos_funcionales/insumos/KO_complete_RPK.tsv": "40ffa464ac84e97955c39f268e461dfe81b237feb29d9b3e302c5762564ed408",
+    "38_Procesos_funcionales/insumos/KO_complete_both_RPK.tsv": "46558dea5de6037f479cdc5a2fe54e44ec48ce9575fe59810bd832dc4e2f1cec",
+    "38_Procesos_funcionales/insumos/KO_complete_counts.tsv": "5eb8b36e3f4c31454289061277380eda465e4d09f382006499e6848a53b19b0b",
+    "38_Procesos_funcionales/insumos/KO_complete_full_terms_RPK.tsv": "a03b6d77eeaa3b97d39ea1991fd1062f8c135c7e2c1900636fe65ad43e15e3f5",
+    "38_Procesos_funcionales/insumos/KO_complete_full_terms_both_RPK.tsv": "86e77511758feb495cc56af6a8e33487e16fc7799d8ba4a82cb969a70662aec2",
+    "38_Procesos_funcionales/insumos/KO_complete_full_terms_counts.tsv": "cb218190a2134128976cbb8d5cdf97cf429227adfe0e443b4e52238246ba4e8a",
+    "38_Procesos_funcionales/insumos/KO_supported_RPK.tsv": "aff7a7cdf7820d66785792e2f39dd4392c0bf2381280c97cc1f0c2fb8d6d6ac7",
+    "38_Procesos_funcionales/insumos/annotation_patterns.json": "57eef46cd3c6eacbcef39ad2e9f95486f2e157248224d14dc64d5b73259088d8",
+    "38_Procesos_funcionales/insumos/checksums.sha256": "b8c314a244943adfd2da89ec1d55bf95a82343e41e4b072111d8a9fbc210c2a1",
+    "38_Procesos_funcionales/insumos/cobertura_documental_1540.tsv": "b4d18ee8011b34a7a02060cf8a852badf2a0f73f6cbdb9da2a342d935968fb3d",
+    "38_Procesos_funcionales/insumos/curated_processes.tsv": "31ec84726aa401dda6e22c387097520b1e6c7ab78759e1ed7263bd4b9813cbcf",
+    "38_Procesos_funcionales/insumos/kegg_KO_pathway_links.tsv": "a65eeadfb7d3a4af325b6fff0e89a2474e2d814a90662e3575405d730080b469",
+    "38_Procesos_funcionales/insumos/operational_rules.tsv": "43562a30120859ba1dd747253c8909f3921d7d098c2bf95f194c735dbeb454c0",
+    "38_Procesos_funcionales/insumos/paneles_V2.tsv": "45f13ab7fd9b18c380bebbab939058930df7c7eff4cab29b124f3dd7e9fa40bb",
+    "38_Procesos_funcionales/insumos/uscg_76_kegg_min_2313.lst": "b34870d49b2d4793554e45274a2ebfdac763f69f286c6425e2f39a607aea7d88"
+  }
+}

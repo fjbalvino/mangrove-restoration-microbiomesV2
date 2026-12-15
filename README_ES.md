@@ -52,6 +52,10 @@ Rscript workflow/08_figures_tables/render_figures.R --run local_runs/00_manuscri
 
 Los [análisis 31–34](workflow/03_taxonomic_structure/31_34_local_gradients/README_ES.md) comparan cuatro estadios por sitio y profundidad con su referencia local conservada. El flujo independiente de Python comprueba los insumos y reproduce las pruebas de tendencia, los análisis de sensibilidad, las dos tablas y las cuatro figuras del informe local. La guía especifica los archivos externos y los comandos de ejecución.
 
+## Semejanza con los sedimentos conservados de cada localidad
+
+Los [análisis 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) integran especies de Kaiju, MAGs, química del sedimento, composición de KO y Pfam y conjuntos de marcadores funcionales. Este módulo de Python genera la Figura 3 del documento de trabajo e incluye un comando independiente para las figuras S9 y S10. El [mapa de figuras](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) identifica las tablas que alimentan cada panel. El módulo usa matrices cuantificadas y se ejecuta por separado del flujo de R.
+
 ## Cuantificación de abundancias de MAGs
 
 La nueva [sección de cuantificación de MAGs](upstream/mag_quantification/README_ES.md) documenta el procesamiento de las 51 muestras contra un catálogo común de 1,540 representantes de Bacteria y Archaea. Incluye el código Python ejecutado, los parámetros de minimap2 y CoverM, las definiciones de abundancia y cobertura, la agregación taxonómica y la auditoría independiente de las matrices.

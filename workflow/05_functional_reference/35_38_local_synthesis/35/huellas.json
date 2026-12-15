@@ -1,0 +1,22 @@
+{
+  "MAG": {
+    "06_MAG_conteos_95id_90aln_breadth50.tsv": "cafd4101f92217528ba00cd5b568888c2a43d139256bed4acc706ec2e2a1bf5e",
+    "06_MAG_covered_fraction_95id_90aln.tsv": "015dd2ee788401d2a4f1d2468522c1475cbdc652e20555fc2ccf8ef686d4d477",
+    "06_MAG_relative_abundance_pct_95id_90aln.tsv": "3fa0451a9c45c39f2f9045f3492322bebc667d4700c3b629c331c31f143d55ce",
+    "29_MAG_counts_95id_90aln.tsv": "a67ae4f151fefdc2d2bd0347bcc73cf8fdf31fde24797fa9b675baac2d9d90e9",
+    "29_MAG_taxonomy.tsv": "3a479291861614673157aeeedeec7d1f1be4e4cfc4ba19083b5fcf3ebddd26f4",
+    "95id_75aln_05_MAG_count.tsv": "e6e4734979b5615a3677fec01b30bdd34e4b8062c4d4b36f1bba5ecdabc02521"
+  },
+  "species": {
+    "13_Kaiju_especies_conteos_pares.tsv": "e1f04537c14ca34ba6aa0f21d18c98664b6172556d58a63b497781674abef409",
+    "13_taxonomia_especies.tsv": "4bfd7ce2ec0bc858234ceac59085c3610be1ea3559b8331bed677faa41e9c114"
+  },
+  "meta": {
+    "canonical_filename": "metadata_restauracion_manglares.csv",
+    "sha256": "6658f8cff1358cd5e7d2842a5d6a9a0d52cb9cd7ce36e3beebe92f063ebc9b43",
+    "n_samples": 51,
+    "n_profiles": 17,
+    "n_columns": 81,
+    "schema": "restoration-canonical-metadata-v1"
+  }
+}

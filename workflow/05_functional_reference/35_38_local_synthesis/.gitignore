@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.log
+*.csv
+*.tsv
+*.gz
+*.npz
+*.zip
+*.pdf
+*.png
+local_runs/
+inputs/
+insumos/
+entradas/
+resultados/
