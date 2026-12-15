@@ -23,6 +23,8 @@ Una vez preparado el Suplemento de datos 1, [ejecuta 40B](workflow/05_functional
 
 Después de 40A.2 y 40B, [ejecuta 40B.2](workflow/05_functional_reference/40B2_local/README.md) para comparar las funciones de cada localidad por profundidad y estadio.
 
+Ejecuta [40D.2](workflow/05_functional_reference/40D2_reference/README.md) para comparar los cuatro estadios y [40E](workflow/05_functional_reference/40E_synthesis/README.md) para generar la Figura 5 y el Suplemento de datos 3.
+
 ## Versión histórica de cinco figuras
 
 La V2 conserva la organización `workflow/00`–`10` del repositorio original. Cada carpeta explica sus insumos, análisis y salidas; la correspondencia con el manuscrito está en [MANUSCRIPT_WORKFLOW.md](docs/MANUSCRIPT_WORKFLOW.md).

@@ -28,6 +28,8 @@ After assembling Supplementary Data 1, [run 40B](workflow/05_functional_referenc
 
 After 40A.2 and 40B, [run 40B.2](workflow/05_functional_reference/40B2_local/README.md) to identify local functional patterns across matched depths and field categories.
 
+Use [40D.2](workflow/05_functional_reference/40D2_reference/README.md) for the four-stage local comparisons, then [40E](workflow/05_functional_reference/40E_synthesis/README.md) for Figure 5 and Supplementary Data 3.
+
 ## Earlier R release and reusable analyses
 
 The following 0.5.0 instructions retain the original numbering for reproducibility. The integrated article uses the four figures mapped above. Do not substitute its taxonomy or any of its revised displays with output from the historical renderer.
