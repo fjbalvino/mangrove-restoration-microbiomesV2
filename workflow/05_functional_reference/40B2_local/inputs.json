@@ -1,0 +1,12 @@
+{
+  "01_diseno.csv": "cf95766a5080157be0e6f1b6cf9973910ce48043560868421874e359eb1de4df",
+  "locality_features.tsv": "45210d413813c5b0d614c1e522b8b863bedd18499a4563a57c5cd3a41905c3c4",
+  "screens.tsv": "264891454cacc27e8866d1b051c574bcd09fcd3f656e620798a7fdb5281d7a6c",
+  "KO_complete_RPK.tsv": "40ffa464ac84e97955c39f268e461dfe81b237feb29d9b3e302c5762564ed408",
+  "PFAM_complete_RPK.tsv": "e6edbbb3203541792f0d6f766b9c100226adf01ff1dfe836400b8580fa59af32",
+  "environment_primary_enriched_terms.tsv": "0555c9e31f0fefdd2acf4e448c3b4700f26d70e92346fa10ec6f0440fa5dfaa0",
+  "five_quantifications.tsv": "7682fa48318373460087c7529f60c6e69ab55f8786ec5677600f5049e244af08",
+  "operational_rules.tsv": "408719e7ef7ceb9f8fed6c05bfe1c74bcc778316068a689a84cdff64266ce0a0",
+  "component_evidence.tsv": "7f568d20259fc3515d2e510e7ec5c1577b36226c9adc52cb7761913f22c9e595",
+  "markers.tsv": "28a4ab4b9bf91c37318e8cfed95b6a8d22d7bc1385f5d69bb3d7a6894f073773"
+}
