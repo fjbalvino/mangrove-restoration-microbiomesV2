@@ -1,12 +1,36 @@
 # Mangrove restoration microbiomes V2
 
+**Locality and depth shape a shared microbial functional repertoire across mangrove restoration stages**
+
+This is the canonical repository for the integrated manuscript. [Español](README_ES.md) · [Figure and table map](docs/MANUSCRIPT_WORKFLOW.md) · [Input requirements](data/README.md)
+
+The study includes 51 metagenomes from 17 plots in Carmen, Cozumel and Tuxpan. Each profile contains three paired depths. The current taxonomy uses Kaiju species assignments and separate recruitment to 1,540 MAGs. Community KO and Pfam results do not require genome-specific annotation.
+
+## Reproduce the integrated manuscript
+
+1. For Figure 1, use [analysis 22](workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) and [renderer 23](workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md).
+2. For Figure 2, run [analysis 26](workflow/03_taxonomic_structure/26_taxonomy_function/README.md) with the canonical metadata and the complete Kaiju, KO and Pfam matrices.
+3. For Figures 3, 4, S6, S9, S10 and Tables S3 and S6, use the command below. Set INPUTS to the directory containing the private 35, 37 and 38 input packages, and OUTPUT to a new directory outside the repository. Use Python 3.12 with system timezone data and Lato.
+4. For the retained R analyses, context images and assembly of Supplementary Data 1, follow the [display map](docs/MANUSCRIPT_WORKFLOW.md). The combined Python command covers analyses 35–40 only.
+
+```bash
+python -m pip install -r workflow/05_functional_reference/39_40_shared_repertoire/requirements.txt
+python run_integrated.py --inputs "$INPUTS" --out "$OUTPUT"
+```
+
+See [the input manifest](workflow/05_functional_reference/35_38_local_synthesis/inputs.json), [the exact tests](workflow/05_functional_reference/39_40_shared_repertoire/README.md) and [the quantification boundary](docs/QUANTIFICATION.md). Study data and generated outputs stay outside Git.
+
+## Earlier R release and reusable analyses
+
+The following 0.5.0 instructions retain the original numbering for reproducibility. The integrated article uses the four figures mapped above. Do not substitute its taxonomy or any of its revised displays with output from the historical renderer.
+
 Reproducible analysis code for the same mangrove-restoration manuscript, organized by scientific question. Version 0.5.0 rebuilds environmental indices, gene selection, models, five main figures, three analytical supplementary figures and the numerical sections of Table 1 and Tables S1–S10. A separate renderer assembles five supplementary context figures from the original sampling map and field photographs from the study data.
 
 The analysis uses 51 metagenomes from 17 plots sampled at 5, 20 and 40 cm. Locality, restoration stage and repeated depths remain explicit throughout the workflow.
 
 [Instrucciones en español](README_ES.md) · [Methods and defaults](docs/METHODS.md) · [Manuscript-to-code map](docs/MANUSCRIPT_WORKFLOW.md) · [Input dictionary](docs/DATA_DICTIONARY.md) · [Functional quantification](docs/QUANTIFICATION.md) · [MAG abundance quantification](upstream/mag_quantification/README.md)
 
-## Run the manuscript
+## Reproduce the five-figure R release
 
 Download the complete [data folder](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz), place it at the repository root as `data/`, install the [R environment](environment/README.md), and run:
 
@@ -67,7 +91,7 @@ Rscript run_analysis.R --inputs data/inputs.json --out local_runs/00_manuscript 
 
 ## Similarity to local conserved sediments
 
-[Analyses 35–38](workflow/05_functional_reference/35_38_local_synthesis/README.md) connect the species and MAG comparisons with sediment chemistry, KO and Pfam composition and individual functional markers. This Python module builds Figure 3 of the working document and includes a separate renderer for Supplementary Figures S9 and S10. Use the [display map](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) to locate the source tables and the [Spanish guide](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) for input checks and commands. The module uses quantified samples and runs separately from the R workflow.
+[Analyses 35–38](workflow/05_functional_reference/35_38_local_synthesis/README.md) connect the species and MAG comparisons with sediment chemistry, KO and Pfam composition and individual functional markers. This Python module builds Figure 4 of the integrated manuscript and includes a separate renderer for Supplementary Figures S9 and S10. Use the [display map](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) to locate the source tables and the [Spanish guide](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) for input checks and commands. The module uses quantified samples and runs separately from the R workflow.
 
 ## MAG abundance quantification
 

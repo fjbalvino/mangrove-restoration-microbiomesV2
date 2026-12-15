@@ -1,5 +1,7 @@
 # Study input data
 
+The data folder below covers the R release. The integrated analyses also require the canonical metadata, Kaiju species counts and the [private matrix bundles](../workflow/05_functional_reference/35_38_local_synthesis/README.md). Supplementary Data 1 is a numerical release, not a substitute for these inputs.
+
 Download the complete [data folder](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz) and place it at the repository root. The configuration must be at `data/inputs.json`. The folders and file paths are already arranged for the workflow; no part concatenation or conversion is needed.
 
 Install the [R environment](../environment/README.md) and run from the repository root:

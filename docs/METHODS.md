@@ -1,5 +1,7 @@
 # Analysis definitions
 
+These R definitions describe the earlier release. For current taxonomy, multiplicity and reference tests see the [integrated article](MANUSCRIPT_WORKFLOW.md).
+
 ## Sampling and replication
 
 The metagenomic cohort contains 51 samples, representing 17 plots and three paired horizons (5, 20 and 40 cm). The workflow validates sample IDs and plot membership before joining matrices. Locality has three levels; restoration stage has five. Plot is the repeated-sampling unit. The field dataset contains 171 sediment measurements from three cores per plot across 19 plots and three depths; 17 plots match the metagenomic cohort.

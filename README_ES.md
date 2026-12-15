@@ -1,8 +1,25 @@
-# Flujo de análisis del manuscrito
+# Restauración de manglares · V2
+
+**Locality and depth shape a shared microbial functional repertoire across mangrove restoration stages**
+
+V2 es el repositorio definitivo del manuscrito integrado. El [mapa de figuras y tablas](docs/MANUSCRIPT_WORKFLOW.md) distingue la versión actual de cuatro figuras y los análisis de la versión previa.
+
+1. La Figura 1 usa el [análisis ambiental 22](workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) y la [visualización 23](workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md).
+2. La Figura 2 usa [Kaiju y KO en el análisis 26](workflow/03_taxonomic_structure/26_taxonomy_function/README.md). La clasificación por especie y el reclutamiento de lecturas a MAGs tienen denominadores distintos.
+3. Las Figuras 3, 4, S6, S9 y S10 y las Tablas S3 y S6 usan los análisis 35–40. Define INPUTS como la carpeta con los paquetes privados 35, 37 y 38 y OUTPUT como una ruta de salida nueva. Usa Python 3.12, la base de zonas horarias del sistema y Lato.
+
+```bash
+python -m pip install -r workflow/05_functional_reference/39_40_shared_repertoire/requirements.txt
+python run_integrated.py --inputs "$INPUTS" --out "$OUTPUT"
+```
+
+Consulta las [instrucciones de 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) y el [cálculo del núcleo y los contrastes de 39–40](workflow/05_functional_reference/39_40_shared_repertoire/README.md). Las matrices y los resultados individuales se distribuyen fuera de Git. El flujo de R se conserva para los análisis que siguen vigentes y para reproducir la versión histórica. Su numeración de figuras es la anterior.
+
+## Versión histórica de cinco figuras
 
 La V2 conserva la organización `workflow/00`–`10` del repositorio original. Cada carpeta explica sus insumos, análisis y salidas; la correspondencia con el manuscrito está en [MANUSCRIPT_WORKFLOW.md](docs/MANUSCRIPT_WORKFLOW.md).
 
-## Ejecución completa
+## Ejecución de la versión 0.5.0
 
 1. Instala las dependencias siguiendo [environment/README.md](environment/README.md).
 2. Descarga la [carpeta `data`](https://drive.google.com/drive/folders/1QZ5NGPbfG17Sf6_VOWfRJA8NK82mHVjz) completa y colócala dentro del repositorio. Debe existir `data/inputs.json`.
@@ -54,7 +71,7 @@ Los [análisis 31–34](workflow/03_taxonomic_structure/31_34_local_gradients/RE
 
 ## Semejanza con los sedimentos conservados de cada localidad
 
-Los [análisis 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) integran especies de Kaiju, MAGs, química del sedimento, composición de KO y Pfam y conjuntos de marcadores funcionales. Este módulo de Python genera la Figura 3 del documento de trabajo e incluye un comando independiente para las figuras S9 y S10. El [mapa de figuras](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) identifica las tablas que alimentan cada panel. El módulo usa matrices cuantificadas y se ejecuta por separado del flujo de R.
+Los [análisis 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) integran especies de Kaiju, MAGs, química del sedimento, composición de KO y Pfam y conjuntos de marcadores funcionales. Este módulo de Python genera la Figura 4 del manuscrito integrado e incluye un comando independiente para las figuras S9 y S10. El [mapa de figuras](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) identifica las tablas que alimentan cada panel. El módulo usa matrices cuantificadas y se ejecuta por separado del flujo de R.
 
 ## Cuantificación de abundancias de MAGs
 

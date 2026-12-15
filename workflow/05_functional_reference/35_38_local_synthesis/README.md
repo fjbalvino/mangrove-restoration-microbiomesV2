@@ -2,7 +2,7 @@
 
 [Instrucciones de ejecución, entradas privadas y métodos en español](README_ES.md)
 
-This module links analyses 35–38 and renders Figure 3 of the working manuscript from the same run. It starts from quantified matrices. The repository contains code, input checksums and tests. Research data and sample-level outputs remain private.
+This module links analyses 35–38 and renders Figure 4 of the integrated manuscript from the same run. It starts from quantified matrices. The repository contains code, input checksums and tests. Research data and sample-level outputs remain private.
 
 Run from this directory with Python 3.12, the packages in [requirements.txt](requirements.txt) and a system time-zone database. For the original typography, install Lato. Set `INPUTS` to the directory containing the private 35, 37 and 38 archives or their extracted entries listed in [inputs.json](inputs.json). Set `OUTPUT` to a new directory outside version control.
 

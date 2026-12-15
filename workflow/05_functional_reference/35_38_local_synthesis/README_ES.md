@@ -59,7 +59,7 @@ El directorio de salida contiene carpetas numeradas 35–38 con la hora de Ciuda
 | Niveles relativos de marcadores y sensibilidad | 38, tablas 02, 07, 11 y 12 |
 | Coincidencias exploratorias y límites de asignación | 38, tablas 19–22 |
 
-### Figura 3 del documento de trabajo
+### Figura 4 del manuscrito integrado
 
 [figura.py](figura.py) lee exclusivamente las tablas de 37 y 38. Genera figura/Conserved_reference.png a 600 ppp y figura/Conserved_reference.pdf en formato vectorial. Puedes repetir solo la figura desde una corrida terminada usando un destino nuevo.
 

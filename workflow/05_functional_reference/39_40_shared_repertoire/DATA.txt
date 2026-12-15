@@ -1,0 +1,28 @@
+Supplementary Data 1 | Integrated manuscript | V2
+Locality and depth shape a shared microbial functional repertoire across mangrove restoration stages
+
+tables/ contains the numerical sections of Table 1 and Tables S1–S9 and definitions for S10.
+22 and 23 contain environmental tests, scores and plot data (Fig. 1).
+26 contains the Kaiju and functional results (Fig. 2). Use q_BH_primary for joint tests.
+35 and 36 contain species and MAG screens and local distances (Figs S9 and S10).
+37 contains concordance and matched reference contrasts (Fig. 4A,B).
+38 contains marker summaries and sensitivity analyses (Fig. 4C).
+39/global contains the locality tests. 39/resultados contains profiles, marker tests,
+their joint adjustment in 12_familias and catalogue screens (Fig. 3A,B).
+40 includes the core intersection, sensitivity to reference selection, per-sample
+distances and 18 permutation tests (Fig. 3C,D and Fig. S6). Use reduccion_pct_recentrada
+for separately centred subsets. Positive percentages indicate smaller Advanced distance.
+Negative grouped differences and positive ordinal correlations indicate greater proximity
+at later stages. The 18 tests comprise three Holm families of six.
+The core is defined on total annotation RPK before the composition filter.
+In 35–40, sitio/localidad = locality, perfil = plot, muestra = sample, cm = upper depth,
+estadio = stage (D degraded, E early, I intermediate, A advanced, C conserved).
+nucleo = reference core, fuera_nucleo = complement, todos = all retained features.
+The 1,540 MAGs are recruitment targets. No MAG-specific KO/Pfam annotation is used.
+
+Unchanged field models, functional cycle tests, component rules, gene associations and
+enrichments were carried forward from the earlier numerical release. source_data/
+contains those supporting data. Historical taxonomy and its community tests are excluded.
+The archive contains source summaries, not raw inputs or all intermediate arrays.
+The separately distributed fitted gene models remain under Supplementary_Data_1_gene_models.
+Check integrity with sha256sum -c checksums.sha256 after extraction.

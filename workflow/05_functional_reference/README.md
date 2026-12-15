@@ -1,5 +1,7 @@
 # Functional composition and reference proximity
 
+For the integrated article use [35–38](35_38_local_synthesis/README.md) and [39–40](39_40_shared_repertoire/README.md). The R section below preserves the earlier numbering.
+
 **Inputs:** Corrected KO/PFAM count/RPK matrices and recalculated metadata.
 
 **Analysis:** `05_01_composition_reference.R` calculates stage composition, dispersion, preprocessing sensitivities and reference-distance models. Joint community coordinates/core coverage are produced once by module 03.

@@ -1,4 +1,28 @@
-# Manuscript sections, analyses and displays
+# Integrated article and Supplementary Information
+
+The integrated article follows the table below. For analyses 35–40, run [the orchestrator](../run_integrated.py) from the repository root. It requires the original quantified inputs and a new output path.
+
+| Article display | Producer and evidence |
+| --- | --- |
+| Table 1, S1 | 00 preflight and matched profiles. See also 22_design_51 and 39/resultados/01_diseno. |
+| Figure 1 | [22](../workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) profile PCA and tests, [23](../workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md) compact display. The 171 measurements from 19 plots in S2 are a separate analysis. |
+| Figure 2 | [26](../workflow/03_taxonomic_structure/26_taxonomy_function/README.md) Hill estimates, stage and dispersion tests, conditional fractions and 99,999 partition permutations. |
+| Figure 3A,B | [39](../workflow/05_functional_reference/39_40_shared_repertoire/README.md), tables 06 and 07. Use joint adjustment in 12_familias. |
+| Figure 3C,D | 40/proximidad, column reduccion_pct_recentrada at 40 cm. |
+| Figure 4A–C | [35–38](../workflow/05_functional_reference/35_38_local_synthesis/README.md). Run the final wrapper for article numbering. |
+| S1–S5 figures | 08 field context renderer with original sampling map and photos. |
+| S6 figure | 40/control and sin_localidad. Five thresholds, three offsets and two reference sets. |
+| S7–S8 figures | 10 functional cycles and 08 renderer, unchanged. |
+| S9–S10 figures | 35 and 36 via supplementary_figures.py. Selected examples are descriptive. |
+| S2, S4, S5 | 01 field models, 05 core coverage and 10 cycle markers. |
+| S3A–D | [tables.py](../workflow/05_functional_reference/39_40_shared_repertoire/tables.py) with 40 subset distances, 39 marker levels, 38 robustness counts and 40 threshold sensitivity. |
+| S6 table | 37 table 15. Positive percentages mean a smaller distance in Advanced. |
+| S7 | Retained grouped and marker tests plus 40/tests.csv. Negative grouped contrasts mean smaller distance for later stages. |
+| S8, S9, S10 tables | 06 and 09 gene tests and enrichment, 10 component rules and updated definitions in Table_S10.tsv. |
+
+The [packaging script](../workflow/05_functional_reference/39_40_shared_repertoire/package_data.py) uses the checked 0.5.0 numerical archive for unchanged analyses. To refit these analyses use the R commands below. The historical taxonomic tests and figures are excluded from the integrated package.
+
+## Historical R release (0.5.0)
 
 Run from the repository root. Analysis commands use `run_analysis.R --inputs data/inputs.json --out RUN --sections ...`; append `--resume` after RUN has been created. `RUN` below denotes the chosen result directory.
 
@@ -62,13 +86,13 @@ The [standalone Python section](../workflow/03_taxonomic_structure/31_34_local_g
 
 ## Local reference synthesis
 
-The working document on environmental conditions and community structure has its own figure numbers. Its [Python workflow](../workflow/05_functional_reference/35_38_local_synthesis/README.md) starts at quantified matrices and checks all 29 private inputs. Figure numbers here are independent of the R workflow and the earlier 31–34 report.
+This section uses integrated article numbering. Its [Python workflow](../workflow/05_functional_reference/35_38_local_synthesis/README.md) starts at quantified matrices and checks all 29 private inputs. Figure numbers here are independent of the R workflow and the earlier 31–34 report.
 
-| Working document | Source in the numbered output directories | Renderer |
+| Integrated article | Source in the numbered output directories | Renderer |
 | --- | --- | --- |
-| Figure 3A | 37, tables 09, 21 and 23. Six associations and their sensitivity ranges across nine locality–depth combinations. | `figura.py` |
-| Figure 3B | 37, tables 15 and 24. Percentage reduction in distance for Advanced relative to Degraded and sensitivity of the sign. | `figura.py` |
-| Figure 3C | 38, table 11. Counts for the 17 marker sets across five quantifications. | `figura.py` |
+| Figure 4A | 37, tables 09, 21 and 23. Six associations and their sensitivity ranges across nine locality–depth combinations. | `figura.py` |
+| Figure 4B | 37, tables 15 and 24. Percentage reduction in distance for Advanced relative to Degraded and sensitivity of the sign. | `figura.py` |
+| Figure 4C | 38, table 11. Counts for the 17 marker sets across five quantifications. | `figura.py` |
 | Supplementary Figure S9 | 36, table 01. Aitchison distances to the conserved sample from the same locality and depth. | `supplementary_figures.py` |
 | Supplementary Figure S10 | 35, tables 04 and 10. Six selected examples of log₂ abundance ratios to the local reference. | `supplementary_figures.py` |
 

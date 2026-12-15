@@ -1,5 +1,6 @@
 #!/usr/bin/env Rscript
-# Run the manuscript entirely in R, together or by numbered section.
+# Historical R analyses and unchanged supplementary sections.
+# For the integrated article see docs/MANUSCRIPT_WORKFLOW.md and run_integrated.py.
 args0 <- commandArgs(FALSE)
 entry <- sub("^--file=", "", args0[grepl("^--file=", args0)])
 ROOT <- dirname(normalizePath(entry, mustWork = TRUE))
