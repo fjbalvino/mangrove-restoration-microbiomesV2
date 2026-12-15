@@ -22,6 +22,8 @@ See [the input manifest](workflow/05_functional_reference/35_38_local_synthesis/
 
 ## Final ecological integration
 
+For the contribution of the reference core to locality differences, [run 40A.2](workflow/05_functional_reference/40A2_core/README.md) on Supplementary Data 1 and the two RPK matrices.
+
 After assembling Supplementary Data 1, [run 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) to produce the six-panel Figure 3 and Supplementary Data 2. This replaces the four-panel intermediate from the Python runner.
 
 ## Earlier R release and reusable analyses

@@ -17,6 +17,8 @@ Consulta las [instrucciones de 35–38](workflow/05_functional_reference/35_38_l
 
 ## Integración ecológica final
 
+Para evaluar cuánto aporta el núcleo a las diferencias entre localidades, [ejecuta 40A.2](workflow/05_functional_reference/40A2_core/README.md) con el Suplemento de datos 1 y las dos matrices RPK.
+
 Una vez preparado el Suplemento de datos 1, [ejecuta 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) para producir la Figura 3 de seis paneles y el Suplemento de datos 2. Usa las tres matrices verificadas y una carpeta de salida nueva.
 
 ## Versión histórica de cinco figuras
