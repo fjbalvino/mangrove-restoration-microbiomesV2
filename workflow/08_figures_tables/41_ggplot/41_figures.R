@@ -327,40 +327,45 @@ d5 <- ggplot(ds,aes(factor(depth_cm),factor(subset,rev(names(sets))),fill=endpoi
   labs(title="D   Reduction in distance to the conserved plot (%)",x="Depth (cm)",y=NULL,
        subtitle="Advanced relative to Degraded     /     Orange = farther     •     Green = closer")
 saveplot(a5/b5/c5/d5+plot_layout(heights=c(4,12,6,4.1)),5,8.25,10.5)
-# Supporting panels retain the correlations, the 40 cm contrast and the landscape context.
-cor <- subset(loadings,axis %in% paste0("PC",1:3))
-s1 <- ggplot(cor,aes(axis,label,fill=correlation))+geom_tile(colour="white")+
-  geom_text(aes(label=sprintf("%+.2f",correlation),colour=abs(correlation)>.68),size=3.1)+
-  scale_colour_manual(values=c("FALSE"=ink,"TRUE"="white"),guide="none")+
-  heat(1,c("#AC4828","#146385"))+labs(title="A   Adjusted PCA correlations",x=NULL,y=NULL)
+# S11. The adjusted PCA correlations are already shown in Fig. 1C.
+land <- subset(hab,measure %in% c("ndvi_p50","water_prop_mndwi"))
+s1 <- ggplot(land,aes(median_5_or_plot,factor(site,rev(sites)),colour=site))+
+  geom_segment(aes(x=0,xend=median_5_or_plot,yend=factor(site,rev(sites))),linewidth=.75)+geom_point(size=2.2)+
+  geom_text(aes(label=sprintf("%.2f",median_5_or_plot)),hjust=-.34,size=3)+
+  facet_wrap(~measure,labeller=as_labeller(c(ndvi_p50="NDVI",water_prop_mndwi="Surface water fraction")))+
+  scale_x_continuous(limits=c(0,1))+scale_colour_manual(values=site,guide="none")+
+  labs(title="A   Landscape context",x="Median across sequenced plots",y=NULL)
+# Compare the two annotation layers within each feature set, complementing Fig. 5D.
 pair <- subset(dist,depth_cm==40 & subset %in% c("all","core") & layer %in% c("KO","PFAM"))
 pair$y <- factor(pair$locality,rev(sites))
-s2 <- ggplot(pair,aes(endpoint_pct,y,group=y,colour=locality))+
-  geom_vline(xintercept=0,colour="grey60")+geom_line(linewidth=.6,orientation="y")+
-  geom_point(aes(shape=subset),size=3)+facet_grid(layer~.)+scale_colour_manual(values=site,guide="none")+
-  scale_shape_manual(values=c(1,16),labels=c("All features","Abundant core"))+
-  labs(title="B   Reference distances at 40 cm",x="Reduction in distance (%)",y=NULL)
+pair$set <- factor(pair$subset,c("all","core"),c("All filtered features","Reference core"))
+stopifnot(all(table(pair$set,pair$layer,pair$y)==1))
+s2 <- ggplot(pair,aes(endpoint_pct,y,colour=locality))+
+  geom_vline(xintercept=0,colour="grey60")+
+  geom_point(aes(shape=layer,group=layer),position=position_dodge(width=.49),size=2.6)+
+  facet_grid(.~set)+scale_colour_manual(values=site,guide="none")+
+  scale_shape_manual(values=c(KO=16,PFAM=17),labels=c("KO","Pfam"))+
+  scale_x_continuous(limits=c(-40,55),breaks=seq(-40,50,20))+
+  labs(title="B   Resemblance to the conserved plot at 40 cm",x="Reduction in distance (%)",y=NULL)
 rho <- Reduce(function(x,y)merge(x,y,by=c("capa","funcion")),
               lapply(c("09_asociaciones.csv","21_resumen_sensibilidad.csv","23_control_esfuerzo_y_ceros.csv"),read))
 rho$low <- with(rho,pmin(rho_media,minimo,rho_media_total_mediano_conjunto,rho_media_sin_ceros_sin_pseudocuenta))
 rho$high <- with(rho,pmax(rho_media,maximo,rho_media_total_mediano_conjunto,rho_media_sin_ceros_sin_pseudocuenta))
 rho$label <- with(rho,paste(c(Ambiente="Chemistry",Kaiju="Kaiju",MAG="MAGs")[capa],funcion,sep=" / "))
 stopifnot(nrow(rho)==6,nrow(pair)==12,!anyNA(rho$low),!anyNA(rho$high))
+rho$label <- sub("PFAM","Pfam",rho$label)
 s3 <- ggplot(rho,aes(rho_media,label))+
-  geom_vline(xintercept=0,colour="grey66")+geom_segment(aes(x=low,xend=high,yend=label),linewidth=1.25,colour="#83A9B7")+
-  geom_point(size=2.8,colour=ink)+geom_text(aes(x=1.06,label=sprintf("%+.3f     %.4f     %d/9",rho_media,p_Holm,positivas)),hjust=0,size=3)+
-  scale_x_continuous(limits=c(-1,2.1),breaks=seq(-1,1,.5))+
-  labs(title="C   Concordance of distances to the local reference",
-       subtitle="Points show primary estimates and lines span alternative analyses. Columns give mean rho, Holm P and positive strata.",
-       x="Mean Spearman correlation",y=NULL)
-land <- subset(hab,measure %in% c("ndvi_p50","water_prop_mndwi"))
-s4 <- ggplot(land,aes(median_5_or_plot,factor(site,rev(sites)),colour=site))+
-  geom_segment(aes(x=0,xend=median_5_or_plot,yend=factor(site,rev(sites))),linewidth=.75)+geom_point(size=2.2)+
-  geom_text(aes(label=sprintf("%.2f",median_5_or_plot)),hjust=-.34,size=3)+
-  facet_wrap(~measure,labeller=as_labeller(c(ndvi_p50="NDVI",water_prop_mndwi="Surface water fraction")))+
-  scale_x_continuous(limits=c(0,1))+scale_colour_manual(values=site,guide="none")+
-  labs(title="D   Landscape context",x="Median across sequenced plots",y=NULL)
-saveplot((s1|s2)/s3/s4+plot_layout(heights=c(1.4,1,.75)),"S11",8.3,9)
+  geom_vline(xintercept=0,colour="grey66")+
+  geom_segment(aes(x=low,xend=high,yend=label),linewidth=1.25,colour="#83A9B7")+
+  geom_point(size=2.8,colour=ink)+
+  geom_text(aes(x=1.24,label=sprintf("%+.3f",rho_media)),size=3.2)+
+  geom_text(aes(x=1.69,label=sprintf("%.4f",p_Holm)),size=3.2)+
+  geom_text(aes(x=2.16,label=paste0(positivas,"/9")),size=3.2)+
+  annotate("text",x=c(1.24,1.69,2.16),y=6.85,label=c("Mean rho","Holm P","Positive"),fontface="bold",size=3.1)+
+  scale_y_discrete(expand=expansion(add=c(.55,1.2)))+
+  scale_x_continuous(limits=c(-1,2.39),breaks=seq(-1,1,.5),expand=expansion(add=.04))+
+  labs(title="C   Concordance of distances to the local reference",x="Mean Spearman correlation",y=NULL)
+saveplot((s1/s2/s3)+plot_layout(heights=c(.78,1,1.24)),"S11",8.3,8.6)
 writeLines(capture.output(sessionInfo()),file.path(out,"sessionInfo.txt"))
 write.csv(data.frame(file=basename(inputs),md5=unname(tools::md5sum(inputs))),file.path(out,"inputs.csv"),row.names=FALSE)
 
