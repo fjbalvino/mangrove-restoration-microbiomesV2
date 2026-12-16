@@ -104,7 +104,28 @@ pca <- function(key,adjusted) {
     min.segment.length=0,segment.colour="#657886",nudge_x=sign(vec$x)*.64,seed=41)+
     ggtitle("B   Restoration stages after removing locality means")
 }
-saveplot(pca("profiles",FALSE)/pca("locality_adjusted",TRUE),1,7.65,8.3)
+# C: retain separate correlations for each ordination, including PC3.
+raw_loadings <- read("22_sediment_profiles_loadings.csv")
+raw_loadings$label <- factor(vars[raw_loadings$variable],rev(vars))
+pca_cor <- rbind(transform(raw_loadings, model="A   PCA of profile means"),
+                 transform(loadings, model="B   Locality-adjusted PCA"))
+pca_cor <- subset(pca_cor, axis %in% paste0("PC",1:3))
+stopifnot(all(table(pca_cor$model,pca_cor$label,pca_cor$axis)==1),
+          nrow(pca_cor)==54, !anyNA(pca_cor$label), all(abs(pca_cor$correlation)<=1))
+pc <- ggplot(pca_cor,aes(axis,label,fill=correlation))+
+  geom_tile(colour="white",linewidth=.55)+
+  geom_text(aes(label=sprintf("%+.2f",correlation),colour=abs(correlation)>.68),size=3.15)+
+  facet_grid(.~model)+scale_colour_manual(values=c("FALSE"=ink,"TRUE"="white"),guide="none")+
+  scale_fill_gradient2(low="#AC4828",mid="#F8FAFA",high="#146385",limits=c(-1,1),
+    breaks=c(-1,-.5,0,.5,1),guide=guide_colourbar(barwidth=unit(48,"mm"),barheight=unit(3,"mm")))+
+  scale_x_discrete(position="top",expand=c(0,0))+scale_y_discrete(expand=c(0,0))+
+  labs(x=NULL,y=NULL,title="C   Correlations between sediment variables and PCA axes")+
+  theme(panel.grid=element_blank(),strip.placement="outside",panel.spacing=unit(4,"mm"))
+side <- theme(legend.position="right",legend.box="vertical",legend.text=element_text(size=8.5))
+pa <- pca("profiles",FALSE)+ggtitle("A   Sediment variation by locality")+side
+pb <- pca("locality_adjusted",TRUE)+ggtitle("B   Restoration stages after removing locality means")+
+  guides(shape="none",fill=guide_legend(ncol=1,override.aes=list(shape=21,size=3)))+side
+saveplot((pa/pb/pc)+plot_layout(heights=c(1,1,1.14)),1,7.65,9.55)
 # 2. Use the final 99,999-permutation partition, not the initial run.
 hill <- subset(read("hill_adjusted_means.csv"),response=="q1_exp_shannon")
 ht <- subset(read("hill_tests.csv"),response=="q1_exp_shannon" & role=="primary")
