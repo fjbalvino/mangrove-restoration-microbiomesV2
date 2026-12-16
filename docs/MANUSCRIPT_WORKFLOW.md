@@ -1,16 +1,18 @@
 # Integrated article and Supplementary Information
 
-The integrated article follows the table below. For analyses 35–40, run [the orchestrator](../run_integrated.py) from the repository root. It requires the original quantified inputs and a new output path.
+Use [41_figures.R](../workflow/08_figures_tables/41_ggplot/README.md) as the final ggplot2 renderer for Figures 1–5 and S11–S12. The integrated article follows the table below. For analyses 35–40, run [the orchestrator](../run_integrated.py) from the repository root. It requires the original quantified inputs and a new output path.
 
 | Article display | Producer and evidence |
 | --- | --- |
 | Table 1, S1 | 00 preflight and matched profiles. See also 22_design_51 and 39/resultados/01_diseno. |
-| Figure 1 | [22](../workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) profile PCA and tests, [23](../workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md) compact display. The 171 measurements from 19 plots in S2 are a separate analysis. |
+| Figure 1 | [22](../workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) profile PCA and tests, [23](../workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md) intermediate display. The 171 measurements from 19 plots in S2 are a separate analysis. |
 | Figure 2 | [26](../workflow/03_taxonomic_structure/26_taxonomy_function/README.md) Hill estimates, stage and dispersion tests, conditional fractions and 99,999 partition permutations. |
-| Figure 3A,B and Supplementary Data 2 | [40B](../workflow/05_functional_reference/40B_ecological_integration/README.md). Use the final figure.py after packaging Data 1. The analysis adds paired directions, adjusted feature contributions, functional dimensions, depth tests and residual chemistry. |
+| Figure 3A,B and Supplementary Data 2 | [40B](../workflow/05_functional_reference/40B_ecological_integration/README.md). Use primary paired tests from Data 1 and the habitat summary from 40E. The analysis adds paired directions, adjusted feature contributions, functional dimensions, depth tests and residual chemistry. |
 | Figure 3C,D | [39](../workflow/05_functional_reference/39_40_shared_repertoire/README.md), tables 06 and 07. Use joint adjustment in 12_familias. |
-| Figure 3E,F | 40/proximidad, column reduccion_pct_recentrada at 40 cm. |
-| Figure 4A–C | [35–38](../workflow/05_functional_reference/35_38_local_synthesis/README.md). Run the final wrapper for article numbering. |
+| S11A–D | 22 adjusted correlations, 40E distances at 40 cm, 37 concordance and 40E landscape context. |
+| S12 | 26 global PCoA coordinates split by horizon. |
+| Figure 5A–D | [40E](../workflow/05_functional_reference/40E_synthesis/README.md) habitat, markers, depth means and distances. |
+| Figure 4A–B | [35–38](../workflow/05_functional_reference/35_38_local_synthesis/README.md). Use step 41 for article numbering. |
 | S1–S5 figures | 08 field context renderer with original sampling map and photos. |
 | S6 figure | 40/control and sin_localidad. Five thresholds, three offsets and two reference sets. |
 | S7–S8 figures | 10 functional cycles and 08 renderer, unchanged. |
@@ -91,9 +93,9 @@ This section uses integrated article numbering. Its [Python workflow](../workflo
 
 | Integrated article | Source in the numbered output directories | Renderer |
 | --- | --- | --- |
-| Figure 4A | 37, tables 09, 21 and 23. Six associations and their sensitivity ranges across nine locality–depth combinations. | `figura.py` |
-| Figure 4B | 37, tables 15 and 24. Percentage reduction in distance for Advanced relative to Degraded and sensitivity of the sign. | `figura.py` |
-| Figure 4C | 38, table 11. Counts for the 17 marker sets across five quantifications. | `figura.py` |
+| Supplementary Figure S11C | 37, tables 09, 21 and 23. Six associations and their sensitivity ranges across nine locality–depth combinations. | `41_figures.R` |
+| Figure 4A | 37, tables 02, 15 and 24. Percentage reduction in distance for Advanced relative to Degraded and sensitivity of the sign. | `41_figures.R` |
+| Figure 4B | 38, table 11. Counts for the 17 marker sets across five quantifications. | `41_figures.R` |
 | Supplementary Figure S9 | 36, table 01. Aitchison distances to the conserved sample from the same locality and depth. | `supplementary_figures.py` |
 | Supplementary Figure S10 | 35, tables 04 and 10. Six selected examples of log₂ abundance ratios to the local reference. | `supplementary_figures.py` |
 

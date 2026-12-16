@@ -2,7 +2,9 @@
 
 **Locality and depth shape a shared microbial functional repertoire across mangrove restoration stages**
 
-V2 es el repositorio definitivo del manuscrito integrado. El [mapa de figuras y tablas](docs/MANUSCRIPT_WORKFLOW.md) distingue la versión actual de cuatro figuras y los análisis de la versión previa.
+V2 es el repositorio definitivo del manuscrito integrado. El [mapa de figuras y tablas](docs/MANUSCRIPT_WORKFLOW.md) distingue la versión actual de cinco figuras y los análisis de la versión previa.
+
+Para generar las Figuras 1–5 y S11–S12 en R con ggplot2, [ejecuta el paso 41](workflow/08_figures_tables/41_ggplot/README.md) al terminar los análisis numéricos. Las visualizaciones anteriores se conservan como versiones intermedias.
 
 1. La Figura 1 usa el [análisis ambiental 22](workflow/01_environment_indices/22_ENVIRONMENT_PCA.md) y la [visualización 23](workflow/01_environment_indices/23_MANUSCRIPT_ENVIRONMENT.md).
 2. La Figura 2 usa [Kaiju y KO en el análisis 26](workflow/03_taxonomic_structure/26_taxonomy_function/README.md). La clasificación por especie y el reclutamiento de lecturas a MAGs tienen denominadores distintos.
@@ -19,7 +21,7 @@ Consulta las [instrucciones de 35–38](workflow/05_functional_reference/35_38_l
 
 Para evaluar cuánto aporta el núcleo a las diferencias entre localidades, [ejecuta 40A.2](workflow/05_functional_reference/40A2_core/README.md) con el Suplemento de datos 1 y las dos matrices RPK.
 
-Una vez preparado el Suplemento de datos 1, [ejecuta 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) para producir la Figura 3 de seis paneles y el Suplemento de datos 2. Usa las tres matrices verificadas y una carpeta de salida nueva.
+Una vez preparado el Suplemento de datos 1, [ejecuta 40B](workflow/05_functional_reference/40B_ecological_integration/README.md) para producir la versión intermedia de la Figura 3 de seis paneles y el Suplemento de datos 2. Usa las tres matrices verificadas y una carpeta de salida nueva.
 
 Después de 40A.2 y 40B, [ejecuta 40B.2](workflow/05_functional_reference/40B2_local/README.md) para comparar las funciones de cada localidad por profundidad y estadio.
 
@@ -81,7 +83,7 @@ Los [análisis 31–34](workflow/03_taxonomic_structure/31_34_local_gradients/RE
 
 ## Semejanza con los sedimentos conservados de cada localidad
 
-Los [análisis 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) integran especies de Kaiju, MAGs, química del sedimento, composición de KO y Pfam y conjuntos de marcadores funcionales. Este módulo de Python genera la Figura 4 del manuscrito integrado e incluye un comando independiente para las figuras S9 y S10. El [mapa de figuras](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) identifica las tablas que alimentan cada panel. El módulo usa matrices cuantificadas y se ejecuta por separado del flujo de R.
+Los [análisis 35–38](workflow/05_functional_reference/35_38_local_synthesis/README_ES.md) integran especies de Kaiju, MAGs, química del sedimento, composición de KO y Pfam y conjuntos de marcadores funcionales. Este módulo de Python genera los insumos de la Figura 4 del manuscrito integrado e incluye un comando independiente para las figuras S9 y S10. El [mapa de figuras](docs/MANUSCRIPT_WORKFLOW.md#local-reference-synthesis) identifica las tablas que alimentan cada panel. El módulo usa matrices cuantificadas y se ejecuta por separado del flujo de R.
 
 ## Cuantificación de abundancias de MAGs
 

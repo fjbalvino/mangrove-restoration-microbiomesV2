@@ -1,5 +1,7 @@
 # Manuscript figures and tables
 
+Use [41_ggplot](41_ggplot/README.md) for the integrated article figures 1–5 and S11–S12. The description below covers the earlier R release.
+
 **Inputs:** Numerical results produced by modules 00, 01, 03, 05, 06, 09 and 10.
 
 **Analysis:** `render_figures.R` draws one or all figures. `build_tables.R` exports manuscript table sections. Neither script reads document text, captions or old result tables.
