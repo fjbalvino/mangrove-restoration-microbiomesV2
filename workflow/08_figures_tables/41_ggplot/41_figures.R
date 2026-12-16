@@ -45,6 +45,33 @@ theme_set(theme_minimal(base_family="DejaVu Sans",base_size=10)+
 point_scales <- list(scale_shape_manual(values=c(Carmen=21,Cozumel=22,Tuxpan=24)),
   scale_fill_manual(values=stage),guides(fill=guide_legend(override.aes=list(shape=21,size=3)),
   shape=guide_legend(override.aes=list(fill="grey85",size=3))))
+# Same descriptive 68% normal contours as analyses 23 and 26.
+# Use sample covariance and a 2-df chi-square radius even for n = 3.
+# These are not confidence regions for group means.
+contours <- function(x, y, group, palette) {
+  xy <- cbind(x,y)
+  stopifnot(is.factor(group), !anyNA(group), all(is.finite(xy)),
+            identical(levels(group),names(palette)),all(table(group)>=3))
+  angle <- seq(0,2*pi,length.out=241)
+  unit_circle <- cbind(cos(angle),sin(angle))
+  r2 <- qchisq(.68,df=2)
+  paths <- lapply(levels(group),function(g) {
+    z <- xy[group==g,,drop=FALSE]
+    mu <- colMeans(z)
+    S <- cov(z)
+    pts <- sweep(sqrt(r2)*unit_circle %*% chol(S),2,mu,"+")
+    stopifnot(max(abs(mahalanobis(pts,mu,S)-r2))<1e-7)
+    data.frame(u=pts[,1],v=pts[,2],group=g)
+  })
+  path <- do.call(rbind,paths)
+  edge <- palette
+  if ("Intermediate" %in% names(edge)) edge["Intermediate"] <- "#B89417"
+  list(geom_polygon(data=path,aes(u,v,group=group,fill=group),inherit.aes=FALSE,
+                    colour=NA,alpha=.095,show.legend=FALSE),
+       geom_path(data=path,aes(u,v,group=group,colour=group),inherit.aes=FALSE,
+                 linewidth=.51,alpha=.94,show.legend=FALSE),
+       scale_colour_manual(values=edge,guide="none"))
+}
 # 1. Two distinct PCA geometries. Vectors are correlations with residual scores.
 axis_label <- function(axes,v) sprintf("%s (%.1f%%)",axes,100*v[1:2])
 loadings <- read("22_sediment_locality_adjusted_loadings.csv")
@@ -63,9 +90,7 @@ pca <- function(key,adjusted) {
   centers <- aggregate(cbind(PC1,PC2)~group,x,mean)
   p <- ggplot(x,aes(PC1,PC2))+geom_hline(yintercept=0,colour="grey68",linewidth=.3)+
     geom_vline(xintercept=0,colour="grey68",linewidth=.3)+
-    geom_segment(aes(x=originX,y=originY,xend=PC1,yend=PC2,colour=group),data=transform(merge(x,centers,by="group",suffixes=c("","m")),
-      originX=PC1m,originY=PC2m),alpha=.63,linewidth=.45)
-  p <- p+scale_colour_manual(values=if(adjusted) stage else site,guide="none")+
+    contours(x$PC1,x$PC2,x$group,if(adjusted) stage else site)+
     geom_point(aes(fill=group,shape=locality),size=3,colour=ink,stroke=.38)+
     geom_point(data=centers,aes(fill=group),shape=23,colour=ink,size=4.1,stroke=.8)+
     labs(x=ax[1],y=ax[2])+coord_equal()
@@ -104,10 +129,11 @@ for (k in names(layers)) {
   stopifnot(nrow(d)==51,all(table(d$profile_id)==3))
   m <- subset(ct,layer==k)
   p <- ggplot(d,aes(PCoA1,PCoA2,shape=locality,fill=st(restoration4)))+
-    geom_point(size=2.45,colour=ink,stroke=.34,alpha=.91)+point_scales+labs(x=ax[1],y=ax[2])
-  ord[[k]] <- p+coord_equal()+labs(title=paste(if(k=="Taxonomy") "B  " else "",layers[k]),
+    point_scales+labs(x=ax[1],y=ax[2])
+  samples <- geom_point(size=2.45,colour=ink,stroke=.34,alpha=.91)
+  ord[[k]] <- p+contours(d$PCoA1,d$PCoA2,st(d$restoration4),stage)+samples+coord_equal()+labs(title=paste(if(k=="Taxonomy") "B  " else "",layers[k]),
     subtitle=sprintf("Stage    R² = %.3f     q = %.3f",m$R2_total,m$q_BH_primary))
-  dep[[k]] <- p+facet_grid(depth_cm~.,labeller=labeller(depth_cm=function(x) paste(x,"cm")))+
+  dep[[k]] <- p+samples+facet_grid(depth_cm~.,labeller=labeller(depth_cm=function(x) paste(x,"cm")))+
     labs(title=layers[k])
 }
 part <- subset(pt,layer %in% names(layers))

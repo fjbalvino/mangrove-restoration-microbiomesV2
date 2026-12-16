@@ -38,3 +38,9 @@ Rscript -e 'm <- read.csv("reference_inputs.csv"); stopifnot(all(unname(tools::m
 ```
 
 El paquete de reproducción empieza en los resultados numéricos. Las matrices completas, los modelos y las definiciones de cada prueba se documentan en los módulos correspondientes de mangrove-restoration-microbiomesV2. Mantén fuera de Git las tablas privadas, las figuras generadas y cualquier carpeta de resultados.
+
+## Elipses de las Figuras 1 y 2
+
+Los contornos descriptivos del 68 % reproducen el criterio de los análisis 23 y 26. Se calculan con la media y la covarianza muestral de las dos coordenadas de cada grupo y el cuantil 0.68 de una distribución chi cuadrada con dos grados de libertad. La función contours comprueba la distancia de Mahalanobis de cada vértice. Se necesitan al menos tres puntos y una covarianza de rango completo.
+
+La Figura 1A agrupa los 17 perfiles por localidad y la 1B por estadio tras retirar las medias de localidad. Las dos ordenaciones de la Figura 2B agrupan los 51 horizontes por estadio. Los horizontes del mismo perfil son pareados. Las elipses describen dispersión bajo un ajuste normal y no constituyen intervalos de confianza ni pruebas de separación. Los paneles por profundidad de S12 conservan las coordenadas sin superponer elipses.
