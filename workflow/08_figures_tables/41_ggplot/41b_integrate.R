@@ -271,7 +271,7 @@ txlab(c(80,114),185,c("Farther","Closer"),2.3,"plain",muted,c(0,1))
 txlab(129,171,"Gene representation relative to C",2.6,"bold",ink,0)
 strip(134,176,relcol,1.5)
 txlab(c(131,166),185,c("Lower","Higher"),2.3,"plain",muted,c(0,1))
-txlab(80,191,"Field categories",2.6,"bold",ink,0)
+txlab(80,191,"Restoration stage",2.6,"bold",ink,0)
 pt(c(81,111,145),196,stagecol[c("D","A","C")],1.8,c(16,17,15))
 txlab(c(84,114,148),196,c("D  Degraded","A  Advanced","C  Conserved"),2.5,"plain",ink,0)
 pt(81,201,"#9AABB2",1.2)
@@ -313,7 +313,7 @@ profile_rows <- function(d,y,title,isMAG){
  }
 }
 profile_rows(qa,5,"A   Species meeting the descriptive screen in two localities",FALSE)
-profile_rows(mag,101,"B   Genome recruitment across field categories",TRUE)
+profile_rows(mag,101,"B   Genome recruitment across restoration stages",TRUE)
 seg(3,198,194,198,ink,.3)
 txlab(3,203,"Log₂ proportion relative to the local conserved horizon",2.75,"bold",ink,0)
 strip(5,209,function(x)pal(x,4,c("#53549A","#F4F5F6","#AB3265")),4)
